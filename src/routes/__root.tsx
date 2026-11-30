@@ -81,6 +81,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
+      { name: "msvalidate.01", content: "BCB19A5E98F2878A8D5B9EB01AF541AE" },
       { title: "Custom Cabinetry and Millwork Nova Scotia | Hempston Home" },
       {
         name: "description",
@@ -132,6 +133,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         children: JSON.stringify(
           organizationJsonLd({
             includeOffices: !isServiceAreaPath(matches.at(-1)?.pathname ?? "/"),
+            pathname: matches.at(-1)?.pathname,
           }),
         ),
       },
