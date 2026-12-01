@@ -15,6 +15,7 @@ import {
   LEAD_TIME_LABEL,
   LOCATION_LIST,
   LOGO_URL,
+  MONCTON_PHONE_E164,
   ORG_ID,
   PHONE_E164,
   SITE_URL,
@@ -83,8 +84,9 @@ function locationEntity(loc: ShopLocation) {
       latitude: loc.latitude,
       longitude: loc.longitude,
     },
-    // One published phone, on the organization and the Halifax facility only.
-    ...(isHalifax ? { telephone: PHONE_E164, email: EMAIL } : { email: EMAIL }),
+    // Halifax and Toronto publish the main line. Long Beach has no telephone in the site copy.
+    email: EMAIL,
+    ...(loc.key === "halifax" || loc.key === "toronto" ? { telephone: PHONE_E164 } : {}),
     ...(isHalifax
       ? {
           openingHours: HALIFAX_SHOP_HOURS.openingHours,
@@ -126,8 +128,10 @@ export function isServiceAreaPath(pathname: string) {
 }
 
 /** One Organization. Office pages also include the three real locations. */
-export function organizationJsonLd(opts?: { includeOffices?: boolean }) {
+export function organizationJsonLd(opts?: { includeOffices?: boolean; pathname?: string }) {
   const includeOffices = opts?.includeOffices !== false;
+  const path = (opts?.pathname ?? "/").replace(/\/$/, "") || "/";
+  const telephone = path === "/custom-cabinetry-moncton" ? MONCTON_PHONE_E164 : PHONE_E164;
   const organization: Record<string, unknown> = {
     "@type": "Organization",
     "@id": ORG_ID,
@@ -142,7 +146,7 @@ export function organizationJsonLd(opts?: { includeOffices?: boolean }) {
     image: LOGO_URL,
     description: ENTITY_SENTENCE,
     email: EMAIL,
-    telephone: PHONE_E164,
+    telephone,
     foundingDate: FOUNDING_YEAR,
     priceRange: "$$$",
     areaServed: [
@@ -154,7 +158,7 @@ export function organizationJsonLd(opts?: { includeOffices?: boolean }) {
       "@type": "ContactPoint",
       contactType: "customer support",
       email: EMAIL,
-      telephone: PHONE_E164,
+      telephone,
       areaServed: ["CA", "US"],
       availableLanguage: ["English"],
     },

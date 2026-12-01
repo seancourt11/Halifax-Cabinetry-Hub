@@ -2,7 +2,8 @@
  * Single config for Hempston Home facts.
  * Address, price, lead time, and warranty are defined here so every page stays
  * consistent. The main number is PHONE_*. The Moncton page uses MONCTON_PHONE_*
- * for its visible links and Service schema only.
+ * for its visible links, its Service schema, and the Organization JSON-LD on
+ * that page.
  *
  * Build location (Bayne St / Halifax shop) may be stated on the Halifax page,
  * the About page, and the global FAQ / llms.txt only. Other Canadian pages say
@@ -22,12 +23,12 @@ export const ENTITY_SENTENCE =
 export const ORG_ID = `${SITE_URL}/#organization`;
 export const WEBSITE_ID = `${SITE_URL}/#website`;
 export const EMAIL = "info@hempstonhome.com";
-/** Main business number. Organization JSON-LD uses this on every page. */
+/** Main business number. Organization JSON-LD uses this except on the Moncton page. */
 export const PHONE_E164 = "+1-902-442-0543";
 export const PHONE_DISPLAY = "(902) 442-0543";
 export const PHONE_TEL = "tel:+19024420543";
 
-/** Visible number and Service schema on /custom-cabinetry-moncton only. */
+/** Visible number and JSON-LD telephone on /custom-cabinetry-moncton only. */
 export const MONCTON_PHONE_E164 = "+1-506-973-6067";
 export const MONCTON_PHONE_DISPLAY = "(506) 973-6067";
 export const MONCTON_PHONE_TEL = "tel:+15069736067";
