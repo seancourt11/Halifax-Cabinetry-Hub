@@ -157,6 +157,17 @@ function NovaScotiaKitchensPage() {
             {H1}
           </h1>
           <p className="mt-8 max-w-2xl text-lg leading-relaxed text-white/80">{LEAD}</p>
+          <p className="mt-6 max-w-2xl text-base leading-relaxed text-white/75">
+            These kitchens can be built as{" "}
+            <Link to="/inset-face-frame-cabinets" className="underline hover:text-white">
+              inset face-frame cabinets
+            </Link>
+            . A bathroom in the same house can use{" "}
+            <Link to="/products/vanities" className="underline hover:text-white">
+              bathroom vanities
+            </Link>{" "}
+            made to the room.
+          </p>
           <div className="mt-10 flex flex-col gap-4 sm:flex-row">
             <a
               href={PHONE_TEL}

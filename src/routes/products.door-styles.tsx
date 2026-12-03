@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { createFileRoute } from "@tanstack/react-router";
+import { Link, createFileRoute } from "@tanstack/react-router";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 import { ProductCTA, ProductBreadcrumb } from "@/components/product-cta";
@@ -252,6 +252,17 @@ function DoorStylesPage() {
               <strong className="text-white">beaded inset</strong> door brings furniture-grade
               refinement to heritage spaces. For texture, nothing beats a{" "}
               <strong className="text-white">reeded door</strong> on an island or range hood.
+            </p>
+            <p>
+              Beaded and flush inset doors are covered on the{" "}
+              <Link to="/inset-face-frame-cabinets" className="underline hover:text-white">
+                inset face-frame cabinets
+              </Link>{" "}
+              page. A bathroom in the same house can use{" "}
+              <Link to="/products/vanities" className="underline hover:text-white">
+                bathroom vanities
+              </Link>{" "}
+              built to the room.
             </p>
           </div>
         </div>

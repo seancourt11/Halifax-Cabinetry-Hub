@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { createFileRoute } from "@tanstack/react-router";
+import { Link, createFileRoute } from "@tanstack/react-router";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 import { StickyConsultationCTA } from "@/components/sticky-consultation-cta";
@@ -7,7 +7,7 @@ import { ProductCTA, ProductBreadcrumb } from "@/components/product-cta";
 import { CustomRequestCTA } from "@/components/custom-request-cta";
 import { SampleRequestLink } from "@/components/sample-request-link";
 
-import { paintColors, woodStains } from "@/data/finishes";
+import { paintColors, woodStains, type Finish } from "@/data/finishes";
 import { insetGallery2026 } from "@/data/door-gallery-2026";
 import { breadcrumbSchema, faqPageSchema, SITE_URL } from "@/lib/schema";
 import { VisibleFaq } from "@/components/visible-faq";
@@ -87,7 +87,9 @@ function ColoursFinishesPage() {
   const INITIAL_PAINTS = 6;
   const [paintsExpanded, setPaintsExpanded] = useState(false);
   // Only show swatches backed by a real hand-finished door render — never flat colour blocks.
-  const paintsWithDoors = paintColors.filter((c) => c.image);
+  const paintsWithDoors = paintColors.filter(
+    (c): c is Finish & { image: string } => Boolean(c.image),
+  );
   const visiblePaints = paintsExpanded ? paintsWithDoors : paintsWithDoors.slice(0, INITIAL_PAINTS);
   const hiddenPaints = paintsWithDoors.length - INITIAL_PAINTS;
 
@@ -215,7 +217,15 @@ function ColoursFinishesPage() {
                       sits flush inside the frame for a tailored, heritage look. Shown below in{" "}
                       <em>Tracadie</em> and <em>Vieux-Port Plaster</em> — two of our most-requested
                       neutrals. Any Farrow &amp; Ball, Benjamin Moore or custom colour can be
-                      matched on the same construction.
+                      matched on the same construction. The full construction guide is{" "}
+                      <Link to="/inset-face-frame-cabinets" className="underline">
+                        inset face-frame cabinets
+                      </Link>
+                      , and the same paints and stains are used on{" "}
+                      <Link to="/products/vanities" className="underline">
+                        bathroom vanities
+                      </Link>
+                      .
                     </p>
                     <div className="mt-6">
                       <SampleRequestLink

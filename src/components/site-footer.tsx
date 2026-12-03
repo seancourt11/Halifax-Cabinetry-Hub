@@ -2,6 +2,8 @@ import { Link, useRouterState } from "@tanstack/react-router";
 import {
   HOURS,
   LOCATION_LIST,
+  LONG_BEACH_PHONE_DISPLAY,
+  LONG_BEACH_PHONE_TEL,
   MONCTON_PHONE_DISPLAY,
   MONCTON_PHONE_TEL,
   PHONE_DISPLAY,
@@ -11,6 +13,7 @@ import {
 
 const productLinks = [
   { label: "Cabinet Door Styles", to: "/products/door-styles" as const },
+  { label: "Inset Face Frame", to: "/inset-face-frame-cabinets" as const },
   { label: "Bathroom Vanities", to: "/products/vanities" as const },
   { label: "Construction Styles", to: "/products/cabinet-styles" as const },
   { label: "Colours and Finishes", to: "/products/colours-finishes" as const },
@@ -80,6 +83,14 @@ export function SiteFooter() {
                   <a href={mapsUrl(loc)} className="mt-1 block transition-colors hover:text-white">
                     {loc.copyLabel}
                   </a>
+                  {loc.key === "longBeach" ? (
+                    <a
+                      href={LONG_BEACH_PHONE_TEL}
+                      className="mt-1 block transition-colors hover:text-white"
+                    >
+                      {LONG_BEACH_PHONE_DISPLAY}
+                    </a>
+                  ) : null}
                 </li>
               ))}
               <li>
