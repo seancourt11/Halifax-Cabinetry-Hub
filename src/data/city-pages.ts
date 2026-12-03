@@ -150,11 +150,11 @@ const charlottetown: CityPageData = {
   eyebrow: "Charlottetown · PEI",
   heroTitle: ["Custom Kitchen", "Cabinetry in", "Charlottetown"],
   heroLead:
-    "Bespoke kitchen cabinetry, vanities, and built-ins for Charlottetown, Stratford, Cornwall and homes across Prince Edward Island — hand-drawn, hand-built, hand-finished.",
-  introHeadline: "Cabinetry designed for Island homes",
+    "Bespoke kitchen cabinetry, vanities, and built-ins for Charlottetown, Stratford, Cornwall, and homes across Prince Edward Island. Built in Canada.",
+  introHeadline: "Cabinetry designed for Charlottetown and the Island",
   introBody: [
-    "From heritage homes on Great George Street to new builds in Stratford, Prince Edward Island rewards cabinetry that respects character and stands up to Maritime weather. Hempston designs and hand-builds custom kitchens and millwork in Charlottetown from the ground up — every joint, drawer and surface made to measure.",
-    "You'll work with the same team from consultation to install, and the cabinetry you receive will be built to last for generations, not a decade.",
+    "Charlottetown is the capital of Prince Edward Island. Downtown still has heritage houses, including along Great George Street. Newer homes in Stratford, Cornwall, Brighton, Sherwood, Parkdale, and East Royalty are part of the same service area. Each room is measured as it stands, because a stock cabinet size rarely fits.",
+    "The Island service area also includes Summerside, Montague, Souris, Kensington, Cavendish, Georgetown, and the North Shore. The consult is in person or by video call. Cabinetry for these homes is built in Canada, then delivered and installed.",
   ],
   taxNote: "HST 15%",
   permitAuthority: "the City of Charlottetown",

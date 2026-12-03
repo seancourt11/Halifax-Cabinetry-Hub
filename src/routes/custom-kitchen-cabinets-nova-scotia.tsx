@@ -215,6 +215,13 @@ function NovaScotiaKitchensPage() {
                 Halifax cabinet maker page
               </Link>
             </p>
+            <p className="mt-4 text-sm leading-relaxed text-black/70">
+              This page covers Nova Scotia. For Prince Edward Island, see{" "}
+              <Link to="/custom-cabinetry-charlottetown" className="underline">
+                custom cabinetry in Charlottetown
+              </Link>
+              . That cabinetry is built in Canada.
+            </p>
           </div>
         </div>
       </section>

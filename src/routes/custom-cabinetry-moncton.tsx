@@ -292,6 +292,26 @@ function MonctonPage() {
             </Link>{" "}
             page. They are not a list of Moncton kitchens.
           </p>
+          <div className="mt-14 max-w-2xl">
+            <h2 className="font-display text-2xl font-light uppercase tracking-[0.06em] text-white">
+              Nearby areas we serve
+            </h2>
+            <p className="mt-6 text-sm leading-relaxed text-white/90">
+              Moncton is the nearest city page to Charlottetown. For Prince Edward Island, see{" "}
+              <Link to="/custom-cabinetry-charlottetown" className="underline">
+                custom cabinetry in Charlottetown
+              </Link>
+              , including Stratford, Cornwall, and Summerside. Built in Canada.{" "}
+              <Link to="/custom-cabinetry-fredericton" className="underline">
+                Fredericton
+              </Link>{" "}
+              and{" "}
+              <Link to="/custom-cabinetry-saint-john" className="underline">
+                Saint John
+              </Link>{" "}
+              are separate New Brunswick pages.
+            </p>
+          </div>
         </div>
       </section>
 

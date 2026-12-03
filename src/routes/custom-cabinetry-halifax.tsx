@@ -1346,6 +1346,31 @@ function HalifaxPage() {
               ))}
             </ul>
           </div>
+
+          <div className="mx-auto mt-14 max-w-2xl text-center">
+            <p className="text-[10px] font-light uppercase tracking-[0.28em] text-white/90">
+              Nearby areas we serve
+            </p>
+            <p className="mt-6 text-sm leading-relaxed text-white/75">
+              Halifax and the rest of Nova Scotia are on this page. For Prince Edward Island, see{" "}
+              <Link to="/custom-cabinetry-charlottetown" className="underline">
+                custom cabinetry in Charlottetown
+              </Link>
+              . We also install in{" "}
+              <Link to="/custom-cabinetry-moncton" className="underline">
+                Moncton
+              </Link>
+              ,{" "}
+              <Link to="/custom-cabinetry-fredericton" className="underline">
+                Fredericton
+              </Link>
+              , and{" "}
+              <Link to="/custom-cabinetry-saint-john" className="underline">
+                Saint John
+              </Link>
+              . Cabinetry on those city pages is built in Canada.
+            </p>
+          </div>
         </div>
       </section>
 
