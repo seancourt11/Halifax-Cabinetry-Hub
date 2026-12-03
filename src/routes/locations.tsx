@@ -156,6 +156,16 @@ function LocationsHub() {
             <h2 className="mt-4 font-display text-2xl font-light uppercase tracking-[0.06em] text-white sm:text-3xl">
               Custom cabinetry across {g.province}
             </h2>
+            {g.province === "Prince Edward Island" ? (
+              <p className="mt-6 max-w-2xl text-sm leading-relaxed text-white/75">
+                Prince Edward Island projects are described on the{" "}
+                <Link to="/custom-cabinetry-charlottetown" className="underline">
+                  custom cabinetry in Charlottetown
+                </Link>{" "}
+                page. The area includes Stratford, Cornwall, Summerside, and the North Shore. Built
+                in Canada.
+              </p>
+            ) : null}
             <ul className="mt-10 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
               {g.cities.map((c) => (
                 <li key={c.slug}>

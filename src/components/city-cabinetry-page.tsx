@@ -306,6 +306,48 @@ function originLine(city: CityPageData) {
     : "We install across Canada and the United States.";
 }
 
+function NearbyCharlottetownNote({ slug }: { slug: string }) {
+  if (slug === "custom-cabinetry-fredericton") {
+    return (
+      <p className="mt-6 text-sm leading-relaxed text-black/70">
+        Nearby areas we serve include Prince Edward Island. See{" "}
+        <Link to="/custom-cabinetry-charlottetown" className="underline">
+          custom cabinetry in Charlottetown
+        </Link>{" "}
+        for Charlottetown, Stratford, Cornwall, and Summerside. Built in Canada.{" "}
+        <Link to="/custom-cabinetry-moncton" className="underline">
+          Moncton
+        </Link>{" "}
+        and{" "}
+        <Link to="/custom-cabinetry-saint-john" className="underline">
+          Saint John
+        </Link>{" "}
+        are the other New Brunswick pages closest to the Island.
+      </p>
+    );
+  }
+  if (slug === "custom-cabinetry-saint-john") {
+    return (
+      <p className="mt-6 text-sm leading-relaxed text-black/70">
+        Nearby areas we serve include Prince Edward Island. See{" "}
+        <Link to="/custom-cabinetry-charlottetown" className="underline">
+          custom cabinetry in Charlottetown
+        </Link>{" "}
+        for Island homes in Charlottetown, Stratford, and Cornwall. Built in Canada.{" "}
+        <Link to="/custom-cabinetry-moncton" className="underline">
+          Moncton
+        </Link>{" "}
+        and{" "}
+        <Link to="/custom-cabinetry-fredericton" className="underline">
+          Fredericton
+        </Link>{" "}
+        cover other New Brunswick service areas on this site.
+      </p>
+    );
+  }
+  return null;
+}
+
 function cityIndex(city: CityPageData) {
   const i = cityPages.findIndex((c) => c.slug === city.slug);
   return i < 0 ? 0 : i;
@@ -894,6 +936,7 @@ export function CityCabinetryPage({ city }: { city: CityPageData }) {
               If you are outside {city.city}, one of our other regional pages likely fits your
               project.
             </p>
+            <NearbyCharlottetownNote slug={city.slug} />
           </div>
           <ul className="mt-12 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
             {nearby.map((n) => (
