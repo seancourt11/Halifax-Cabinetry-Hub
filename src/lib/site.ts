@@ -32,6 +32,11 @@ export const PHONE_TEL = "tel:+19024420543";
 export const MONCTON_PHONE_E164 = "+1-506-973-6067";
 export const MONCTON_PHONE_DISPLAY = "(506) 973-6067";
 export const MONCTON_PHONE_TEL = "tel:+15069736067";
+
+/** Visible number and JSON-LD telephone for the Long Beach area facility only. */
+export const LONG_BEACH_PHONE_E164 = "+1-310-269-0159";
+export const LONG_BEACH_PHONE_DISPLAY = "(310) 269-0159";
+export const LONG_BEACH_PHONE_TEL = "tel:+13102690159";
 export const FOUNDING_YEAR = "2015";
 export const INSTAGRAM_URL = "https://www.instagram.com/hempstonhome";
 export const LOGO_PATH = "/logo-512.png";

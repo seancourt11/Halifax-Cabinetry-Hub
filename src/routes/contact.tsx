@@ -5,7 +5,15 @@ import { SiteFooter } from "@/components/site-footer";
 import { HalifaxLeadForm } from "@/components/halifax-lead-form";
 import { StickyConsultationCTA } from "@/components/sticky-consultation-cta";
 import { breadcrumbSchema, ORG_EMAIL, ORG_PHONE, SITE_URL } from "@/lib/schema";
-import { HOURS, LOCATION_LIST, PHONE_DISPLAY, PHONE_TEL, mapsUrl } from "@/lib/site";
+import {
+  HOURS,
+  LOCATION_LIST,
+  LONG_BEACH_PHONE_DISPLAY,
+  LONG_BEACH_PHONE_TEL,
+  PHONE_DISPLAY,
+  PHONE_TEL,
+  mapsUrl,
+} from "@/lib/site";
 import { BuiltInCanadaLine } from "@/components/built-in-canada";
 
 import ogImg from "@/assets/og/og-contact.jpg";
@@ -139,6 +147,14 @@ function ContactPage() {
               >
                 {loc.copyLabel}
               </a>
+              {loc.key === "longBeach" ? (
+                <a
+                  href={LONG_BEACH_PHONE_TEL}
+                  className="mt-3 block text-sm text-white hover:text-white/80"
+                >
+                  {LONG_BEACH_PHONE_DISPLAY}
+                </a>
+              ) : null}
             </li>
           ))}
         </ul>

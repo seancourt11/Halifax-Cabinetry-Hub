@@ -563,6 +563,22 @@ export function CityCabinetryPage({ city }: { city: CityPageData }) {
         </div>
       </section>
 
+      {city.localPlace ? (
+        <section className={`${darkBg} border-y border-white/10 py-24`}>
+          <div className="mx-auto max-w-3xl px-5 sm:px-8">
+            <p className={eyebrowDark}>{city.localPlace.eyebrow}</p>
+            <h2 className="mt-5 font-display text-3xl font-light uppercase tracking-[0.06em] text-white sm:text-4xl">
+              {city.localPlace.heading}
+            </h2>
+            <div className="mt-8 space-y-5 text-sm leading-relaxed text-white/80">
+              {city.localPlace.paragraphs.map((paragraph) => (
+                <p key={paragraph}>{paragraph}</p>
+              ))}
+            </div>
+          </div>
+        </section>
+      ) : null}
+
       {/* STATS */}
       <section className="border-y border-white/10">
         <div className="mx-auto grid max-w-6xl grid-cols-2 gap-8 px-5 py-16 sm:px-8 md:grid-cols-4">

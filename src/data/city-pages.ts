@@ -26,6 +26,15 @@ export type CityPageData = {
   faqExtra?: CityFaq[]; // city-specific extras merged with shared FAQs
   geo: { lat: number; lng: number };
   areaAliases?: string[]; // extra cities in service area
+  /**
+   * Extra local copy so a city page is not only the shared template.
+   * Facts must already be on the site, or be plain public geography.
+   */
+  localPlace?: {
+    eyebrow: string;
+    heading: string;
+    paragraphs: string[];
+  };
 };
 
 // -------- shared, mildly localized helpers --------
@@ -182,6 +191,15 @@ const charlottetown: CityPageData = {
   keywords:
     "custom cabinetry Charlottetown, custom kitchens Prince Edward Island, kitchen cabinets Charlottetown PEI, kitchen design Charlottetown, cabinet maker PEI, kitchen renovation Charlottetown, bespoke cabinetry Prince Edward Island, custom built-ins Charlottetown, custom bathroom vanity PEI, Shaker kitchen PEI, white oak kitchen Charlottetown",
   geo: { lat: 46.2382, lng: -63.1311 },
+  localPlace: {
+    eyebrow: "Harbour and the North Shore",
+    heading: "West Royalty, the harbour, and Island towns",
+    paragraphs: [
+      "Charlottetown sits on a harbour where the Hillsborough, North, and West rivers meet. Stratford is across the Hillsborough River, and Cornwall is to the west. West Royalty and Tracadie Bay are on this page's service list, and they are a different plan from a downtown house. Each room is measured to the walls it has.",
+      "Cavendish and the North Shore include seasonal cottages and year-round houses. Summerside, Montague, Souris, Kensington, and Georgetown are the other Island towns already listed here. Prince Edward Island has a coastal climate, so these kitchens use the same sprayed conversion finishes and hand-applied stains as the rest of the work. Solid hardwoods include walnut, white oak, maple, and cherry, and painted MDF is used for Shaker and inset doors. Dovetailed drawer boxes and soft-close hardware are part of the build.",
+      "The consult is in person or by video call. Most kitchens take 8 to 14 weeks from the first design consultation. A qualifying rush project is a separate program, about 6 weeks. Cabinetry for these homes is built in Canada, then delivered and installed. A 5-year workmanship warranty covers the work. Hours are Monday to Friday, 9:00 AM to 5:00 PM.",
+    ],
+  },
 };
 
 const fredericton: CityPageData = {
@@ -783,6 +801,14 @@ const hamilton: CityPageData = {
   keywords:
     "custom cabinetry Hamilton, custom kitchens Hamilton ON, kitchen cabinets Hamilton, kitchen design Hamilton, cabinet maker Hamilton, kitchen renovation Hamilton, bespoke cabinetry Hamilton, custom built-ins Hamilton, luxury kitchen Hamilton, custom bathroom vanity Hamilton, Shaker kitchen Hamilton, white oak kitchen Hamilton, inset cabinetry Hamilton",
   geo: { lat: 43.2557, lng: -79.8711 },
+  localPlace: {
+    eyebrow: "Lower city and the escarpment",
+    heading: "Hamilton houses, from the bay to the Mountain",
+    paragraphs: [
+      "Hamilton sits at the west end of Lake Ontario, with the Niagara Escarpment running through the city. The lower city includes the brick streets already listed here: Durand, Kirkendall, Corktown, Locke Street, Westdale, and Ainslie Wood. Dundas, Ancaster, Flamborough, and Waterdown keep the character of the former towns: heritage houses in Dundas, larger lots in Ancaster, and newer houses in Waterdown. Stoney Creek and Binbrook sit on the Mountain side of the escarpment and stay in the same Hamilton service area. Century brick kitchens are rarely a stock cabinet size, so the room is measured as it stands.",
+      "The Golden Horseshoe towns on this page continue east to Burlington and Oakville, along the escarpment to Grimsby, Beamsville, Vineland, and St. Catharines, south to Brantford, Caledonia, and Hagersville, and out to Milton, Cambridge, and Guelph. The consult is in person or by video call. Cabinetry for these homes is built in Canada, then delivered and installed. Most kitchens take 8 to 14 weeks from the first design consultation. Woods include walnut, white oak, maple, and cherry, plus painted MDF for Shaker and inset doors, with dovetailed drawer boxes, hand-applied stains, and sprayed conversion finishes. A 5-year workmanship warranty covers the cabinetry. Hours are Monday to Friday, 9:00 AM to 5:00 PM.",
+    ],
+  },
 };
 
 const kitchener: CityPageData = {

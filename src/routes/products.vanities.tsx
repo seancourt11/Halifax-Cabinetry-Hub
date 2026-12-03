@@ -140,7 +140,11 @@ function VanitiesPage() {
             <Link to="/products/door-styles" className="underline hover:text-white">
               door styles
             </Link>
-            .
+            , including{" "}
+            <Link to="/inset-face-frame-cabinets" className="underline hover:text-white">
+              inset face-frame cabinets
+            </Link>{" "}
+            when the vanity should sit flush in a face frame.
           </p>
         </div>
       </section>

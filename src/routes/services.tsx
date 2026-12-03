@@ -302,6 +302,17 @@ function ServicesPage() {
                 Need a rush timeline?
               </Link>
             </p>
+            <p className="mt-4 max-w-xl text-sm leading-relaxed text-white/80">
+              Traditional kitchens on this service list can be{" "}
+              <Link to="/inset-face-frame-cabinets" className="underline">
+                inset face-frame cabinets
+              </Link>
+              . A bathroom in the same house can use{" "}
+              <Link to="/products/vanities" className="underline">
+                bathroom vanities
+              </Link>
+              .
+            </p>
           </div>
         </div>
       </section>

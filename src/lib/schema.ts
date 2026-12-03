@@ -15,6 +15,7 @@ import {
   LEAD_TIME_LABEL,
   LOCATION_LIST,
   LOGO_URL,
+  LONG_BEACH_PHONE_E164,
   MONCTON_PHONE_E164,
   ORG_ID,
   PHONE_E164,
@@ -84,9 +85,13 @@ function locationEntity(loc: ShopLocation) {
       latitude: loc.latitude,
       longitude: loc.longitude,
     },
-    // Halifax and Toronto publish the main line. Long Beach has no telephone in the site copy.
+    // Halifax and Toronto publish the main line. Long Beach publishes the Los Angeles line only.
     email: EMAIL,
-    ...(loc.key === "halifax" || loc.key === "toronto" ? { telephone: PHONE_E164 } : {}),
+    ...(loc.key === "longBeach"
+      ? { telephone: LONG_BEACH_PHONE_E164 }
+      : loc.key === "halifax" || loc.key === "toronto"
+        ? { telephone: PHONE_E164 }
+        : {}),
     ...(isHalifax
       ? {
           openingHours: HALIFAX_SHOP_HOURS.openingHours,

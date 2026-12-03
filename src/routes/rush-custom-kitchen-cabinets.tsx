@@ -795,6 +795,53 @@ function RushPage() {
         </div>
       </section>
 
+      <section className="border-t border-white/10">
+        <div className="mx-auto max-w-5xl px-5 py-24 sm:px-8">
+          <p className="text-[10px] font-medium uppercase tracking-[0.3em] text-white/40">
+            Three markets, three constraints
+          </p>
+          <h2 className="mt-4 max-w-3xl font-display text-3xl font-light leading-tight sm:text-4xl">
+            What changes between Nova Scotia, Toronto, and Long Beach.
+          </h2>
+          <div className="mt-10 space-y-8 text-sm leading-relaxed text-white/70">
+            <p>
+              Nova Scotia is the home market. Rush work here covers Halifax, Dartmouth, Bedford,
+              Chester, Lunenburg, the South Shore, and the wider Halifax Regional Municipality. A
+              site measure is often within 48 hours of the deadline call, and most Nova Scotia rush
+              projects can be measured within days. The ordinary kitchen timeline is still 8 to 14
+              weeks. Qualifying rush work is about 6 weeks from a signed design. Painted Shaker and
+              slab doors in white oak, maple, or painted MDF are the styles that move fastest.{" "}
+              <Link to="/inset-face-frame-cabinets" className="underline hover:text-white">
+                Inset face-frame cabinets
+              </Link>{" "}
+              can be expedited in the 7 to 9 week band when that construction fits the deadline. The
+              deadline call is answered Monday to Friday, 9:00 AM to 5:00 PM.
+            </p>
+            <p>
+              Toronto and the GTA use the Toronto facility at 116B Galaxy Blvd, Toronto (Etobicoke),
+              ON M9W 4Y6 as a local base for measuring and coordination. An install crew is in this
+              market, and the rush install window is planned around the deadline you give us. The
+              same 8 to 14 week timeline, and the about 6 week rush program for qualifying
+              projects, apply here. Hours are Monday to Friday, 9:00 AM to 5:00 PM.
+            </p>
+            <p>
+              The Long Beach area facility is at 3460 Cherry Ave, Lakewood, CA 90712. It serves Long
+              Beach and Southern California. Freight and installation are sequenced around the
+              deadline, and an install crew works in the Long Beach market. The qualifying rush
+              window we check on the call is about 6 weeks from a signed design. Hours are Monday
+              to Friday, 9:00 AM to 5:00 PM.
+            </p>
+            <p>
+              Bathroom cabinetry is specified on its own page. See{" "}
+              <Link to="/products/vanities" className="underline hover:text-white">
+                bathroom vanities
+              </Link>{" "}
+              for sizes, finishes, and the timeline confirmed at order.
+            </p>
+          </div>
+        </div>
+      </section>
+
       {/* LUXURY FINISHES ON A DEADLINE */}
       <section className="border-t border-white/10">
         <div className="mx-auto max-w-5xl px-5 py-24 sm:px-8">
