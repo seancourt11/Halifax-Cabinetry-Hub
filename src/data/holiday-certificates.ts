@@ -23,15 +23,18 @@ export const SALE_ENDS_LABEL = "December 24, 2026 at 11:59 PM AT";
 export const BONUS_PERCENT = 30;
 export const BONUS_LINE = `Get ${BONUS_PERCENT}% more`;
 
-export const SEO_TITLE = `${BONUS_LINE} towards a Hempston kitchen | Hempston Home`;
-export const SEO_DESCRIPTION = `${BONUS_LINE} towards your custom Hempston kitchen or built-in. Gift Certificates are on sale until December 24, 2026.`;
+export const SEO_TITLE = "Give the gift of a new kitchen | Hempston Home";
+export const SEO_DESCRIPTION =
+  "Enter for a chance to win up to $25,000 towards your new kitchen. Gift certificates from $500. On sale until December 24, 2026.";
 
 export const HOLIDAY_HERO = {
   eyebrow: "GIFT CERTIFICATES",
   h1: "Give the gift of a new kitchen",
-  sub: `${BONUS_LINE} towards your custom Hempston kitchen or built-in. On sale until December 24, 2026.`,
-  primaryCta: "Request a certificate",
+  chance: "Enter for a chance to win up to $25,000 towards your new kitchen.",
+  sale: "Gift certificates from $500. On sale until December 24, 2026.",
+  primaryCta: "Request yours",
   secondaryCta: "Enter the prize draw for free",
+  finePrint: "No purchase necessary. See full rules at hempstonhome.com/holiday-certificates.",
   imageAlt:
     "House on Peter Lowe: painted kitchen with a dark stained island, brick backsplash, and wood ceiling beams",
 } as const;
@@ -41,11 +44,14 @@ export const PRICE_LOCK_LABEL: string | null = null;
 /** Set when a built-ins option is approved. Null hides the line. */
 export const BUILT_INS_NOTE: string | null = null;
 
-export const CERTIFICATE_INTRO = `Choose the Gift Certificate that suits you. ${BONUS_LINE} towards your new Hempston kitchen than you pay today. Give it to someone you love, or keep it for your own kitchen.`;
+export const CERTIFICATE_INTRO = "Give it to someone you love, or keep it for your own kitchen.";
 
 export const HST_NOTE = "HST applies to the project when your credit is used.";
 
-export const CERTIFICATE_FINE_PRINT = `The amount you paid never expires. The bonus value applies to a kitchen booked by March 31, 2027. One certificate per project, applied towards the final contract price. Certificates are transferable. ${HST_NOTE}`;
+export const CERTIFICATE_TERMS =
+  "The amount you paid never expires. The bonus value applies to a kitchen booked by March 31, 2027. One certificate per project, applied towards the final contract price, and transferable.";
+
+export const CERTIFICATE_FINE_PRINT = `${CERTIFICATE_TERMS} ${HST_NOTE}`;
 
 export const LIMITS = {
   name: 100,
@@ -125,6 +131,8 @@ export type HolidayTier = {
   credit: number;
   /** What you get towards the kitchen. */
   towards: string;
+  /** Locked pay-and-get line shown on the card and the request form. */
+  offer: string;
   includesDraw: boolean;
 };
 
@@ -143,6 +151,12 @@ function towardsLine(price: number) {
   return `${formatDollars(certificateCredit(price))} towards your new Hempston kitchen`;
 }
 
+/** Card line locked to Sean's December 5 copy. */
+export function tierOffer(price: number, includesDraw: boolean) {
+  const line = `Pay ${formatDollars(price)}, get ${formatDollars(certificateCredit(price))}`;
+  return includesDraw ? `${line}, with entry to our prize draw` : line;
+}
+
 export const HOLIDAY_TIERS: readonly HolidayTier[] = [
   {
     id: "500",
@@ -150,6 +164,7 @@ export const HOLIDAY_TIERS: readonly HolidayTier[] = [
     price: 500,
     credit: certificateCredit(500),
     towards: towardsLine(500),
+    offer: tierOffer(500, false),
     includesDraw: false,
   },
   {
@@ -158,6 +173,7 @@ export const HOLIDAY_TIERS: readonly HolidayTier[] = [
     price: 1500,
     credit: certificateCredit(1500),
     towards: towardsLine(1500),
+    offer: tierOffer(1500, true),
     includesDraw: true,
   },
   {
@@ -166,6 +182,7 @@ export const HOLIDAY_TIERS: readonly HolidayTier[] = [
     price: 5000,
     credit: certificateCredit(5000),
     towards: towardsLine(5000),
+    offer: tierOffer(5000, true),
     includesDraw: true,
   },
 ];
@@ -188,7 +205,7 @@ export const HOLIDAY_PRIZES = [
     id: "third",
     place: "Third prize",
     amount: 5000,
-    label: "$5,000 towards a new Hempston kitchen (it can be combined with a certificate)",
+    label: "$5,000 towards a new Hempston kitchen",
   },
 ] as const;
 
@@ -196,9 +213,9 @@ export const DRAW_INTRO = "Three winners will be drawn in early January 2027.";
 
 export const DRAW_AUTO_LINE = "Certificates of $1,500 or more are automatically entered to win.";
 export const DRAW_PLAN_LINE = "Send us your design proposal or floor plan for a chance to win.";
-export const DRAW_PLAN_EMAIL = `Upload your plans on this page, or email them to ${EMAIL}. This entry is free, with no obligation to buy.`;
-export const DRAW_FREE_LINE =
-  "No purchase necessary: enter for free by sending us your house plans, your kitchen design package, a sketch or photos of your current kitchen, or a short written description of your kitchen project. It takes about two minutes.";
+export const DRAW_PLAN_DELIVERY = `Plans by email to ${EMAIL} or upload here, free with no obligation to buy or to book.`;
+export const DRAW_FINE_PRINT =
+  "No purchase necessary. One entry per person. Open to Nova Scotia homeowners aged 19 and over. Skill-testing question required. Entries close December 24, 2026 at 11:59 PM AT. Prizes have no cash value, and winners agree to project photos.";
 
 /** Plan uploads. Server checks these again. The browser list is only a hint. */
 export const PLAN_MAX_FILES = 3;
@@ -207,10 +224,10 @@ export const PLAN_EXTENSIONS = ["pdf", "jpg", "jpeg", "png", "heic", "heif", "dw
 export const PLAN_ACCEPT = ".pdf,.jpg,.jpeg,.png,.heic,.heif,.dwg";
 
 export const GIFT_USES = [
-  "A layout consultation for your kitchen",
-  "A custom vanity",
-  "A kitchen island",
   "A full custom kitchen",
+  "A kitchen island",
+  "A custom vanity",
+  "A layout consultation",
   "Built-ins such as closets, pantries, mudroom benches, wine racks and floating shelves",
 ] as const;
 
@@ -259,7 +276,7 @@ export const HOLIDAY_FAQ = [
   },
   {
     q: "Do I have to buy a certificate to enter the prize draw?",
-    a: `No. No purchase is necessary. You can enter for free with an upload of your plans, design package, sketch or photos, or with a short written description of your kitchen project. Buying a $1,500 Gift Certificate or a $5,000 Gift Certificate enters you automatically. There is one entry per person either way. ${BONUS_LINE} towards your kitchen on every certificate.`,
+    a: "No. No purchase is necessary. You can enter for free with an upload of your plans, design package, sketch or photos, or with a short written description of your kitchen project. Buying a $1,500 Gift Certificate or a $5,000 Gift Certificate enters you automatically. There is one entry per person either way.",
   },
   {
     q: "Who can enter the prize draw?",
@@ -271,14 +288,14 @@ export const HOLIDAY_FAQ = [
   },
   {
     q: "How do I pay?",
-    a: "Send your request and we will confirm your order and payment details by email or phone. [Payment method TBD]",
+    a: "Send your request and we will confirm your order and payment details by email or phone.",
   },
   {
     q: "Does the $5,000 Gift Certificate count toward my deposit?",
     a: "Yes.",
   },
   {
-    q: "What is a layout consultation for your kitchen?",
+    q: "What is a layout consultation?",
     a: "We look at your space and how you use it, and suggest a better layout. It is one of the things a Gift Certificate can go towards.",
   },
   {
@@ -312,19 +329,21 @@ export function charityDollars(price: number) {
 export const META_DISCLAIMER =
   "This contest is in no way sponsored, endorsed or administered by, or associated with, Instagram or Facebook (Meta).";
 
-export const DRAW_ELIGIBILITY =
-  "One entry per person, whether you buy or enter free. Open to Nova Scotia homeowners aged 19 and over. Entries close December 24, 2026 at 11:59 PM AT.";
-
 export const RULES_SUMMARY = [
-  `${BONUS_LINE} on every Gift Certificate. On sale until December 24, 2026. The amount you paid never expires. The bonus value applies to a kitchen booked by March 31, 2027. One per project, applied towards the final contract price, transferable.`,
-  "Prize draw: no purchase necessary. Open to Nova Scotia homeowners aged 19 and over. One entry per person. Skill-testing question required. Entries close December 24, 2026 at 11:59 PM AT. Draws in early January 2027. Prizes have no cash value, and winners agree to project photos. Full rules at hempstonhome.com/holiday-certificates/rules [URL TBC].",
+  `On sale until December 24, 2026. ${CERTIFICATE_TERMS}`,
+  `${DRAW_FINE_PRINT} Full rules at hempstonhome.com/holiday-certificates/rules.`,
   META_DISCLAIMER,
 ] as const;
 
-export const CERTIFICATE_NUMBER_NOTE = "Each certificate gets a unique certificate number.";
+export const PAYMENT_CARD_NOTE =
+  "Card payment opens on the payment host. We do not collect card numbers on this site. The buttons stay closed until the GoDaddy links are supplied.";
+export const PAYMENT_CARD_CLOSED = "Pay by card stays closed until the GoDaddy links are set.";
+export const PAYMENT_ETRANSFER =
+  "After we confirm your order, we will email the e-Transfer address. Include your name and the certificate you are buying.";
+export const PAYMENT_CHEQUE =
+  "After we confirm your order, we will email the payee name. Include your name and the certificate you are buying.";
 
-export const ETRANSFER_EMAIL = "[E-TRANSFER EMAIL TBC]";
-export const CHEQUE_PAYEE = "[CHEQUE PAYEE TBC]";
+export const CERTIFICATE_NUMBER_NOTE = "Each certificate gets a unique certificate number.";
 
 /** Payment hosts allowed to open a Pay by card link. Empty until a provider is chosen. */
 export const CARD_CHECKOUT_HOSTS: readonly string[] = [];
@@ -336,7 +355,7 @@ export const CARD_CHECKOUT_URLS: Record<HolidayTierId, string | null> = {
   "5000": null,
 };
 
-export const BUY_TERMS = `The amount you paid never expires. The bonus value applies to a kitchen booked by March 31, 2027. One per project, applied towards the final contract price, transferable. ${CERTIFICATE_NUMBER_NOTE}`;
+export const BUY_TERMS = `${CERTIFICATE_TERMS} ${CERTIFICATE_NUMBER_NOTE}`;
 
 export const ENTRY_TERMS =
   "No purchase necessary. One entry per person. Entries close December 24, 2026 at 11:59 PM AT.";

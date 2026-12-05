@@ -12,7 +12,6 @@ import {
   HOLIDAY_BUY_API,
   HOLIDAY_GOLD,
   HOLIDAY_RULES_PATH,
-  DRAW_ENTRY_LINE,
   HOLIDAY_TIERS,
   HOLIDAY_TIER_IDS,
   LIMITS,
@@ -266,9 +265,7 @@ export function HolidayBuyForm() {
                 />
                 <span>
                   <span className="block font-medium">{item.name}</span>
-                  <span className="mt-1 block text-sm text-white/80">
-                    {item.towards}.{item.includesDraw ? ` ${DRAW_ENTRY_LINE}.` : ""}
-                  </span>
+                  <span className="mt-1 block text-sm text-white/80">{item.offer}</span>
                 </span>
               </label>
             );

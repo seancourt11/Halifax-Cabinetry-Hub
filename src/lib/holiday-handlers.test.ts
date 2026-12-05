@@ -4,7 +4,6 @@ import { test } from "node:test";
 import {
   BONUS_LINE,
   BONUS_PERCENT,
-  CHARITY_BODY,
   CHARITY_PERCENT,
   ENTRY_NEEDS_DETAIL,
   FEED_NS_LINE,
@@ -138,10 +137,18 @@ test("tier config keeps the three gift certificates at a 30 percent bonus", () =
   );
   assert.equal(BONUS_PERCENT, 30);
   assert.equal(BONUS_LINE, "Get 30% more");
+  assert.deepEqual(
+    HOLIDAY_TIERS.map((tier) => tier.offer),
+    [
+      "Pay $500, get $650",
+      "Pay $1,500, get $1,950, with entry to our prize draw",
+      "Pay $5,000, get $6,500, with entry to our prize draw",
+    ],
+  );
   for (const tier of HOLIDAY_TIERS) {
     assert.equal(tier.credit * 100, tier.price * (100 + BONUS_PERCENT));
   }
-  assert.match(SEO_DESCRIPTION, /Get 30% more/);
+  assert.match(SEO_DESCRIPTION, /Gift certificates from \$500/);
   assert.equal(new Set(HOLIDAY_TIERS.map((tier) => tier.id)).size, 3);
   assert.deepEqual(
     HOLIDAY_PRIZES.map((prize) => prize.amount),
@@ -622,36 +629,86 @@ test("free entries close with the certificate sale", async () => {
   assert.equal(closed.sent.length, 0);
 });
 
-test("draft copy uses a 30 percent bonus, names Gift Certificates, and has no em dash", async () => {
-  const { charityCopy, FEED_NS_CREDIT_ENABLED, HOLIDAY_HERO, META_DISCLAIMER } =
-    await import("../data/holiday-certificates.ts");
-  const { HOLIDAY_RULE_SECTIONS, RULES_BANNER } =
-    await import("../data/holiday-certificate-rules.ts");
-  const blob = JSON.stringify({
-    CHARITY_BODY,
-    HOLIDAY_HERO,
-    META_DISCLAIMER,
-    HOLIDAY_RULE_SECTIONS,
-    RULES_BANNER,
-    HOLIDAY_TIERS,
-    HOLIDAY_PRIZES,
-    SEO_DESCRIPTION,
-  });
-  assert.equal(blob.includes("\u2014"), false);
-  assert.equal(blob.includes("\u2013"), false);
-  assert.equal(blob.includes("Upgrade Certificate"), false);
-  assert.equal(blob.includes("Holiday Certificate"), false);
-  assert.equal(blob.includes("[CHARITY TBC]"), false);
-  assert.equal(FEED_NS_CREDIT_ENABLED, false);
-  assert.equal(CHARITY_BODY, "");
-  assert.equal(charityCopy(false), "");
-  assert.equal(charityCopy(true), FEED_NS_LINE);
-  assert.equal(/feed|charity|donat/i.test(CHARITY_BODY), false);
-  assert.equal(/feed|charity|donat/i.test(SEO_DESCRIPTION), false);
-  assert.equal(/feed|charity|donat/i.test(JSON.stringify(HOLIDAY_HERO)), false);
-  assert.match(blob, /Get 30% more/);
-  assert.equal(blob.match(/or built-in/g)?.length, 3);
-  assert.match(HOLIDAY_HERO.sub, /kitchen or built-in/);
-  assert.match(SEO_DESCRIPTION, /kitchen or built-in/);
-  assert.equal(RULES_BANNER, "Draft, pending legal review");
+function collectStrings(value: unknown, out: string[] = []): string[] {
+  if (typeof value === "string") out.push(value);
+  else if (Array.isArray(value)) for (const item of value) collectStrings(item, out);
+  else if (value && typeof value === "object") {
+    for (const item of Object.values(value)) collectStrings(item, out);
+  }
+  return out;
+}
+
+test("rendered holiday copy has no bracket placeholders, charity mention, or em dash", async () => {
+  const page = await import("../data/holiday-certificates.ts");
+  const rules = await import("../data/holiday-certificate-rules.ts");
+  const rendered = collectStrings({
+    hero: page.HOLIDAY_HERO,
+    intro: page.CERTIFICATE_INTRO,
+    terms: page.CERTIFICATE_TERMS,
+    finePrint: page.CERTIFICATE_FINE_PRINT,
+    hst: page.HST_NOTE,
+    tiers: page.HOLIDAY_TIERS,
+    prizes: page.HOLIDAY_PRIZES,
+    uses: page.GIFT_USES,
+    how: page.HOW_IT_WORKS,
+    faq: page.HOLIDAY_FAQ,
+    why: page.WHY_HEMPSTON,
+    draw: [
+      page.DRAW_INTRO,
+      page.DRAW_PLAN_LINE,
+      page.DRAW_AUTO_LINE,
+      page.DRAW_PLAN_DELIVERY,
+      page.DRAW_FINE_PRINT,
+      page.META_DISCLAIMER,
+      page.SKILL_TESTING_NOTE,
+    ],
+    summary: page.RULES_SUMMARY,
+    payment: [
+      page.PAYMENT_CARD_NOTE,
+      page.PAYMENT_CARD_CLOSED,
+      page.PAYMENT_ETRANSFER,
+      page.PAYMENT_CHEQUE,
+    ],
+    seo: [page.SEO_TITLE, page.SEO_DESCRIPTION],
+    forms: [page.BUY_TERMS, page.ENTRY_TERMS, page.BUY_CONFIRMATION, page.ENTRY_CONFIRMATION],
+    rulesTitle: rules.RULES_TITLE,
+    rulesPreamble: rules.RULES_PREAMBLE,
+    rules: rules.HOLIDAY_RULE_SECTIONS,
+    pending: rules.RULES_PENDING,
+  }).join("\n");
+
+  assert.equal(rendered.includes("["), false);
+  assert.equal(rendered.includes("]"), false);
+  assert.equal(rendered.includes("\u2014"), false);
+  assert.equal(rendered.includes("\u2013"), false);
+  assert.equal(/feed|charity|donat/i.test(rendered), false);
+  assert.equal(page.FEED_NS_CREDIT_ENABLED, false);
+  assert.equal(page.CHARITY_BODY, "");
+  assert.equal(page.charityCopy(false), "");
+  assert.equal(page.charityCopy(true), FEED_NS_LINE);
+  assert.match(rendered, /Pay \$500, get \$650/);
+  assert.match(rendered, /Pay \$1,500, get \$1,950, with entry to our prize draw/);
+  assert.match(rendered, /Pay \$5,000, get \$6,500, with entry to our prize draw/);
+  assert.match(page.HOLIDAY_HERO.chance, /up to \$25,000 towards your new kitchen/);
+  assert.equal(
+    page.HOLIDAY_HERO.finePrint,
+    "No purchase necessary. See full rules at hempstonhome.com/holiday-certificates.",
+  );
+  assert.equal(
+    page.CERTIFICATE_TERMS,
+    "The amount you paid never expires. The bonus value applies to a kitchen booked by March 31, 2027. One certificate per project, applied towards the final contract price, and transferable.",
+  );
+  assert.equal(rules.RULES_PENDING.startDate, "December 8, 2026");
+  assert.equal(rules.RULES_PENDING.contractDeadline, "June 30, 2027");
+  assert.equal(rules.RULES_PENDING.drawDate, "January 5, 2027");
+  assert.equal(rules.RULES_PENDING.nonWinnerDeletion, "90 days");
+  assert.equal(rules.RULES_PENDING.winnersListAvailable, "January 31, 2027");
+  assert.match(rendered, /December 8, 2026/);
+  assert.match(rendered, /June 30, 2027/);
+  assert.match(rendered, /January 5, 2027/);
+  assert.match(rendered, /deleted 90 days after the draw/);
+  assert.match(rendered, /after January 31, 2027/);
+  assert.equal(rendered.includes("Upgrade Certificate"), false);
+  assert.equal(rendered.includes("lawyer"), false);
+  assert.equal(rendered.includes("Pending"), false);
 });

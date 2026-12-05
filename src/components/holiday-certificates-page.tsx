@@ -17,16 +17,11 @@ import {
   CERTIFICATE_FINE_PRINT,
   CERTIFICATE_INTRO,
   CHARITY_BODY,
-  CHEQUE_PAYEE,
-  ETRANSFER_EMAIL,
   DRAW_AUTO_LINE,
-  DRAW_FREE_LINE,
-  DRAW_PLAN_EMAIL,
+  DRAW_FINE_PRINT,
+  DRAW_PLAN_DELIVERY,
   DRAW_PLAN_LINE,
-  DRAW_ELIGIBILITY,
-  DRAW_ENTRY_LINE,
   DRAW_INTRO,
-  SKILL_TESTING_NOTE,
   GIFT_USES,
   HOLIDAY_FAQ,
   HOLIDAY_HERO,
@@ -35,10 +30,14 @@ import {
   HOLIDAY_RULES_PATH,
   HOLIDAY_TIERS,
   HOW_IT_WORKS,
+  META_DISCLAIMER,
+  PAYMENT_CARD_CLOSED,
+  PAYMENT_CARD_NOTE,
+  PAYMENT_CHEQUE,
+  PAYMENT_ETRANSFER,
   PRICE_LOCK_LABEL,
   RULES_SUMMARY,
   WHY_HEMPSTON,
-  formatDollars,
 } from "@/data/holiday-certificates";
 
 const prizeVanity = "/images/vanities/recent/oak-multi-drawer-vanity-marble-top.webp";
@@ -75,7 +74,7 @@ const tierPhotos: Record<HolidayTierId, { src: string; alt: string }> = {
   },
 };
 
-const giftUseIcons = [Ruler, Bath, LayoutPanelTop, ChefHat, Columns3] as const;
+const giftUseIcons = [ChefHat, LayoutPanelTop, Bath, Ruler, Columns3] as const;
 
 export function HolidayCertificatesPage() {
   return (
@@ -101,10 +100,13 @@ export function HolidayCertificatesPage() {
             </p>
             <h1 className="mt-6 font-display text-5xl font-light leading-[1.02] text-white sm:text-7xl">
               {HOLIDAY_HERO.h1}
-              <span className="mt-4 block max-w-3xl text-3xl font-light italic leading-snug text-white sm:text-5xl">
-                {HOLIDAY_HERO.sub}
-              </span>
             </h1>
+            <p className="mt-5 max-w-2xl font-display text-xl font-light leading-snug text-[#F6F1E7] sm:text-3xl">
+              {HOLIDAY_HERO.chance}
+            </p>
+            <p className="mt-4 max-w-2xl text-base leading-relaxed text-white sm:text-lg">
+              {HOLIDAY_HERO.sale}
+            </p>
             {PRICE_LOCK_LABEL ? (
               <p className="mt-6 text-sm text-white/85">{PRICE_LOCK_LABEL}</p>
             ) : null}
@@ -124,13 +126,18 @@ export function HolidayCertificatesPage() {
                 {HOLIDAY_HERO.secondaryCta}
               </a>
             </div>
+            <p className="mt-6 max-w-xl text-xs leading-relaxed text-white/80">
+              <a href={HOLIDAY_RULES_PATH} className="underline decoration-white/40">
+                {HOLIDAY_HERO.finePrint}
+              </a>
+            </p>
           </div>
         </div>
       </section>
 
       <section id="certificates" className="scroll-mt-24 px-5 py-24 sm:px-8 sm:py-32">
         <div className="mx-auto max-w-6xl">
-          <SectionTitle title="Three gift certificates" italic="Get 30% more" />
+          <SectionTitle title="Three gift certificates" />
           <p className="mt-8 max-w-3xl text-base leading-relaxed text-white/85">
             {CERTIFICATE_INTRO}
           </p>
@@ -159,13 +166,9 @@ export function HolidayCertificatesPage() {
                     >
                       {tier.name}
                     </p>
-                    <h3 className="mt-4 font-display text-4xl font-light leading-tight text-white">
-                      You pay {formatDollars(tier.price)}
-                      <span className="mt-2 block text-2xl font-light italic">{tier.towards}</span>
+                    <h3 className="mt-4 font-display text-3xl font-light leading-tight text-white sm:text-4xl">
+                      {tier.offer}
                     </h3>
-                    {tier.includesDraw ? (
-                      <p className="mt-5 text-sm text-white">{DRAW_ENTRY_LINE}</p>
-                    ) : null}
                   </div>
                 </li>
               );
@@ -230,12 +233,11 @@ export function HolidayCertificatesPage() {
           </div>
           <div className="mt-16 max-w-3xl text-base leading-relaxed text-white">
             <p>{DRAW_PLAN_LINE}</p>
-            <p className="mt-4">{DRAW_PLAN_EMAIL}</p>
             <p className="mt-4">{DRAW_AUTO_LINE}</p>
+            <p className="mt-4">{DRAW_PLAN_DELIVERY}</p>
             <div className="mt-10 space-y-4 text-sm leading-relaxed text-white/80">
-              <p>{DRAW_FREE_LINE}</p>
-              <p>{SKILL_TESTING_NOTE}</p>
-              <p>{DRAW_ELIGIBILITY}</p>
+              <p>{DRAW_FINE_PRINT}</p>
+              <p>{META_DISCLAIMER}</p>
               <p>
                 <a href={HOLIDAY_RULES_PATH} className="underline">
                   Read the full contest rules.
@@ -317,10 +319,7 @@ export function HolidayCertificatesPage() {
       <section id="payment" className="scroll-mt-24 px-5 py-24 sm:px-8 sm:py-32">
         <div className="mx-auto max-w-3xl">
           <SectionTitle title="Pay by card" italic="On the payment host" />
-          <p className="mt-8 text-sm leading-relaxed text-white/85">
-            Card payment opens on the payment host. We do not collect card numbers on this site. The
-            buttons stay closed until the GoDaddy links are supplied.
-          </p>
+          <p className="mt-8 text-sm leading-relaxed text-white/85">{PAYMENT_CARD_NOTE}</p>
           <ul className="mt-6 grid gap-3">
             {HOLIDAY_TIERS.map((tier) => {
               const checkout = hostedCheckoutForTier(tier.id);
@@ -350,20 +349,12 @@ export function HolidayCertificatesPage() {
             })}
           </ul>
           {Object.values(CARD_CHECKOUT_URLS).every((url) => !url) ? (
-            <p className="mt-4 text-sm text-white/80">
-              Pay by card stays closed until the GoDaddy links are set.
-            </p>
+            <p className="mt-4 text-sm text-white/80">{PAYMENT_CARD_CLOSED}</p>
           ) : null}
           <h3 className="mt-16 font-display text-3xl font-light text-white">e-Transfer</h3>
-          <p className="mt-4 text-sm leading-relaxed text-white/85">
-            Send an e-Transfer to {ETRANSFER_EMAIL}. Include your name and the certificate you are
-            buying.
-          </p>
+          <p className="mt-4 text-sm leading-relaxed text-white/85">{PAYMENT_ETRANSFER}</p>
           <h3 className="mt-12 font-display text-3xl font-light text-white">Cheque</h3>
-          <p className="mt-4 text-sm leading-relaxed text-white/85">
-            Mail a cheque payable to {CHEQUE_PAYEE}. Include your name and the certificate you are
-            buying.
-          </p>
+          <p className="mt-4 text-sm leading-relaxed text-white/85">{PAYMENT_CHEQUE}</p>
         </div>
       </section>
 
