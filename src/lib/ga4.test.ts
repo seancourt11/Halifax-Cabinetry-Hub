@@ -184,10 +184,9 @@ function runBootstrap(options: {
     };
     listeners.DOMContentLoaded();
   }
-  const queued = Array.isArray((window as { dataLayer?: unknown[] }).dataLayer)
-    ? (window as { dataLayer: unknown[] }).dataLayer.map((entry) =>
-        Array.from(entry as ArrayLike<unknown>),
-      )
+  const dataLayer = (window as unknown as { dataLayer?: unknown }).dataLayer;
+  const queued = Array.isArray(dataLayer)
+    ? dataLayer.map((entry) => Array.from(entry as ArrayLike<unknown>))
     : [];
   return {
     scripts,

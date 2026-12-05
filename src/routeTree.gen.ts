@@ -30,6 +30,7 @@ import { Route as CustomCabinetryTorontoRouteImport } from './routes/custom-cabi
 import { Route as CustomCabinetryVancouverRouteImport } from './routes/custom-cabinetry-vancouver'
 import { Route as CustomCabinetryWinnipegRouteImport } from './routes/custom-cabinetry-winnipeg'
 import { Route as CustomKitchenCabinetsNovaScotiaRouteImport } from './routes/custom-kitchen-cabinets-nova-scotia'
+import { Route as HolidayCertificatesRouteImport } from './routes/holiday-certificates'
 import { Route as InsetFaceFrameCabinetsRouteImport } from './routes/inset-face-frame-cabinets'
 import { Route as LocationsRouteImport } from './routes/locations'
 import { Route as ProjectsRouteImport } from './routes/projects'
@@ -40,11 +41,15 @@ import { Route as SitemapIndexDotxmlRouteImport } from './routes/sitemap-index[.
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as WorkWithUsRouteImport } from './routes/work-with-us'
 import { Route as ApiContactRouteImport } from './routes/api.contact'
+import { Route as HolidayCertificatesIndexRouteImport } from './routes/holiday-certificates.index'
+import { Route as HolidayCertificatesRulesRouteImport } from './routes/holiday-certificates.rules'
 import { Route as ProductsBrandsRouteImport } from './routes/products.brands'
 import { Route as ProductsCabinetStylesRouteImport } from './routes/products.cabinet-styles'
 import { Route as ProductsColoursFinishesRouteImport } from './routes/products.colours-finishes'
 import { Route as ProductsDoorStylesRouteImport } from './routes/products.door-styles'
 import { Route as ProductsVanitiesRouteImport } from './routes/products.vanities'
+import { Route as ApiHolidayCertificatesBuyRouteImport } from './routes/api.holiday-certificates.buy'
+import { Route as ApiHolidayCertificatesEntryRouteImport } from './routes/api.holiday-certificates.entry'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -158,6 +163,11 @@ const CustomKitchenCabinetsNovaScotiaRoute =
     path: '/custom-kitchen-cabinets-nova-scotia',
     getParentRoute: () => rootRouteImport,
   } as any)
+const HolidayCertificatesRoute = HolidayCertificatesRouteImport.update({
+  id: '/holiday-certificates',
+  path: '/holiday-certificates',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const InsetFaceFrameCabinetsRoute = InsetFaceFrameCabinetsRouteImport.update({
   id: '/inset-face-frame-cabinets',
   path: '/inset-face-frame-cabinets',
@@ -209,6 +219,18 @@ const ApiContactRoute = ApiContactRouteImport.update({
   path: '/api/contact',
   getParentRoute: () => rootRouteImport,
 } as any)
+const HolidayCertificatesIndexRoute =
+  HolidayCertificatesIndexRouteImport.update({
+    id: '/',
+    path: '/',
+    getParentRoute: () => HolidayCertificatesRoute,
+  } as any)
+const HolidayCertificatesRulesRoute =
+  HolidayCertificatesRulesRouteImport.update({
+    id: '/rules',
+    path: '/rules',
+    getParentRoute: () => HolidayCertificatesRoute,
+  } as any)
 const ProductsBrandsRoute = ProductsBrandsRouteImport.update({
   id: '/products/brands',
   path: '/products/brands',
@@ -234,6 +256,18 @@ const ProductsVanitiesRoute = ProductsVanitiesRouteImport.update({
   path: '/products/vanities',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiHolidayCertificatesBuyRoute =
+  ApiHolidayCertificatesBuyRouteImport.update({
+    id: '/api/holiday-certificates/buy',
+    path: '/api/holiday-certificates/buy',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const ApiHolidayCertificatesEntryRoute =
+  ApiHolidayCertificatesEntryRouteImport.update({
+    id: '/api/holiday-certificates/entry',
+    path: '/api/holiday-certificates/entry',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -257,6 +291,7 @@ export interface FileRoutesByFullPath {
   '/custom-cabinetry-vancouver': typeof CustomCabinetryVancouverRoute
   '/custom-cabinetry-winnipeg': typeof CustomCabinetryWinnipegRoute
   '/custom-kitchen-cabinets-nova-scotia': typeof CustomKitchenCabinetsNovaScotiaRoute
+  '/holiday-certificates': typeof HolidayCertificatesRouteWithChildren
   '/inset-face-frame-cabinets': typeof InsetFaceFrameCabinetsRoute
   '/locations': typeof LocationsRoute
   '/projects': typeof ProjectsRoute
@@ -267,11 +302,15 @@ export interface FileRoutesByFullPath {
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/work-with-us': typeof WorkWithUsRoute
   '/api/contact': typeof ApiContactRoute
+  '/holiday-certificates/rules': typeof HolidayCertificatesRulesRoute
   '/products/brands': typeof ProductsBrandsRoute
   '/products/cabinet-styles': typeof ProductsCabinetStylesRoute
   '/products/colours-finishes': typeof ProductsColoursFinishesRoute
   '/products/door-styles': typeof ProductsDoorStylesRoute
   '/products/vanities': typeof ProductsVanitiesRoute
+  '/holiday-certificates/': typeof HolidayCertificatesIndexRoute
+  '/api/holiday-certificates/buy': typeof ApiHolidayCertificatesBuyRoute
+  '/api/holiday-certificates/entry': typeof ApiHolidayCertificatesEntryRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -305,11 +344,15 @@ export interface FileRoutesByTo {
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/work-with-us': typeof WorkWithUsRoute
   '/api/contact': typeof ApiContactRoute
+  '/holiday-certificates/rules': typeof HolidayCertificatesRulesRoute
   '/products/brands': typeof ProductsBrandsRoute
   '/products/cabinet-styles': typeof ProductsCabinetStylesRoute
   '/products/colours-finishes': typeof ProductsColoursFinishesRoute
   '/products/door-styles': typeof ProductsDoorStylesRoute
   '/products/vanities': typeof ProductsVanitiesRoute
+  '/holiday-certificates': typeof HolidayCertificatesIndexRoute
+  '/api/holiday-certificates/buy': typeof ApiHolidayCertificatesBuyRoute
+  '/api/holiday-certificates/entry': typeof ApiHolidayCertificatesEntryRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -334,6 +377,7 @@ export interface FileRoutesById {
   '/custom-cabinetry-vancouver': typeof CustomCabinetryVancouverRoute
   '/custom-cabinetry-winnipeg': typeof CustomCabinetryWinnipegRoute
   '/custom-kitchen-cabinets-nova-scotia': typeof CustomKitchenCabinetsNovaScotiaRoute
+  '/holiday-certificates': typeof HolidayCertificatesRouteWithChildren
   '/inset-face-frame-cabinets': typeof InsetFaceFrameCabinetsRoute
   '/locations': typeof LocationsRoute
   '/projects': typeof ProjectsRoute
@@ -344,11 +388,15 @@ export interface FileRoutesById {
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/work-with-us': typeof WorkWithUsRoute
   '/api/contact': typeof ApiContactRoute
+  '/holiday-certificates/rules': typeof HolidayCertificatesRulesRoute
   '/products/brands': typeof ProductsBrandsRoute
   '/products/cabinet-styles': typeof ProductsCabinetStylesRoute
   '/products/colours-finishes': typeof ProductsColoursFinishesRoute
   '/products/door-styles': typeof ProductsDoorStylesRoute
   '/products/vanities': typeof ProductsVanitiesRoute
+  '/holiday-certificates/': typeof HolidayCertificatesIndexRoute
+  '/api/holiday-certificates/buy': typeof ApiHolidayCertificatesBuyRoute
+  '/api/holiday-certificates/entry': typeof ApiHolidayCertificatesEntryRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -374,6 +422,7 @@ export interface FileRouteTypes {
     | '/custom-cabinetry-vancouver'
     | '/custom-cabinetry-winnipeg'
     | '/custom-kitchen-cabinets-nova-scotia'
+    | '/holiday-certificates'
     | '/inset-face-frame-cabinets'
     | '/locations'
     | '/projects'
@@ -384,11 +433,15 @@ export interface FileRouteTypes {
     | '/sitemap.xml'
     | '/work-with-us'
     | '/api/contact'
+    | '/holiday-certificates/rules'
     | '/products/brands'
     | '/products/cabinet-styles'
     | '/products/colours-finishes'
     | '/products/door-styles'
     | '/products/vanities'
+    | '/holiday-certificates/'
+    | '/api/holiday-certificates/buy'
+    | '/api/holiday-certificates/entry'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -422,11 +475,15 @@ export interface FileRouteTypes {
     | '/sitemap.xml'
     | '/work-with-us'
     | '/api/contact'
+    | '/holiday-certificates/rules'
     | '/products/brands'
     | '/products/cabinet-styles'
     | '/products/colours-finishes'
     | '/products/door-styles'
     | '/products/vanities'
+    | '/holiday-certificates'
+    | '/api/holiday-certificates/buy'
+    | '/api/holiday-certificates/entry'
   id:
     | '__root__'
     | '/'
@@ -450,6 +507,7 @@ export interface FileRouteTypes {
     | '/custom-cabinetry-vancouver'
     | '/custom-cabinetry-winnipeg'
     | '/custom-kitchen-cabinets-nova-scotia'
+    | '/holiday-certificates'
     | '/inset-face-frame-cabinets'
     | '/locations'
     | '/projects'
@@ -460,11 +518,15 @@ export interface FileRouteTypes {
     | '/sitemap.xml'
     | '/work-with-us'
     | '/api/contact'
+    | '/holiday-certificates/rules'
     | '/products/brands'
     | '/products/cabinet-styles'
     | '/products/colours-finishes'
     | '/products/door-styles'
     | '/products/vanities'
+    | '/holiday-certificates/'
+    | '/api/holiday-certificates/buy'
+    | '/api/holiday-certificates/entry'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -489,6 +551,7 @@ export interface RootRouteChildren {
   CustomCabinetryVancouverRoute: typeof CustomCabinetryVancouverRoute
   CustomCabinetryWinnipegRoute: typeof CustomCabinetryWinnipegRoute
   CustomKitchenCabinetsNovaScotiaRoute: typeof CustomKitchenCabinetsNovaScotiaRoute
+  HolidayCertificatesRoute: typeof HolidayCertificatesRouteWithChildren
   InsetFaceFrameCabinetsRoute: typeof InsetFaceFrameCabinetsRoute
   LocationsRoute: typeof LocationsRoute
   ProjectsRoute: typeof ProjectsRoute
@@ -504,6 +567,8 @@ export interface RootRouteChildren {
   ProductsColoursFinishesRoute: typeof ProductsColoursFinishesRoute
   ProductsDoorStylesRoute: typeof ProductsDoorStylesRoute
   ProductsVanitiesRoute: typeof ProductsVanitiesRoute
+  ApiHolidayCertificatesBuyRoute: typeof ApiHolidayCertificatesBuyRoute
+  ApiHolidayCertificatesEntryRoute: typeof ApiHolidayCertificatesEntryRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -655,6 +720,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof CustomKitchenCabinetsNovaScotiaRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/holiday-certificates': {
+      id: '/holiday-certificates'
+      path: '/holiday-certificates'
+      fullPath: '/holiday-certificates'
+      preLoaderRoute: typeof HolidayCertificatesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/inset-face-frame-cabinets': {
       id: '/inset-face-frame-cabinets'
       path: '/inset-face-frame-cabinets'
@@ -725,6 +797,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiContactRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/holiday-certificates/': {
+      id: '/holiday-certificates/'
+      path: '/'
+      fullPath: '/holiday-certificates/'
+      preLoaderRoute: typeof HolidayCertificatesIndexRouteImport
+      parentRoute: typeof HolidayCertificatesRoute
+    }
+    '/holiday-certificates/rules': {
+      id: '/holiday-certificates/rules'
+      path: '/rules'
+      fullPath: '/holiday-certificates/rules'
+      preLoaderRoute: typeof HolidayCertificatesRulesRouteImport
+      parentRoute: typeof HolidayCertificatesRoute
+    }
     '/products/brands': {
       id: '/products/brands'
       path: '/products/brands'
@@ -760,8 +846,35 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ProductsVanitiesRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/holiday-certificates/buy': {
+      id: '/api/holiday-certificates/buy'
+      path: '/api/holiday-certificates/buy'
+      fullPath: '/api/holiday-certificates/buy'
+      preLoaderRoute: typeof ApiHolidayCertificatesBuyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/holiday-certificates/entry': {
+      id: '/api/holiday-certificates/entry'
+      path: '/api/holiday-certificates/entry'
+      fullPath: '/api/holiday-certificates/entry'
+      preLoaderRoute: typeof ApiHolidayCertificatesEntryRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
+
+interface HolidayCertificatesRouteChildren {
+  HolidayCertificatesRulesRoute: typeof HolidayCertificatesRulesRoute
+  HolidayCertificatesIndexRoute: typeof HolidayCertificatesIndexRoute
+}
+
+const HolidayCertificatesRouteChildren: HolidayCertificatesRouteChildren = {
+  HolidayCertificatesRulesRoute: HolidayCertificatesRulesRoute,
+  HolidayCertificatesIndexRoute: HolidayCertificatesIndexRoute,
+}
+
+const HolidayCertificatesRouteWithChildren =
+  HolidayCertificatesRoute._addFileChildren(HolidayCertificatesRouteChildren)
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
@@ -785,6 +898,7 @@ const rootRouteChildren: RootRouteChildren = {
   CustomCabinetryVancouverRoute: CustomCabinetryVancouverRoute,
   CustomCabinetryWinnipegRoute: CustomCabinetryWinnipegRoute,
   CustomKitchenCabinetsNovaScotiaRoute: CustomKitchenCabinetsNovaScotiaRoute,
+  HolidayCertificatesRoute: HolidayCertificatesRouteWithChildren,
   InsetFaceFrameCabinetsRoute: InsetFaceFrameCabinetsRoute,
   LocationsRoute: LocationsRoute,
   ProjectsRoute: ProjectsRoute,
@@ -800,6 +914,8 @@ const rootRouteChildren: RootRouteChildren = {
   ProductsColoursFinishesRoute: ProductsColoursFinishesRoute,
   ProductsDoorStylesRoute: ProductsDoorStylesRoute,
   ProductsVanitiesRoute: ProductsVanitiesRoute,
+  ApiHolidayCertificatesBuyRoute: ApiHolidayCertificatesBuyRoute,
+  ApiHolidayCertificatesEntryRoute: ApiHolidayCertificatesEntryRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

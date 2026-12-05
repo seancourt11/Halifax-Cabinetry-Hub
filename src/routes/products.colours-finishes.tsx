@@ -87,7 +87,9 @@ function ColoursFinishesPage() {
   const INITIAL_PAINTS = 6;
   const [paintsExpanded, setPaintsExpanded] = useState(false);
   // Only show swatches backed by a real hand-finished door render — never flat colour blocks.
-  const paintsWithDoors = paintColors.filter((c) => c.image);
+  const paintsWithDoors = paintColors.filter(
+    (c): c is (typeof paintColors)[number] & { image: string } => Boolean(c.image),
+  );
   const visiblePaints = paintsExpanded ? paintsWithDoors : paintsWithDoors.slice(0, INITIAL_PAINTS);
   const hiddenPaints = paintsWithDoors.length - INITIAL_PAINTS;
 
