@@ -18,6 +18,7 @@ import {
   CERTIFICATE_INTRO,
   CHARITY_BODY,
   DRAW_AUTO_LINE,
+  DRAW_EYEBROW,
   DRAW_FINE_PRINT,
   DRAW_PLAN_DELIVERY,
   DRAW_PLAN_LINE,
@@ -104,6 +105,7 @@ export function HolidayCertificatesPage() {
             <p className="mt-5 max-w-2xl font-display text-xl font-light leading-snug text-[#F6F1E7] sm:text-3xl">
               {HOLIDAY_HERO.chance}
             </p>
+            <p className="mt-3 text-sm leading-relaxed text-[#F6F1E7]">{HOLIDAY_HERO.drawn}</p>
             <p className="mt-4 max-w-2xl text-base leading-relaxed text-white sm:text-lg">
               {HOLIDAY_HERO.sale}
             </p>
@@ -204,7 +206,15 @@ export function HolidayCertificatesPage() {
 
       <section id="draw" className="scroll-mt-24 px-5 py-24 sm:px-8 sm:py-32">
         <div className="mx-auto max-w-6xl">
-          <SectionTitle title="Win towards your dream kitchen" italic="The prize draw" />
+          <p
+            className="font-sans text-[11px] font-medium uppercase tracking-[0.22em]"
+            style={{ color: BRASS }}
+          >
+            {DRAW_EYEBROW}
+          </p>
+          <div className="mt-4">
+            <SectionTitle title="Win towards your dream kitchen" />
+          </div>
           <p className="mt-8 max-w-3xl text-base leading-relaxed text-white/85">{DRAW_INTRO}</p>
           <div className="relative mt-16 min-h-[28rem] overflow-hidden">
             <ResponsiveImg

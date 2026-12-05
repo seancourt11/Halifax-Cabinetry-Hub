@@ -1,4 +1,4 @@
-import { META_DISCLAIMER } from "./holiday-certificates.ts";
+import { DRAW_BOUGHT_BY, ENTRY_CLOSES_LABEL, META_DISCLAIMER } from "./holiday-certificates.ts";
 
 export type RuleBlock =
   { type: "p" | "note"; text: string } | { type: "list"; items: readonly string[] };
@@ -16,7 +16,7 @@ export type RuleSection = {
 export const RULES_PENDING = {
   startDate: "December 8, 2026",
   contractDeadline: "June 30, 2027",
-  drawDate: "January 5, 2027",
+  drawDate: "December 24, 2026",
   nonWinnerDeletion: "90 days",
   winnersListAvailable: "January 31, 2027",
 } as const;
@@ -45,7 +45,7 @@ export const HOLIDAY_RULE_SECTIONS: readonly RuleSection[] = [
     blocks: [
       {
         type: "p",
-        text: `The Contest begins on ${RULES_PENDING.startDate} at 12:00 AM Atlantic Time (AT) and ends on December 24, 2026 at 11:59 PM AT (the "Contest Period"). Entries received after the end of the Contest Period are not eligible. The Sponsor's server clock is the official time.`,
+        text: `The Contest begins on ${RULES_PENDING.startDate} at 12:00 AM Atlantic Time (AT) and ends on ${ENTRY_CLOSES_LABEL} (the "Contest Period"). Entries received after the end of the Contest Period are not eligible. The Sponsor's server clock is the official time.`,
       },
     ],
   },
@@ -66,7 +66,7 @@ export const HOLIDAY_RULE_SECTIONS: readonly RuleSection[] = [
       { type: "p", text: "Each person may enter once only. There are two ways to enter." },
       {
         type: "note",
-        text: "(a) With a purchase. Certificates of $1,500 or more are automatically entered: buy a $1,500 or $5,000 Gift Certificate from the Sponsor during the Contest Period and receive one automatic entry. The $500 Gift Certificates do not come with an entry. A purchase is not required to enter and does not improve your chances.",
+        text: `(a) With a purchase. Certificates of $1,500 or more are automatically entered: buy a $1,500 or $5,000 Gift Certificate from the Sponsor during the Contest Period and receive one automatic entry. The $500 Gift Certificates do not come with an entry. ${DRAW_BOUGHT_BY} A purchase is not required to enter and does not improve your chances.`,
       },
       {
         type: "note",
@@ -125,7 +125,7 @@ export const HOLIDAY_RULE_SECTIONS: readonly RuleSection[] = [
     blocks: [
       {
         type: "p",
-        text: `Three winners will be selected in a random draw from all eligible entries on or about ${RULES_PENDING.drawDate} at the Sponsor's office in Halifax, Nova Scotia. The first name drawn wins the grand prize, the second the second prize and the third the third prize. A person can win only one prize.`,
+        text: `Three winners will be selected in a random draw from all eligible entries on ${RULES_PENDING.drawDate} after the Contest Period ends, at the Sponsor's office in Halifax, Nova Scotia. The first name drawn wins the grand prize, the second the second prize and the third the third prize. A person can win only one prize.`,
       },
     ],
   },

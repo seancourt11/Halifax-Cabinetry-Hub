@@ -15,6 +15,8 @@ import {
   HOLIDAY_MAX_TOTAL_BYTES,
   HOLIDAY_PRIZES,
   HOLIDAY_TIERS,
+  ENTRY_CLOSED_MESSAGE,
+  ENTRY_CLOSES_AT,
   SALE_CLOSED_MESSAGE,
   SALE_ENDS_AT,
 } from "../data/holiday-certificates.ts";
@@ -36,6 +38,8 @@ import {
 
 const NOW = Date.parse("2026-12-05T15:00:00.000Z");
 const AFTER_SALE = Date.parse("2026-12-25T05:00:00.000Z");
+const ENTRY_NOON = Date.parse("2026-12-24T12:00:00-04:00");
+const AFTER_ENTRY = ENTRY_NOON + 1000;
 
 function protection(extra: Record<string, string> = {}) {
   return {
@@ -615,7 +619,50 @@ test("a holiday certificate draw entry is counted once", async () => {
   assert.match(second.sent[0].text, /Count only one entry/);
 });
 
-test("free entries close with the certificate sale", async () => {
+test("free entries close at noon on December 24 and certificate requests stay open", async () => {
+  assert.equal(ENTRY_CLOSES_AT, "2026-12-24T12:00:00-04:00");
+  assert.equal(ENTRY_NOON, Date.parse("2026-12-24T16:00:00.000Z"));
+
+  const atNoon = harness({ now: ENTRY_NOON });
+  const noonEntry = await handleHolidayEntry(
+    post(
+      "http://localhost/api/holiday-certificates/entry",
+      entryFields({ formStartedAt: String(ENTRY_NOON - 10_000) }),
+    ),
+    atNoon.deps,
+  );
+  assert.equal(noonEntry.status, 200);
+  assert.match(atNoon.sent[0].text, /Christmas Eve, December 24, 2026/);
+
+  const afterNoon = harness({ now: AFTER_ENTRY });
+  const lateEntry = await handleHolidayEntry(
+    post(
+      "http://localhost/api/holiday-certificates/entry",
+      entryFields({ formStartedAt: String(AFTER_ENTRY - 10_000) }),
+    ),
+    afterNoon.deps,
+  );
+  assert.equal(lateEntry.status, 400);
+  assert.equal((await bodyOf(lateEntry)).error, ENTRY_CLOSED_MESSAGE);
+  assert.equal(afterNoon.sent.length, 0);
+
+  const lateBuy = harness({ now: AFTER_ENTRY });
+  const bought = await handleHolidayBuy(
+    post(
+      "http://localhost/api/holiday-certificates/buy",
+      buyFields({
+        tier: "1500",
+        drawEntry: "yes",
+        formStartedAt: String(AFTER_ENTRY - 10_000),
+      }),
+    ),
+    lateBuy.deps,
+  );
+  assert.equal(bought.status, 200);
+  assert.match(lateBuy.sent[0].text, /not entered/);
+  assert.equal(lateBuy.sent[0].text.includes("Draw entry recorded"), false);
+  assert.match(lateBuy.sent[1].text, /not entered/);
+
   const closed = harness({ now: AFTER_SALE });
   const response = await handleHolidayEntry(
     post(
@@ -625,7 +672,7 @@ test("free entries close with the certificate sale", async () => {
     closed.deps,
   );
   assert.equal(response.status, 400);
-  assert.equal((await bodyOf(response)).error, SALE_CLOSED_MESSAGE);
+  assert.equal((await bodyOf(response)).error, ENTRY_CLOSED_MESSAGE);
   assert.equal(closed.sent.length, 0);
 });
 
@@ -654,6 +701,7 @@ test("rendered holiday copy has no bracket placeholders, charity mention, or em 
     faq: page.HOLIDAY_FAQ,
     why: page.WHY_HEMPSTON,
     draw: [
+      page.DRAW_EYEBROW,
       page.DRAW_INTRO,
       page.DRAW_PLAN_LINE,
       page.DRAW_AUTO_LINE,
@@ -700,12 +748,21 @@ test("rendered holiday copy has no bracket placeholders, charity mention, or em 
   );
   assert.equal(rules.RULES_PENDING.startDate, "December 8, 2026");
   assert.equal(rules.RULES_PENDING.contractDeadline, "June 30, 2027");
-  assert.equal(rules.RULES_PENDING.drawDate, "January 5, 2027");
+  assert.equal(rules.RULES_PENDING.drawDate, "December 24, 2026");
   assert.equal(rules.RULES_PENDING.nonWinnerDeletion, "90 days");
   assert.equal(rules.RULES_PENDING.winnersListAvailable, "January 31, 2027");
   assert.match(rendered, /December 8, 2026/);
   assert.match(rendered, /June 30, 2027/);
-  assert.match(rendered, /January 5, 2027/);
+  assert.equal(page.HOLIDAY_HERO.drawn, "Winners drawn Christmas Eve.");
+  assert.equal(page.DRAW_EYEBROW, "Winners drawn Christmas Eve, December 24");
+  assert.equal(page.DRAW_INTRO, "Three winners will be drawn on Christmas Eve, December 24, 2026.");
+  assert.match(rendered, /Entries close December 24, 2026 at 12:00 PM \(noon\) AT/);
+  assert.match(
+    rendered,
+    /Only certificates bought by 12:00 PM \(noon\) AT on December 24, 2026 are entered/,
+  );
+  assert.equal(rendered.includes("early January"), false);
+  assert.equal(rendered.includes("11:59 PM"), false);
   assert.match(rendered, /deleted 90 days after the draw/);
   assert.match(rendered, /after January 31, 2027/);
   assert.equal(rendered.includes("Upgrade Certificate"), false);

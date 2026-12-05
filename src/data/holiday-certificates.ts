@@ -15,9 +15,13 @@ export const HOLIDAY_RATE_NAMESPACE = "hempston-holiday";
 /** Brass hairline for this promo only. Do not add it to the global theme. */
 export const HOLIDAY_GOLD = "#A8864A";
 
-/** December 24, 2026 at 11:59:59 p.m. Atlantic Standard Time. */
+/** Certificate requests stay open until 11:59:59 p.m. Atlantic on December 24, 2026. */
 export const SALE_ENDS_AT = "2026-12-24T23:59:59-04:00";
 export const SALE_ENDS_LABEL = "December 24, 2026 at 11:59 PM AT";
+
+/** Free entries and automatic certificate entries close at noon Atlantic. */
+export const ENTRY_CLOSES_AT = "2026-12-24T12:00:00-04:00";
+export const ENTRY_CLOSES_LABEL = "December 24, 2026 at 12:00 PM (noon) AT";
 
 /** Same bonus on every Gift Certificate. Credits are derived from this. */
 export const BONUS_PERCENT = 30;
@@ -31,6 +35,7 @@ export const HOLIDAY_HERO = {
   eyebrow: "GIFT CERTIFICATES",
   h1: "Give the gift of a new kitchen",
   chance: "Enter for a chance to win up to $25,000 towards your new kitchen.",
+  drawn: "Winners drawn Christmas Eve.",
   sale: "Gift certificates from $500. On sale until December 24, 2026.",
   primaryCta: "Request yours",
   secondaryCta: "Enter the prize draw for free",
@@ -209,13 +214,15 @@ export const HOLIDAY_PRIZES = [
   },
 ] as const;
 
-export const DRAW_INTRO = "Three winners will be drawn in early January 2027.";
+export const DRAW_EYEBROW = "Winners drawn Christmas Eve, December 24";
+export const DRAW_INTRO = "Three winners will be drawn on Christmas Eve, December 24, 2026.";
 
 export const DRAW_AUTO_LINE = "Certificates of $1,500 or more are automatically entered to win.";
 export const DRAW_PLAN_LINE = "Send us your design proposal or floor plan for a chance to win.";
 export const DRAW_PLAN_DELIVERY = `Plans by email to ${EMAIL} or upload here, free with no obligation to buy or to book.`;
-export const DRAW_FINE_PRINT =
-  "No purchase necessary. One entry per person. Open to Nova Scotia homeowners aged 19 and over. Skill-testing question required. Entries close December 24, 2026 at 11:59 PM AT. Prizes have no cash value, and winners agree to project photos.";
+export const DRAW_BOUGHT_BY =
+  "Only certificates bought by 12:00 PM (noon) AT on December 24, 2026 are entered.";
+export const DRAW_FINE_PRINT = `No purchase necessary. One entry per person. Open to Nova Scotia homeowners aged 19 and over. Skill-testing question required. Entries close ${ENTRY_CLOSES_LABEL}. ${DRAW_BOUGHT_BY} Prizes have no cash value, and winners agree to project photos.`;
 
 /** Plan uploads. Server checks these again. The browser list is only a hint. */
 export const PLAN_MAX_FILES = 3;
@@ -276,7 +283,7 @@ export const HOLIDAY_FAQ = [
   },
   {
     q: "Do I have to buy a certificate to enter the prize draw?",
-    a: "No. No purchase is necessary. You can enter for free with an upload of your plans, design package, sketch or photos, or with a short written description of your kitchen project. Buying a $1,500 Gift Certificate or a $5,000 Gift Certificate enters you automatically. There is one entry per person either way.",
+    a: `No. No purchase is necessary. You can enter for free with an upload of your plans, design package, sketch or photos, or with a short written description of your kitchen project. Buying a $1,500 Gift Certificate or a $5,000 Gift Certificate enters you automatically. ${DRAW_BOUGHT_BY} There is one entry per person either way. Entries close ${ENTRY_CLOSES_LABEL}.`,
   },
   {
     q: "Who can enter the prize draw?",
@@ -284,7 +291,7 @@ export const HOLIDAY_FAQ = [
   },
   {
     q: "When are the winners drawn?",
-    a: "In early January 2027. Winners are contacted directly.",
+    a: `Entries close ${ENTRY_CLOSES_LABEL}. Three winners will be drawn on Christmas Eve, December 24, 2026. Winners are contacted directly.`,
   },
   {
     q: "How do I pay?",
@@ -357,14 +364,13 @@ export const CARD_CHECKOUT_URLS: Record<HolidayTierId, string | null> = {
 
 export const BUY_TERMS = `${CERTIFICATE_TERMS} ${CERTIFICATE_NUMBER_NOTE}`;
 
-export const ENTRY_TERMS =
-  "No purchase necessary. One entry per person. Entries close December 24, 2026 at 11:59 PM AT.";
+export const ENTRY_TERMS = `No purchase necessary. One entry per person. Entries close ${ENTRY_CLOSES_LABEL}.`;
 
 export const BUY_CONFIRMATION =
   "Thank you. We have your request and will email you within one business day to confirm your order and payment details.";
 
 export const ENTRY_CONFIRMATION =
-  "You are entered. Good luck! Winners will be drawn in early January 2027.";
+  "You are entered. Good luck! Winners will be drawn on Christmas Eve, December 24, 2026.";
 
 export const SKILL_TESTING_NOTE =
   "A mathematical skill-testing question is asked of selected winners after the draw, not on this form. Sample, final question set by Hempston: (15 x 4) + 20 - 8 = ?";
@@ -372,7 +378,9 @@ export const SKILL_TESTING_NOTE =
 export const ENTRY_NEEDS_DETAIL =
   "Add at least one allowed file, or a short description of your kitchen project (at least 20 characters). A free entry does not need both.";
 
-export const SALE_CLOSED_MESSAGE = `Entries and certificate requests closed on ${SALE_ENDS_LABEL}. Email ${EMAIL} or call ${PHONE_DISPLAY} if you need help.`;
+export const SALE_CLOSED_MESSAGE = `Certificate requests closed at the end of December 24, 2026. Email ${EMAIL} or call ${PHONE_DISPLAY} if you need help.`;
+
+export const ENTRY_CLOSED_MESSAGE = `Free entries closed at 12:00 PM (noon) AT on December 24, 2026. Email ${EMAIL} or call ${PHONE_DISPLAY} if you need help.`;
 
 export function formatDollars(amount: number) {
   return `$${amount.toLocaleString("en-CA")}`;
@@ -388,6 +396,11 @@ export function tierById(id: string): HolidayTier | undefined {
 
 export function saleIsOpen(now: number) {
   return now <= Date.parse(SALE_ENDS_AT);
+}
+
+/** Noon on December 24 is still in time. A later timestamp is closed. */
+export function entriesAreOpen(now: number) {
+  return now <= Date.parse(ENTRY_CLOSES_AT);
 }
 
 export function isNovaScotia(province: string) {

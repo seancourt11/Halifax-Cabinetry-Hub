@@ -5,6 +5,8 @@ import {
   BUY_CONFIRMATION,
   CHARITY_BODY,
   FEED_NS_CREDIT_ENABLED,
+  ENTRY_CLOSED_MESSAGE,
+  ENTRY_CONFIRMATION,
   ENTRY_NEEDS_DETAIL,
   FILES_NOT_ACCEPTED,
   HOLIDAY_RATE_NAMESPACE,
@@ -13,6 +15,7 @@ import {
   NS_ADDRESS_MESSAGE,
   SALE_CLOSED_MESSAGE,
   charityDollars,
+  entriesAreOpen,
   formatDollars,
   isNovaScotia,
   isNovaScotiaPostal,
@@ -483,8 +486,17 @@ export async function handleHolidayBuy(request: Request, deps: HolidayHandlerDep
   if (!tier) return invalid("Choose a certificate.");
   const checkout = safeCheckoutRedirect(ready.checkout(tier.id));
   const quantity = Number(data.quantity);
-  const wantsDraw = tier.includesDraw && data.drawEntry === "yes";
+  const askedForDraw = tier.includesDraw && data.drawEntry === "yes";
+  const drawOpen = entriesAreOpen(ready.now);
+  const wantsDraw = askedForDraw && drawOpen;
   const claim = wantsDraw ? await ready.claimDraw(data.email, data.phone) : null;
+  const drawLine = wantsDraw
+    ? `Prize draw: ${drawNote(claim ?? "unchecked")} Winners will be drawn on Christmas Eve, December 24, 2026.`
+    : askedForDraw
+      ? "Prize draw: this request is after 12:00 PM (noon) AT on December 24, 2026, so it is not entered."
+      : tier.includesDraw
+        ? "Prize draw: eligibility box was not checked, so no entry was counted."
+        : "Prize draw: this certificate does not include an entry.";
   const gift = data.givingGift === "yes";
   const charityEach = charityDollars(tier.price);
 
@@ -503,11 +515,7 @@ export async function handleHolidayBuy(request: Request, deps: HolidayHandlerDep
         `Price each: ${formatDollars(tier.price)}`,
         `Price total: ${formatDollars(tier.price * quantity)}`,
         `Towards the kitchen, each: ${tier.towards}`,
-        wantsDraw
-          ? `Prize draw: ${drawNote(claim ?? "unchecked")}`
-          : tier.includesDraw
-            ? "Prize draw: eligibility box was not checked, so no entry was counted."
-            : "Prize draw: this certificate does not include an entry.",
+        drawLine,
         FEED_NS_CREDIT_ENABLED ? `Charity: ${CHARITY_BODY}` : null,
         FEED_NS_CREDIT_ENABLED
           ? `Charity from the amount paid, each certificate: ${formatDollars(charityEach)}`
@@ -546,6 +554,7 @@ export async function handleHolidayBuy(request: Request, deps: HolidayHandlerDep
         `Quantity: ${quantity}`,
         `Amount: ${formatDollars(tier.price)} each (${formatDollars(tier.price * quantity)} total).`,
         `Towards your kitchen: ${tier.towards}.`,
+        drawLine,
         "No payment has been taken yet.",
         "",
         "Hempston Home",
@@ -578,7 +587,7 @@ export async function handleHolidayEntry(request: Request, deps: HolidayHandlerD
 
   const blocked = await screen(parsed.fields, request, ready);
   if (blocked) return blocked;
-  if (!saleIsOpen(ready.now)) return invalid(SALE_CLOSED_MESSAGE);
+  if (!entriesAreOpen(ready.now)) return invalid(ENTRY_CLOSED_MESSAGE);
 
   const claim = await ready.claimDraw(data.email, data.phone);
 
@@ -598,6 +607,7 @@ export async function handleHolidayEntry(request: Request, deps: HolidayHandlerD
         "Sales lead: same inbox as consultation requests (info@hempstonhome.com).",
         "Draw entry only. This is not an order and not a payment.",
         drawNote(claim),
+        ENTRY_CONFIRMATION,
         "The skill-testing question is asked of selected winners after the draw. It was not collected on this form.",
         "",
         `Name: ${data.name}`,
