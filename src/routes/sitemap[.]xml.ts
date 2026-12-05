@@ -90,6 +90,18 @@ export const Route = createFileRoute("/sitemap.xml")({
             priority: "0.8",
             lastmod: "2026-11-05",
           },
+          {
+            path: "/holiday-certificates",
+            changefreq: "weekly",
+            priority: "0.6",
+            lastmod: "2026-12-05",
+          },
+          {
+            path: "/holiday-certificates/rules",
+            changefreq: "weekly",
+            priority: "0.4",
+            lastmod: "2026-12-05",
+          },
         ];
 
         const urls = entries.map((e) =>

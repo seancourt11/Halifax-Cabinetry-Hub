@@ -1,12 +1,15 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
-import { HOLIDAY_PATH } from "@/data/holiday-certificates";
+import { HOLIDAY_PATH, HOLIDAY_RULES_PATH } from "@/data/holiday-certificates";
+import { SITE_URL } from "@/lib/schema";
 import {
   HOLIDAY_RULE_SECTIONS,
   RULES_PREAMBLE,
   RULES_TITLE,
 } from "@/data/holiday-certificate-rules";
+
+const CANONICAL = `${SITE_URL}${HOLIDAY_RULES_PATH}`;
 
 export const Route = createFileRoute("/holiday-certificates/rules")({
   head: () => ({
@@ -14,12 +17,11 @@ export const Route = createFileRoute("/holiday-certificates/rules")({
       { title: "Holiday Kitchen Prize Draw official rules | Hempston Home" },
       {
         name: "description",
-        content:
-          "Official rules for the Hempston Home Holiday Kitchen Prize Draw. Preview only. Not published.",
+        content: "Official rules for the Hempston Home Holiday Kitchen Prize Draw.",
       },
-      { name: "robots", content: "noindex, nofollow, noarchive" },
-      { name: "googlebot", content: "noindex, nofollow, noarchive" },
+      { property: "og:url", content: CANONICAL },
     ],
+    links: [{ rel: "canonical", href: CANONICAL }],
   }),
   component: HolidayRulesPage,
 });
@@ -27,9 +29,6 @@ export const Route = createFileRoute("/holiday-certificates/rules")({
 function HolidayRulesPage() {
   return (
     <div className="min-h-screen bg-background">
-      <p className="bg-foreground px-5 py-3 text-center text-[11px] font-medium uppercase tracking-[0.16em] text-background">
-        Preview only. This page is not published.
-      </p>
       <SiteHeader />
       <article className="mx-auto max-w-3xl px-5 py-16 sm:px-8 sm:py-24">
         <h1 className="font-display text-4xl text-foreground sm:text-5xl">{RULES_TITLE}</h1>

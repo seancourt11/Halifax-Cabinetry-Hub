@@ -3,9 +3,8 @@ import { HolidayCertificatesPage } from "@/components/holiday-certificates-page"
 import { HOLIDAY_FAQ, HOLIDAY_PATH, SEO_DESCRIPTION, SEO_TITLE } from "@/data/holiday-certificates";
 import { faqPageSchema, SITE_URL } from "@/lib/schema";
 
-/**
- * Unlisted preview. robots noindex is set here and again with X-Robots-Tag in vercel.json.
- */
+const CANONICAL = `${SITE_URL}${HOLIDAY_PATH}`;
+
 export const Route = createFileRoute("/holiday-certificates/")({
   head: () => ({
     meta: [
@@ -13,9 +12,9 @@ export const Route = createFileRoute("/holiday-certificates/")({
       { name: "description", content: SEO_DESCRIPTION },
       { property: "og:title", content: SEO_TITLE },
       { property: "og:description", content: SEO_DESCRIPTION },
-      { name: "robots", content: "noindex, nofollow, noarchive" },
-      { name: "googlebot", content: "noindex, nofollow, noarchive" },
+      { property: "og:url", content: CANONICAL },
     ],
+    links: [{ rel: "canonical", href: CANONICAL }],
     scripts: [
       {
         type: "application/ld+json",
