@@ -6,9 +6,10 @@ import { ResponsiveImg } from "@/components/responsive-img";
 import { VisibleFaq } from "@/components/visible-faq";
 import heroKitchen from "@/assets/projects/dba-pl-island-kitchen.jpg";
 import kentKitchen from "@/assets/projects/dba-kent-kitchen-1.jpg";
-import modernOakKitchen from "@/assets/projects/modern-marble-kitchen.jpg";
-import showKitchen from "@/assets/hempston-kitchen.jpg";
-import oakDetail from "@/assets/projects/white-oak-cabinet-detail.jpg";
+import henHouseVanity from "@/assets/projects/reeded-oak-vanity.jpg";
+import dieppeBuiltIns from "@/assets/projects/moncton-built-ins-fireplace-wall.jpg";
+
+const mapleVanity = "/images/vanities/recent/natural-maple-six-drawer-double-vanity.webp";
 import {
   BUILT_INS_NOTE,
   CERTIFICATE_FINE_PRINT,
@@ -41,16 +42,16 @@ const tierPhotos: Record<HolidayTierId, { src: string; alt: string }> = {
     alt: "House on Kent: painted kitchen with a white oak island and exposed ceiling beams",
   },
   upgrade: {
-    src: modernOakKitchen,
-    alt: "Light oak kitchen with a marble island and a brass hood",
+    src: henHouseVanity,
+    alt: "Reeded white oak vanity with a marble counter, built for Hen House",
   },
   holiday: {
-    src: showKitchen,
-    alt: "White oak kitchen with a marble backsplash and a wood ceiling",
+    src: dieppeBuiltIns,
+    alt: "Painted built-in cabinets and a fireplace surround for a home in Dieppe, New Brunswick",
   },
   priority: {
-    src: oakDetail,
-    alt: "Rift-cut white oak cabinet doors and drawers",
+    src: mapleVanity,
+    alt: "Natural maple six-drawer double vanity, installed",
   },
 };
 
