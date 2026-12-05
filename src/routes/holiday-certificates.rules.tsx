@@ -1,8 +1,14 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
-import { HOLIDAY_PATH, HOLIDAY_RULES_PATH } from "@/data/holiday-certificates";
-import { SITE_URL } from "@/lib/schema";
+import {
+  HOLIDAY_PAGE_NAME,
+  HOLIDAY_PATH,
+  HOLIDAY_RULES_PATH,
+  RULES_PAGE_TITLE,
+} from "@/data/holiday-certificates";
+import { breadcrumbSchema, SITE_URL } from "@/lib/schema";
+import { INSTAGRAM_URL } from "@/lib/site";
 import {
   HOLIDAY_RULE_SECTIONS,
   RULES_PREAMBLE,
@@ -11,17 +17,54 @@ import {
 
 const CANONICAL = `${SITE_URL}${HOLIDAY_RULES_PATH}`;
 
+function InstagramTag({ text }: { text: string }) {
+  const parts = text.split("Hempston Home");
+  return parts.map((part, index) => (
+    <span key={index}>
+      {part}
+      {index < parts.length - 1 ? (
+        <a href={INSTAGRAM_URL} className="underline">
+          Hempston Home
+        </a>
+      ) : null}
+    </span>
+  ));
+}
+
 export const Route = createFileRoute("/holiday-certificates/rules")({
   head: () => ({
     meta: [
-      { title: "Holiday Kitchen Prize Draw official rules | Hempston Home" },
+      { title: RULES_PAGE_TITLE },
       {
         name: "description",
-        content: "Official rules for the Hempston Home Holiday Kitchen Prize Draw.",
+        content: "Official prize draw rules for Hempston Home Holiday Gift Certificates.",
       },
+      { property: "og:title", content: RULES_PAGE_TITLE },
       { property: "og:url", content: CANONICAL },
+      { name: "twitter:title", content: RULES_PAGE_TITLE },
     ],
     links: [{ rel: "canonical", href: CANONICAL }],
+    scripts: [
+      {
+        type: "application/ld+json",
+        children: JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "WebPage",
+          name: "Holiday Gift Certificates: Prize Draw Rules",
+          url: CANONICAL,
+        }),
+      },
+      {
+        type: "application/ld+json",
+        children: JSON.stringify(
+          breadcrumbSchema([
+            { name: "Home", item: "/" },
+            { name: HOLIDAY_PAGE_NAME, item: HOLIDAY_PATH },
+            { name: "Prize Draw Rules", item: HOLIDAY_RULES_PATH },
+          ]),
+        ),
+      },
+    ],
   }),
   component: HolidayRulesPage,
 });
@@ -38,7 +81,7 @@ function HolidayRulesPage() {
           ))}
         </div>
         {HOLIDAY_RULE_SECTIONS.map((section) => (
-          <section key={section.id} className="mt-10">
+          <section key={section.id} id={section.id} className="mt-10">
             <h2 className="font-display text-3xl">{section.heading}</h2>
             <div className="mt-3 grid gap-3 text-sm leading-relaxed text-muted-foreground">
               {section.blocks.map((block, index) => {
@@ -54,7 +97,7 @@ function HolidayRulesPage() {
                 if (block.type === "note") {
                   return (
                     <p key={index} className="font-medium text-foreground">
-                      {block.text}
+                      {block.instagramTag ? <InstagramTag text={block.text} /> : block.text}
                     </p>
                   );
                 }
@@ -65,7 +108,7 @@ function HolidayRulesPage() {
         ))}
         <p className="mt-8">
           <a href={HOLIDAY_PATH} className="underline">
-            Back to Holiday Kitchen Certificates
+            Back to Holiday Gift Certificates
           </a>
         </p>
       </article>

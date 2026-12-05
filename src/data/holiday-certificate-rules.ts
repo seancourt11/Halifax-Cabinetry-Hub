@@ -1,7 +1,8 @@
 import { DRAW_BOUGHT_BY, ENTRY_CLOSES_LABEL, META_DISCLAIMER } from "./holiday-certificates.ts";
 
 export type RuleBlock =
-  { type: "p" | "note"; text: string } | { type: "list"; items: readonly string[] };
+  | { type: "p" | "note"; text: string; instagramTag?: boolean }
+  | { type: "list"; items: readonly string[] };
 
 export type RuleSection = {
   id: string;
@@ -63,7 +64,10 @@ export const HOLIDAY_RULE_SECTIONS: readonly RuleSection[] = [
     id: "entry",
     heading: "4. How to enter",
     blocks: [
-      { type: "p", text: "Each person may enter once only. There are two ways to enter." },
+      {
+        type: "p",
+        text: "Each person receives one entry, plus one bonus entry for sharing the Sponsor's holiday Story (maximum two entries in total per person). There are three ways to enter: (a) with a purchase, (b) free, and (c) the bonus entry.",
+      },
       {
         type: "note",
         text: `(a) With a purchase. Certificates of $1,500 or more are automatically entered: buy a $1,500 or $5,000 Gift Certificate from the Sponsor during the Contest Period and receive one automatic entry. The $500 Gift Certificates do not come with an entry. ${DRAW_BOUGHT_BY} A purchase is not required to enter and does not improve your chances.`,
@@ -82,7 +86,12 @@ export const HOLIDAY_RULE_SECTIONS: readonly RuleSection[] = [
       },
       {
         type: "note",
-        text: "One entry per person, whether by purchase or by the free method. Multiple entries from the same person (identified by name, email or phone) will be reduced to one. Automated, bulk or third-party entries are void. The Sponsor may disqualify anyone who tampers with the entry process.",
+        instagramTag: true,
+        text: "(c) Bonus entry: share our Story (Instagram only). During the Contest Period, share the Sponsor's Hempston holiday Story to your own Instagram Story from a public Instagram account, and tag Hempston Home in it. Doing so is free and earns one (1) bonus entry. The bonus entry is in addition to your entry under (a) or (b). There is one bonus entry per person, so a person can have a maximum of two (2) entries in total. The Sponsor counts only the tags and shares it can see, and a Story that is private, deleted before the draw, or does not tag Hempston Home does not earn a bonus entry. The bonus entry is available through Instagram Stories only; it is not offered on Facebook.",
+      },
+      {
+        type: "note",
+        text: "One base entry per person, whether by purchase or by the free method, plus one bonus entry under (c) (two entries in total at most). Multiple base entries from the same person (identified by name, email or phone) will be reduced to one. Automated, bulk or third-party entries are void. The Sponsor may disqualify anyone who tampers with the entry process.",
       },
     ],
   },

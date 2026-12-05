@@ -616,7 +616,8 @@ test("a holiday certificate draw entry is counted once", async () => {
     second.deps,
   );
   assert.equal(again.status, 200);
-  assert.match(second.sent[0].text, /Count only one entry/);
+  assert.match(second.sent[0].text, /Count only one base entry/);
+  assert.match(second.sent[0].text, /Instagram Story bonus entry/);
 });
 
 test("free entries close at noon on December 24 and certificate requests stay open", async () => {
@@ -706,6 +707,10 @@ test("rendered holiday copy has no bracket placeholders, charity mention, or em 
       page.DRAW_PLAN_LINE,
       page.DRAW_AUTO_LINE,
       page.DRAW_PLAN_DELIVERY,
+      page.DRAW_BONUS_BEFORE,
+      page.DRAW_BONUS_NAME,
+      page.DRAW_BONUS_AFTER,
+      page.DRAW_BASE_LIMIT,
       page.DRAW_FINE_PRINT,
       page.META_DISCLAIMER,
       page.SKILL_TESTING_NOTE,
@@ -761,6 +766,29 @@ test("rendered holiday copy has no bracket placeholders, charity mention, or em 
     rendered,
     /Only certificates bought by 12:00 PM \(noon\) AT on December 24, 2026 are entered/,
   );
+  assert.equal(page.SEO_TITLE, "Holiday Gift Certificates | Hempston Home");
+  assert.equal(
+    page.RULES_PAGE_TITLE,
+    "Holiday Gift Certificates: Prize Draw Rules | Hempston Home",
+  );
+  assert.equal(page.HOLIDAY_HERO.eyebrow, "HOLIDAY GIFT CERTIFICATES");
+  assert.equal(page.HOLIDAY_HERO.h1, "Give the gift of a new kitchen");
+  assert.equal(page.HOLIDAY_PATH, "/holiday-certificates");
+  assert.match(
+    rendered,
+    /Each person receives one entry, plus one bonus entry for sharing the Sponsor's holiday Story/,
+  );
+  assert.match(rendered, /\(c\) Bonus entry: share our Story \(Instagram only\)/);
+  assert.match(
+    rendered,
+    /One base entry per person, whether by purchase or by the free method, plus one bonus entry under \(c\)/,
+  );
+  assert.match(rendered, /How do I get a bonus entry/);
+  assert.match(rendered, /The bonus is on Instagram Stories only/);
+  assert.match(rendered, /plus one Instagram Story bonus entry \(two at most\)/);
+  assert.equal(rendered.includes("One entry per person."), false);
+  assert.equal(rendered.includes("Each person may enter once only"), false);
+  assert.match(rules.RULES_PREAMBLE.join(" "), /Instagram or Facebook \(Meta\)/);
   assert.equal(rendered.includes("early January"), false);
   assert.equal(rendered.includes("11:59 PM"), false);
   assert.match(rendered, /deleted 90 days after the draw/);

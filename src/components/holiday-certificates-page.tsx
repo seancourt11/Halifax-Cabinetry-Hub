@@ -18,6 +18,10 @@ import {
   CERTIFICATE_INTRO,
   CHARITY_BODY,
   DRAW_AUTO_LINE,
+  DRAW_BASE_LIMIT,
+  DRAW_BONUS_AFTER,
+  DRAW_BONUS_BEFORE,
+  DRAW_BONUS_NAME,
   DRAW_EYEBROW,
   DRAW_FINE_PRINT,
   DRAW_PLAN_DELIVERY,
@@ -40,6 +44,7 @@ import {
   RULES_SUMMARY,
   WHY_HEMPSTON,
 } from "@/data/holiday-certificates";
+import { INSTAGRAM_URL } from "@/lib/site";
 
 const prizeVanity = "/images/vanities/recent/oak-multi-drawer-vanity-marble-top.webp";
 
@@ -241,10 +246,18 @@ export function HolidayCertificatesPage() {
               ))}
             </ul>
           </div>
-          <div className="mt-16 max-w-3xl text-base leading-relaxed text-white">
+          <div id="how-to-enter" className="mt-16 max-w-3xl text-base leading-relaxed text-white">
             <p>{DRAW_PLAN_LINE}</p>
             <p className="mt-4">{DRAW_AUTO_LINE}</p>
             <p className="mt-4">{DRAW_PLAN_DELIVERY}</p>
+            <p className="mt-4">
+              {DRAW_BONUS_BEFORE}
+              <a href={INSTAGRAM_URL} className="underline">
+                {DRAW_BONUS_NAME}
+              </a>
+              {DRAW_BONUS_AFTER}
+            </p>
+            <p className="mt-4">{DRAW_BASE_LIMIT}</p>
             <div className="mt-10 space-y-4 text-sm leading-relaxed text-white/80">
               <p>{DRAW_FINE_PRINT}</p>
               <p>{META_DISCLAIMER}</p>
@@ -314,7 +327,7 @@ export function HolidayCertificatesPage() {
         </div>
       </section>
 
-      <section className="px-5 py-24 sm:px-8 sm:py-32">
+      <section id="faq" className="px-5 py-24 sm:px-8 sm:py-32">
         <div className="mx-auto max-w-3xl">
           <SectionTitle title="FAQ" />
           <VisibleFaq
@@ -322,6 +335,11 @@ export function HolidayCertificatesPage() {
             className="mt-12"
             questionClassName="font-display text-2xl font-light text-white"
             answerClassName="mt-3 text-sm leading-relaxed text-white/80"
+            linkPhrase={{
+              phrase: "Hempston Home",
+              href: INSTAGRAM_URL,
+              onlyWhen: "tag Hempston Home",
+            }}
           />
         </div>
       </section>
