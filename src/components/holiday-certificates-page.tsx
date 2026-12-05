@@ -4,12 +4,12 @@ import { HolidayBuyForm } from "@/components/holiday-buy-form";
 import { HolidayEntryForm } from "@/components/holiday-entry-form";
 import { ResponsiveImg } from "@/components/responsive-img";
 import { VisibleFaq } from "@/components/visible-faq";
+import peterLoweKitchen from "@/assets/projects/dba-pl-kitchen-1.jpg";
 import heroKitchen from "@/assets/projects/dba-pl-island-kitchen.jpg";
-import kentKitchen from "@/assets/projects/dba-kent-kitchen-1.jpg";
-import henHouseVanity from "@/assets/projects/reeded-oak-vanity.jpg";
+import kentIsland from "@/assets/projects/dba-kent-kitchen-1.jpg";
+import kentCoffee from "@/assets/projects/dba-kent-kitchen-2.jpg";
 import dieppeBuiltIns from "@/assets/projects/moncton-built-ins-fireplace-wall.jpg";
-
-const mapleVanity = "/images/vanities/recent/natural-maple-six-drawer-double-vanity.webp";
+import henHouseVanity from "@/assets/projects/reeded-oak-vanity.jpg";
 import {
   BUILT_INS_NOTE,
   CERTIFICATE_FINE_PRINT,
@@ -33,25 +33,27 @@ import {
   formatDollars,
 } from "@/data/holiday-certificates";
 
+const prizeVanity = "/images/vanities/recent/oak-multi-drawer-vanity-marble-top.webp";
+
 const hairline =
   "inline-flex min-h-12 items-center justify-center border px-6 text-center text-[11px] font-medium uppercase tracking-[0.2em]";
 
 const tierPhotos: Record<HolidayTierId, { src: string; alt: string }> = {
   gift: {
-    src: kentKitchen,
-    alt: "House on Kent: painted kitchen with a white oak island and exposed ceiling beams",
-  },
-  upgrade: {
     src: henHouseVanity,
     alt: "Reeded white oak vanity with a marble counter, built for Hen House",
+  },
+  upgrade: {
+    src: kentCoffee,
+    alt: "House on Kent: hidden coffee station in inset kitchen cabinetry",
   },
   holiday: {
     src: dieppeBuiltIns,
     alt: "Painted built-in cabinets and a fireplace surround for a home in Dieppe, New Brunswick",
   },
   priority: {
-    src: mapleVanity,
-    alt: "Natural maple six-drawer double vanity, installed",
+    src: peterLoweKitchen,
+    alt: "House on Peter Lowe: open kitchen with a timber ceiling, dark island, and brick backsplash",
   },
 };
 
@@ -161,25 +163,36 @@ export function HolidayCertificatesPage() {
         id="draw"
         className="scroll-mt-24 border-t border-border px-5 py-16 sm:px-8 sm:py-24"
       >
-        <div className="mx-auto max-w-3xl">
+        <div className="mx-auto max-w-5xl">
           <h2 className="font-display text-4xl text-foreground sm:text-5xl">
             Win towards your dream kitchen: the prize draw
           </h2>
-          <p className="mt-4 text-base leading-relaxed">{DRAW_INTRO}</p>
-          <ul className="mt-8 grid gap-3">
-            {HOLIDAY_PRIZES.map((prize) => (
-              <li key={prize.id} className="border border-border px-5 py-4">
-                <p
-                  className="text-[11px] font-medium uppercase tracking-[0.18em]"
-                  style={{ color: HOLIDAY_GOLD }}
-                >
-                  {prize.place}
-                </p>
-                <p className="mt-2 text-base">{prize.label}</p>
-              </li>
-            ))}
-          </ul>
-          <div className="mt-8 text-sm leading-relaxed">
+          <p className="mt-4 max-w-3xl text-base leading-relaxed">{DRAW_INTRO}</p>
+          <div className="mt-8 grid items-stretch gap-6 lg:grid-cols-2">
+            <ResponsiveImg
+              src={prizeVanity}
+              alt="Oak multi-drawer double vanity with brass knobs and a marble countertop"
+              width={848}
+              height={480}
+              loading="lazy"
+              sizes="(min-width: 1024px) 42vw, 100vw"
+              className="h-56 w-full object-cover sm:h-72 lg:h-full"
+            />
+            <ul className="grid gap-3">
+              {HOLIDAY_PRIZES.map((prize) => (
+                <li key={prize.id} className="border border-border px-5 py-4">
+                  <p
+                    className="text-[11px] font-medium uppercase tracking-[0.18em]"
+                    style={{ color: HOLIDAY_GOLD }}
+                  >
+                    {prize.place}
+                  </p>
+                  <p className="mt-2 text-base">{prize.label}</p>
+                </li>
+              ))}
+            </ul>
+          </div>
+          <div className="mt-8 max-w-3xl text-sm leading-relaxed">
             <p className="font-medium">How to enter:</p>
             <ul className="mt-3 grid gap-2">
               <li>
@@ -212,24 +225,35 @@ export function HolidayCertificatesPage() {
         </div>
       </section>
 
-      <section className="border-t border-border px-5 py-16 sm:px-8 sm:py-24">
-        <div className="mx-auto max-w-3xl">
+      <section id="how-it-works" className="border-t border-border px-5 py-16 sm:px-8 sm:py-24">
+        <div className="mx-auto max-w-5xl">
           <h2 className="font-display text-4xl text-foreground">How it works</h2>
-          <ol className="mt-8 grid gap-6">
-            {HOW_IT_WORKS.map((step, index) => (
-              <li key={step.title} className="grid grid-cols-[auto_1fr] gap-4">
-                <span className="font-display text-3xl" style={{ color: HOLIDAY_GOLD }}>
-                  {index + 1}
-                </span>
-                <span>
-                  <span className="block font-medium">{step.title}</span>
-                  <span className="mt-1 block text-sm leading-relaxed text-muted-foreground">
-                    {step.body}
+          <div className="mt-8 grid items-stretch gap-6 lg:grid-cols-2">
+            <div className="relative min-h-72">
+              <ResponsiveImg
+                src={kentIsland}
+                alt="House on Kent: inset kitchen with a white oak island and a corner window"
+                loading="lazy"
+                sizes="(min-width: 1024px) 42vw, 100vw"
+                className="absolute inset-0 h-full w-full object-cover"
+              />
+            </div>
+            <ol className="grid content-center gap-6">
+              {HOW_IT_WORKS.map((step, index) => (
+                <li key={step.title} className="grid grid-cols-[auto_1fr] gap-4">
+                  <span className="font-display text-3xl" style={{ color: HOLIDAY_GOLD }}>
+                    {index + 1}
                   </span>
-                </span>
-              </li>
-            ))}
-          </ol>
+                  <span>
+                    <span className="block font-medium">{step.title}</span>
+                    <span className="mt-1 block text-sm leading-relaxed text-muted-foreground">
+                      {step.body}
+                    </span>
+                  </span>
+                </li>
+              ))}
+            </ol>
+          </div>
         </div>
       </section>
 
