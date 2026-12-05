@@ -30,7 +30,7 @@ export const HOLIDAY_HERO = {
   primaryCta: "Request a certificate",
   secondaryCta: "Enter the prize draw for free",
   imageAlt:
-    "Glen Haven custom white painted kitchen with a stained white oak island and painted beams",
+    "House on Peter Lowe: painted kitchen with a dark stained island, brick backsplash, and wood ceiling beams",
 } as const;
 
 /** Set when a 2026 price lock is approved. Null hides the line. */

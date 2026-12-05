@@ -4,7 +4,11 @@ import { HolidayBuyForm } from "@/components/holiday-buy-form";
 import { HolidayEntryForm } from "@/components/holiday-entry-form";
 import { ResponsiveImg } from "@/components/responsive-img";
 import { VisibleFaq } from "@/components/visible-faq";
-import heroKitchen from "@/assets/projects/gh-oak-island-painted-beams.jpg";
+import heroKitchen from "@/assets/projects/dba-pl-island-kitchen.jpg";
+import kentKitchen from "@/assets/projects/dba-kent-kitchen-1.jpg";
+import modernOakKitchen from "@/assets/projects/modern-marble-kitchen.jpg";
+import showKitchen from "@/assets/hempston-kitchen.jpg";
+import oakDetail from "@/assets/projects/white-oak-cabinet-detail.jpg";
 import {
   BUILT_INS_NOTE,
   CERTIFICATE_FINE_PRINT,
@@ -17,6 +21,7 @@ import {
   HOLIDAY_FAQ,
   HOLIDAY_GOLD,
   HOLIDAY_HERO,
+  type HolidayTierId,
   HOLIDAY_PRIZES,
   HOLIDAY_RULES_PATH,
   HOLIDAY_TIERS,
@@ -29,6 +34,25 @@ import {
 
 const hairline =
   "inline-flex min-h-12 items-center justify-center border px-6 text-center text-[11px] font-medium uppercase tracking-[0.2em]";
+
+const tierPhotos: Record<HolidayTierId, { src: string; alt: string }> = {
+  gift: {
+    src: kentKitchen,
+    alt: "House on Kent: painted kitchen with a white oak island and exposed ceiling beams",
+  },
+  upgrade: {
+    src: modernOakKitchen,
+    alt: "Light oak kitchen with a marble island and a brass hood",
+  },
+  holiday: {
+    src: showKitchen,
+    alt: "White oak kitchen with a marble backsplash and a wood ceiling",
+  },
+  priority: {
+    src: oakDetail,
+    alt: "Rift-cut white oak cabinet doors and drawers",
+  },
+};
 
 export function HolidayCertificatesPage() {
   return (
@@ -86,19 +110,31 @@ export function HolidayCertificatesPage() {
           </p>
           {BUILT_INS_NOTE ? <p className="mt-3 text-sm">{BUILT_INS_NOTE}</p> : null}
           <ul className="mt-10 grid gap-4 sm:grid-cols-2">
-            {HOLIDAY_TIERS.map((tier) => (
-              <li key={tier.id} className="flex flex-col border border-border p-6">
-                <p
-                  className="text-[11px] font-medium uppercase tracking-[0.18em]"
-                  style={{ color: HOLIDAY_GOLD }}
-                >
-                  {tier.name}
-                </p>
-                <p className="mt-3 text-sm">You pay {formatDollars(tier.price)}</p>
-                <h3 className="mt-2 font-display text-3xl text-foreground">{tier.towards}</h3>
-                <p className="mt-4 text-sm leading-relaxed">{tier.includes}</p>
-              </li>
-            ))}
+            {HOLIDAY_TIERS.map((tier) => {
+              const photo = tierPhotos[tier.id];
+              return (
+                <li key={tier.id} className="flex flex-col border border-border">
+                  <ResponsiveImg
+                    src={photo.src}
+                    alt={photo.alt}
+                    sizes="(min-width: 640px) 40vw, 100vw"
+                    loading="eager"
+                    className="aspect-[4/3] w-full object-cover"
+                  />
+                  <div className="flex flex-1 flex-col p-6">
+                    <p
+                      className="text-[11px] font-medium uppercase tracking-[0.18em]"
+                      style={{ color: HOLIDAY_GOLD }}
+                    >
+                      {tier.name}
+                    </p>
+                    <p className="mt-3 text-sm">You pay {formatDollars(tier.price)}</p>
+                    <h3 className="mt-2 font-display text-3xl text-foreground">{tier.towards}</h3>
+                    <p className="mt-4 text-sm leading-relaxed">{tier.includes}</p>
+                  </div>
+                </li>
+              );
+            })}
           </ul>
           <p className="mt-8 max-w-3xl text-sm leading-relaxed text-muted-foreground">
             {CERTIFICATE_FINE_PRINT}
