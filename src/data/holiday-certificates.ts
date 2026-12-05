@@ -27,12 +27,14 @@ export const ENTRY_CLOSES_LABEL = "December 24, 2026 at 12:00 PM (noon) AT";
 export const BONUS_PERCENT = 30;
 export const BONUS_LINE = `Get ${BONUS_PERCENT}% more`;
 
-export const SEO_TITLE = "Give the gift of a new kitchen | Hempston Home";
+export const HOLIDAY_PAGE_NAME = "Holiday Gift Certificates";
+export const SEO_TITLE = `${HOLIDAY_PAGE_NAME} | Hempston Home`;
+export const RULES_PAGE_TITLE = "Holiday Gift Certificates: Prize Draw Rules | Hempston Home";
 export const SEO_DESCRIPTION =
   "Enter for a chance to win up to $25,000 towards your new kitchen. Gift certificates from $500. On sale until December 24, 2026.";
 
 export const HOLIDAY_HERO = {
-  eyebrow: "GIFT CERTIFICATES",
+  eyebrow: "HOLIDAY GIFT CERTIFICATES",
   h1: "Give the gift of a new kitchen",
   chance: "Enter for a chance to win up to $25,000 towards your new kitchen.",
   drawn: "Winners drawn Christmas Eve.",
@@ -222,7 +224,13 @@ export const DRAW_PLAN_LINE = "Send us your design proposal or floor plan for a 
 export const DRAW_PLAN_DELIVERY = `Plans by email to ${EMAIL} or upload here, free with no obligation to buy or to book.`;
 export const DRAW_BOUGHT_BY =
   "Only certificates bought by 12:00 PM (noon) AT on December 24, 2026 are entered.";
-export const DRAW_FINE_PRINT = `No purchase necessary. One entry per person. Open to Nova Scotia homeowners aged 19 and over. Skill-testing question required. Entries close ${ENTRY_CLOSES_LABEL}. ${DRAW_BOUGHT_BY} Prizes have no cash value, and winners agree to project photos.`;
+export const DRAW_BONUS_BEFORE =
+  "Bonus entry (Instagram only): share our holiday Story to your own Instagram Story from a public account and tag ";
+export const DRAW_BONUS_NAME = "Hempston Home";
+export const DRAW_BONUS_AFTER =
+  " for one bonus entry. One bonus entry per person, so two entries in total at most.";
+export const DRAW_BASE_LIMIT = `One base entry per person, whether you buy or enter free, plus the one bonus entry above. Open to Nova Scotia homeowners aged 19 and over. Entries close ${ENTRY_CLOSES_LABEL}.`;
+export const DRAW_FINE_PRINT = `No purchase necessary. One entry per person, plus one Instagram Story bonus entry (two at most). Open to Nova Scotia homeowners aged 19 and over. Skill-testing question required. Entries close ${ENTRY_CLOSES_LABEL}. ${DRAW_BOUGHT_BY} Prizes have no cash value, and winners agree to project photos.`;
 
 /** Plan uploads. Server checks these again. The browser list is only a hint. */
 export const PLAN_MAX_FILES = 3;
@@ -283,11 +291,15 @@ export const HOLIDAY_FAQ = [
   },
   {
     q: "Do I have to buy a certificate to enter the prize draw?",
-    a: `No. No purchase is necessary. You can enter for free with an upload of your plans, design package, sketch or photos, or with a short written description of your kitchen project. Buying a $1,500 Gift Certificate or a $5,000 Gift Certificate enters you automatically. ${DRAW_BOUGHT_BY} There is one entry per person either way. Entries close ${ENTRY_CLOSES_LABEL}.`,
+    a: `No. No purchase is necessary. You can enter for free with an upload of your plans, design package, sketch or photos, or with a short written description of your kitchen project. Buying a $1,500 Gift Certificate or a $5,000 Gift Certificate enters you automatically. ${DRAW_BOUGHT_BY} One base entry per person, whether you buy or enter free, plus one Instagram Story bonus entry (two at most). Entries close ${ENTRY_CLOSES_LABEL}.`,
   },
   {
     q: "Who can enter the prize draw?",
     a: "Nova Scotia homeowners aged 19 and over.",
+  },
+  {
+    q: "How do I get a bonus entry?",
+    a: "Share our holiday Story to your own Instagram Story from a public account and tag Hempston Home. You get one bonus entry, one per person, for two entries in total at most. The bonus is on Instagram Stories only.",
   },
   {
     q: "When are the winners drawn?",
@@ -364,7 +376,7 @@ export const CARD_CHECKOUT_URLS: Record<HolidayTierId, string | null> = {
 
 export const BUY_TERMS = `${CERTIFICATE_TERMS} ${CERTIFICATE_NUMBER_NOTE}`;
 
-export const ENTRY_TERMS = `No purchase necessary. One entry per person. Entries close ${ENTRY_CLOSES_LABEL}.`;
+export const ENTRY_TERMS = `No purchase necessary. One entry per person, plus one Instagram Story bonus entry (two at most). Entries close ${ENTRY_CLOSES_LABEL}.`;
 
 export const BUY_CONFIRMATION =
   "Thank you. We have your request and will email you within one business day to confirm your order and payment details.";

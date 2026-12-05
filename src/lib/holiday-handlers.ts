@@ -36,6 +36,7 @@ import {
   type HostedCheckout,
 } from "./holiday-checkout.ts";
 import { readPlanEntry } from "./holiday-plan-files.ts";
+import { INSTAGRAM_URL } from "./site.ts";
 
 /**
  * Server handlers for the hidden holiday certificate preview.
@@ -453,14 +454,16 @@ function addressLines(data: { street: string; city: string; province: string; po
   return [data.street, `${data.city}, ${data.province} ${data.postal}`];
 }
 
+const BONUS_MAIL = `One base entry per person, plus one Instagram Story bonus entry (two at most). Bonus: share the holiday Story from a public Instagram account and tag Hempston Home at ${INSTAGRAM_URL}. Instagram Stories only.`;
+
 function drawNote(claim: DrawClaim) {
   if (claim === "duplicate") {
-    return "Draw entry already on file for this email or phone. Count only one entry.";
+    return `Draw entry already on file for this email or phone. Count only one base entry. ${BONUS_MAIL}`;
   }
   if (claim === "unchecked") {
-    return "Draw dedup could not be checked. Please look for another entry with this email or phone before counting a second entry.";
+    return `Draw dedup could not be checked. Please look for another entry with this email or phone before counting a second base entry. ${BONUS_MAIL}`;
   }
-  return "Draw entry recorded. One entry per person.";
+  return `Draw entry recorded. ${BONUS_MAIL}`;
 }
 
 export async function handleHolidayBuy(request: Request, deps: HolidayHandlerDeps = {}) {
@@ -506,7 +509,7 @@ export async function handleHolidayBuy(request: Request, deps: HolidayHandlerDep
       replyTo: data.email,
       attachments: [],
       text: [
-        "Holiday kitchen certificate REQUEST TO BUY",
+        "Holiday Gift Certificates REQUEST TO BUY",
         "This is not a payment. No card was collected. No payment has been taken.",
         "",
         `Certificate: ${tier.name}`,
@@ -603,7 +606,7 @@ export async function handleHolidayEntry(request: Request, deps: HolidayHandlerD
         })),
       ),
       text: [
-        "Holiday kitchen certificate FREE ENTRY (no purchase)",
+        "Holiday Gift Certificates FREE ENTRY (no purchase)",
         "Sales lead: same inbox as consultation requests (info@hempstonhome.com).",
         "Draw entry only. This is not an order and not a payment.",
         drawNote(claim),
