@@ -24,12 +24,12 @@ export const BONUS_PERCENT = 30;
 export const BONUS_LINE = `Get ${BONUS_PERCENT}% more`;
 
 export const SEO_TITLE = `${BONUS_LINE} towards a Hempston kitchen | Hempston Home`;
-export const SEO_DESCRIPTION = `${BONUS_LINE} towards your custom Hempston kitchen. Gift Certificates are on sale until December 24, 2026.`;
+export const SEO_DESCRIPTION = `${BONUS_LINE} towards your custom Hempston kitchen or built-in. Gift Certificates are on sale until December 24, 2026.`;
 
 export const HOLIDAY_HERO = {
   eyebrow: "GIFT CERTIFICATES",
   h1: "Give the gift of a new kitchen",
-  sub: `${BONUS_LINE} towards your custom Hempston kitchen. On sale until December 24, 2026.`,
+  sub: `${BONUS_LINE} towards your custom Hempston kitchen or built-in. On sale until December 24, 2026.`,
   primaryCta: "Request a certificate",
   secondaryCta: "Enter the prize draw for free",
   imageAlt:

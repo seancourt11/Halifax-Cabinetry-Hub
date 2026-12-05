@@ -165,7 +165,7 @@ export const HOLIDAY_RULE_SECTIONS: readonly RuleSection[] = [
     blocks: [
       {
         type: "p",
-        text: "Certificates are on sale until December 24, 2026. The amount you paid never expires. The bonus value applies to a kitchen booked by March 31, 2027. One certificate per project, applied towards the final contract price. Certificates are transferable. [LAWYER: confirm compliance with Nova Scotia gift card rules, including refund and fee terms.]",
+        text: "Certificates are on sale until December 24, 2026. The amount you paid never expires. One certificate per project, including the amount paid and the bonus value, is applied towards the final contract price of a kitchen or built-in booked by March 31, 2027. Certificates are transferable. [LAWYER: confirm compliance with Nova Scotia gift card rules, including refund and fee terms.]",
       },
     ],
   },

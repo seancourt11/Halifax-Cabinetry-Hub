@@ -629,5 +629,8 @@ test("draft copy uses a 30 percent bonus, names Gift Certificates, and has no em
   assert.equal(CHARITY_BODY, FEED_NS_LINE);
   assert.equal(charityCopy(false), "");
   assert.match(blob, /Get 30% more/);
+  assert.equal(blob.match(/or built-in/g)?.length, 3);
+  assert.match(HOLIDAY_HERO.sub, /kitchen or built-in/);
+  assert.match(SEO_DESCRIPTION, /kitchen or built-in/);
   assert.equal(RULES_BANNER, "Draft, pending legal review");
 });
