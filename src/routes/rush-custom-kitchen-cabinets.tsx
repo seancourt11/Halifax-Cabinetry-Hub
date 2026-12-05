@@ -23,10 +23,11 @@ import {
   SITE_URL,
 } from "@/lib/schema";
 import { ResponsiveImg } from "@/components/responsive-img";
+import { HeroPhoto } from "@/components/hero-photo";
 import { heroImagePreload } from "@/lib/image-srcset";
+import { modernMarbleKitchenHero } from "@/lib/hero-photos";
 import { PHONE_DISPLAY, PHONE_TEL } from "@/lib/site";
 
-import heroImg from "@/assets/projects/modern-marble-kitchen.jpg";
 import processImg from "@/assets/projects/white-oak-cabinet-detail.jpg";
 import shakerImg from "@/assets/projects/gh-white-cabinets-brass-hood.jpg";
 import islandImg from "@/assets/projects/nwc-oak-island-kitchen.jpg";
@@ -37,6 +38,7 @@ const PAGE_TITLE = "Rush Custom Kitchen Cabinets | Hempston Home";
 const PAGE_DESC =
   "Need custom kitchen cabinets fast? Hempston Home can design, build and install qualifying kitchens in about 6 weeks, with the rush premium quoted up front.";
 const CANONICAL = `${SITE_URL}/rush-custom-kitchen-cabinets`;
+const heroImg = modernMarbleKitchenHero.src;
 const ABSOLUTE_IMAGE = `${SITE_URL}${heroImg}`;
 
 const faqs = [
@@ -208,11 +210,11 @@ function RushPage() {
       {/* HERO */}
       <section className="relative isolate overflow-hidden">
         <div className="absolute inset-0 -z-10">
-          <ResponsiveImg
+          <HeroPhoto
             src={heroImg}
-            sizes="100vw"
+            width={modernMarbleKitchenHero.width}
+            height={modernMarbleKitchenHero.height}
             alt="Custom kitchen cabinetry delivered on a rush timeline"
-            fetchPriority="high"
             className="h-full w-full object-cover opacity-30"
           />
           <div className="absolute inset-0 bg-gradient-to-b from-[oklch(0.14_0_0)]/60 via-[oklch(0.14_0_0)]/70 to-[oklch(0.14_0_0)]" />

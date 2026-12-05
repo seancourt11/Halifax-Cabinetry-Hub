@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { intrinsicSize, responsiveAvifSrcSet, responsiveSrcSet } from "./image-srcset.ts";
+import { heroImagePreload, intrinsicSize, responsiveAvifSrcSet, responsiveSrcSet } from "./image-srcset.ts";
+import { glenHavenOakIslandHero } from "./hero-photos.ts";
 
 const hero = "/assets/img/abe647848c02ee3e-w1280h1436-s800h898.webp";
 
@@ -33,6 +34,23 @@ test("a file that did not need a smaller sibling has no srcset", () => {
 
 test("the old -1600.webp name is not labeled 1600w", () => {
   assert.equal(responsiveSrcSet("/assets/img/abc-1600.webp"), undefined);
+});
+
+test("a public hero offers a mobile avif and preloads the 800 file", () => {
+  const src = glenHavenOakIslandHero.src;
+  assert.equal(
+    responsiveSrcSet(src),
+    "/images/heroes/glen-haven-oak-island-kitchen-480.webp 480w, /images/heroes/glen-haven-oak-island-kitchen-800.webp 800w, /images/heroes/glen-haven-oak-island-kitchen-1280.webp 1280w",
+  );
+  assert.equal(
+    responsiveAvifSrcSet(src),
+    "/images/heroes/glen-haven-oak-island-kitchen-480.avif 480w, /images/heroes/glen-haven-oak-island-kitchen-800.avif 800w, /images/heroes/glen-haven-oak-island-kitchen-1280.avif 1280w",
+  );
+  assert.deepEqual(intrinsicSize(src), { width: 1280, height: 1436 });
+  const preload = heroImagePreload(src);
+  assert.equal(preload.href, "/images/heroes/glen-haven-oak-island-kitchen-800.avif");
+  assert.equal(preload.fetchPriority, "high");
+  assert.equal(preload.imageSizes, "100vw");
 });
 
 test("catalogue webp still pairs the real width with an 800 sibling", () => {

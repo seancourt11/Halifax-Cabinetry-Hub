@@ -10,6 +10,7 @@ import {
 import { useEffect, type ReactNode } from "react";
 
 import { GoogleAnalytics } from "../components/google-analytics";
+import { VercelAnalytics } from "../components/vercel-analytics";
 import appCss from "../styles.css?url";
 import { GA_BOOTSTRAP_SCRIPT } from "../lib/ga4";
 import { reportLovableError } from "../lib/lovable-error-reporting";
@@ -119,13 +120,6 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         rel: "stylesheet",
         href: appCss,
       },
-      { rel: "preconnect", href: "https://fonts.googleapis.com" },
-      { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
-      {
-        rel: "preload",
-        as: "style",
-        href: "https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Jost:wght@300;400;500;600&display=swap",
-      },
     ],
     scripts: [
       {
@@ -145,22 +139,21 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
   errorComponent: ErrorComponent,
 });
 
-const FONT_HREF =
-  "https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Jost:wght@300;400;500;600&display=swap";
+const FONT_CSS = "/fonts/fonts.css";
 
 function RootShell({ children }: { children: ReactNode }) {
   return (
     <html lang="en">
       <head>
         <HeadContent />
-        {/* Non-render-blocking font CSS. The preload above starts the download. */}
+        {/* Fonts load after the first paint so they do not compete with the hero. */}
         <script
           dangerouslySetInnerHTML={{
-            __html: `(()=>{var h=${JSON.stringify(FONT_HREF)};var l=document.createElement("link");l.rel="stylesheet";l.href=h;l.media="print";l.onload=function(){this.media="all"};document.head.appendChild(l)})();`,
+            __html: `(()=>{function load(){var l=document.createElement("link");l.rel="stylesheet";l.href=${JSON.stringify(FONT_CSS)};document.head.appendChild(l)}if(document.readyState==="complete")load();else window.addEventListener("load",load,{once:true})})();`,
           }}
         />
         <noscript>
-          <link rel="stylesheet" href={FONT_HREF} />
+          <link rel="stylesheet" href={FONT_CSS} />
         </noscript>
         <script dangerouslySetInnerHTML={{ __html: GA_BOOTSTRAP_SCRIPT }} />
       </head>
@@ -178,6 +171,7 @@ function RootComponent() {
   return (
     <QueryClientProvider client={queryClient}>
       <GoogleAnalytics />
+      <VercelAnalytics />
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
       <main>
         <Outlet />

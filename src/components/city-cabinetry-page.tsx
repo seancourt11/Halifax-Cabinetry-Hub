@@ -22,6 +22,7 @@ import { StickyConsultationCTA } from "@/components/sticky-consultation-cta";
 import { VisibleFaq } from "@/components/visible-faq";
 import { BuiltInCanadaLine } from "@/components/built-in-canada";
 import { ResponsiveImg } from "@/components/responsive-img";
+import { HeroPhoto } from "@/components/hero-photo";
 import { heroImagePreload } from "@/lib/image-srcset";
 import { showcaseGallery, insetGallery2026 } from "@/data/door-gallery-2026";
 import { buildCityFaqs, cityPages, nearbyCitiesFor, type CityPageData } from "@/data/city-pages";
@@ -422,12 +423,9 @@ export function CityCabinetryPage({ city }: { city: CityPageData }) {
 
       {/* HERO */}
       <section className="relative">
-        <ResponsiveImg
+        <HeroPhoto
           src={heroImg.full}
-          sizes="100vw"
           alt="Custom kitchen cabinetry by Hempston Home"
-          fetchPriority="high"
-          decoding="async"
           className="h-[86vh] min-h-[560px] w-full object-cover"
         />
         <div className="absolute inset-0 bg-gradient-to-r from-black/75 via-black/40 to-transparent" />

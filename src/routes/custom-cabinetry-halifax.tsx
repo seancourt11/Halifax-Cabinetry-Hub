@@ -10,7 +10,9 @@ import {
 } from "@/lib/schema";
 import { VisibleFaq } from "@/components/visible-faq";
 import { ResponsiveImg } from "@/components/responsive-img";
+import { HeroPhoto } from "@/components/hero-photo";
 import { heroImagePreload } from "@/lib/image-srcset";
+import { glenHavenOakIslandHero } from "@/lib/hero-photos";
 import { BuiltInCanadaLine } from "@/components/built-in-canada";
 import {
   HALIFAX_BUILD_SENTENCE,
@@ -456,7 +458,7 @@ export const Route = createFileRoute("/custom-cabinetry-halifax")({
       { name: "twitter:description", content: PAGE_DESC },
       { name: "twitter:image", content: ABSOLUTE_IMAGE },
     ],
-    links: [{ rel: "canonical", href: ABSOLUTE_URL }, heroImagePreload(projGhOakIsland)],
+    links: [{ rel: "canonical", href: ABSOLUTE_URL }, heroImagePreload(glenHavenOakIslandHero.src)],
     scripts: [
       {
         type: "application/ld+json",
@@ -527,12 +529,11 @@ function HalifaxPage() {
 
       {/* HERO */}
       <section className="relative">
-        <ResponsiveImg
-          src={projGhOakIsland}
-          sizes="100vw"
+        <HeroPhoto
+          src={glenHavenOakIslandHero.src}
+          width={glenHavenOakIslandHero.width}
+          height={glenHavenOakIslandHero.height}
           alt="Custom kitchen cabinets in a Halifax home: painted shaker perimeter and a white oak island by Hempston Home"
-          fetchPriority="high"
-          decoding="sync"
           className="h-[86vh] min-h-[560px] w-full object-cover"
         />
         <div className="absolute inset-0 bg-gradient-to-r from-black/90 via-black/72 to-black/35" />

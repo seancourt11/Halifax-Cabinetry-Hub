@@ -4,7 +4,9 @@ import { SiteFooter } from "@/components/site-footer";
 import { StickyConsultationCTA } from "@/components/sticky-consultation-cta";
 import { VisibleFaq } from "@/components/visible-faq";
 import { ResponsiveImg } from "@/components/responsive-img";
+import { HeroPhoto } from "@/components/hero-photo";
 import { heroImagePreload } from "@/lib/image-srcset";
+import { glenHavenOakIslandHero } from "@/lib/hero-photos";
 import {
   breadcrumbSchema,
   faqPageSchema,
@@ -15,12 +17,12 @@ import {
 import { EMAIL, PHONE_DISPLAY, PHONE_TEL } from "@/lib/site";
 import { LabeledPhoto } from "@/components/labeled-photo";
 import { imageObjectInputs, novaScotiaHero, novaScotiaProjectPhotos } from "@/data/seo-page-images";
-import heroImg from "@/assets/projects/gh-oak-island-painted-beams.jpg";
 
 const PAGE_TITLE = "Custom Kitchen Cabinets in Nova Scotia | Hempston Home";
 const PAGE_DESC =
   "Custom kitchen cabinets designed and built in Halifax and installed across Nova Scotia. 8 to 14 weeks, kitchens from $25,000, 5-year workmanship warranty.";
 const CANONICAL = `${SITE_URL}/custom-kitchen-cabinets-nova-scotia`;
+const heroImg = glenHavenOakIslandHero.src;
 const ABSOLUTE_IMAGE = `${SITE_URL}${heroImg}`;
 
 const H1 = "Who makes the best custom kitchen cabinets in Nova Scotia?";
@@ -133,11 +135,11 @@ function NovaScotiaKitchensPage() {
 
       <section className="relative isolate overflow-hidden">
         <div className="absolute inset-0 -z-10">
-          <ResponsiveImg
+          <HeroPhoto
             src={heroImg}
-            sizes="100vw"
+            width={glenHavenOakIslandHero.width}
+            height={glenHavenOakIslandHero.height}
             alt="Painted custom kitchen cabinets with a white oak island"
-            fetchPriority="high"
             className="h-full w-full object-cover opacity-40"
           />
           <div className="absolute inset-0 bg-gradient-to-b from-[oklch(0.14_0_0)]/50 via-[oklch(0.14_0_0)]/75 to-[oklch(0.14_0_0)]" />

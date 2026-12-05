@@ -5,11 +5,11 @@ import { StickyConsultationCTA } from "@/components/sticky-consultation-cta";
 import { HalifaxLeadForm } from "@/components/halifax-lead-form";
 import { VisibleFaq } from "@/components/visible-faq";
 import { BuiltInCanadaLine } from "@/components/built-in-canada";
-import { ResponsiveImg } from "@/components/responsive-img";
+import { HeroPhoto } from "@/components/hero-photo";
 import { heroImagePreload } from "@/lib/image-srcset";
+import { monctonFireplaceHero } from "@/lib/hero-photos";
 import { breadcrumbSchema, faqPageSchema, serviceSchema, SITE_URL } from "@/lib/schema";
 import { MONCTON_PHONE_DISPLAY, MONCTON_PHONE_E164, MONCTON_PHONE_TEL } from "@/lib/site";
-import monctonHero from "@/assets/projects/moncton-built-ins-fireplace-wall.jpg";
 
 const PAGE_TITLE = "Custom Kitchen Cabinets Moncton | Hempston Home";
 const PAGE_DESC =
@@ -94,13 +94,13 @@ export const Route = createFileRoute("/custom-cabinetry-moncton")({
       { property: "og:description", content: PAGE_DESC },
       { property: "og:type", content: "website" },
       { property: "og:url", content: ABSOLUTE_URL },
-      { property: "og:image", content: `${SITE_URL}${monctonHero}` },
+      { property: "og:image", content: `${SITE_URL}${monctonFireplaceHero.src}` },
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:title", content: PAGE_TITLE },
       { name: "twitter:description", content: PAGE_DESC },
-      { name: "twitter:image", content: `${SITE_URL}${monctonHero}` },
+      { name: "twitter:image", content: `${SITE_URL}${monctonFireplaceHero.src}` },
     ],
-    links: [{ rel: "canonical", href: ABSOLUTE_URL }, heroImagePreload(monctonHero)],
+    links: [{ rel: "canonical", href: ABSOLUTE_URL }, heroImagePreload(monctonFireplaceHero.src)],
     scripts: [
       {
         type: "application/ld+json",
@@ -148,12 +148,11 @@ function MonctonPage() {
       <SiteHeader />
 
       <section className="relative">
-        <ResponsiveImg
-          src={monctonHero}
-          sizes="100vw"
+        <HeroPhoto
+          src={monctonFireplaceHero.src}
+          width={monctonFireplaceHero.width}
+          height={monctonFireplaceHero.height}
           alt={HERO_ALT}
-          fetchPriority="high"
-          decoding="sync"
           className="h-[78vh] min-h-[520px] w-full object-cover"
         />
         <div className="absolute inset-0 bg-gradient-to-r from-black/88 via-black/62 to-black/30" />
