@@ -1,11 +1,14 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { HolidayCertificatesPage } from "@/components/holiday-certificates-page";
 import {
+  HERO_IMAGE_JPG,
+  HERO_IMAGE_SIZES,
   HOLIDAY_FAQ,
   HOLIDAY_PAGE_NAME,
   HOLIDAY_PATH,
   SEO_DESCRIPTION,
   SEO_TITLE,
+  heroImageSrcSet,
 } from "@/data/holiday-certificates";
 import { breadcrumbSchema, faqPageSchema, SITE_URL } from "@/lib/schema";
 
@@ -19,10 +22,23 @@ export const Route = createFileRoute("/holiday-certificates/")({
       { property: "og:title", content: SEO_TITLE },
       { property: "og:description", content: SEO_DESCRIPTION },
       { property: "og:url", content: CANONICAL },
+      { property: "og:image", content: `${SITE_URL}${HERO_IMAGE_JPG}` },
       { name: "twitter:title", content: SEO_TITLE },
       { name: "twitter:description", content: SEO_DESCRIPTION },
+      { name: "twitter:image", content: `${SITE_URL}${HERO_IMAGE_JPG}` },
     ],
-    links: [{ rel: "canonical", href: CANONICAL }],
+    links: [
+      { rel: "canonical", href: CANONICAL },
+      {
+        rel: "preload",
+        as: "image",
+        href: "/images/holiday/hempston-holiday-gift-box-960.avif",
+        imageSrcSet: heroImageSrcSet("avif"),
+        imageSizes: HERO_IMAGE_SIZES,
+        type: "image/avif",
+        fetchPriority: "high",
+      },
+    ],
     scripts: [
       {
         type: "application/ld+json",

@@ -36,6 +36,8 @@ export const SEO_DESCRIPTION =
 export const HOLIDAY_HERO = {
   eyebrow: "HOLIDAY GIFT CERTIFICATES",
   h1: "Give the gift of a new kitchen",
+  h1Lead: "Give the gift of",
+  h1Italic: "a new kitchen",
   chance: "Enter for a chance to win up to $25,000 towards your new kitchen.",
   drawn: "Winners drawn Christmas Eve.",
   sale: "Gift certificates from $500. On sale until December 24, 2026.",
@@ -43,8 +45,23 @@ export const HOLIDAY_HERO = {
   secondaryCta: "Enter the prize draw for free",
   finePrint: "No purchase necessary. See full rules at hempstonhome.com/holiday-certificates.",
   imageAlt:
-    "House on Peter Lowe: painted kitchen with a dark stained island, brick backsplash, and wood ceiling beams",
+    "Black gift box with an ivory satin bow, a glass ornament, and a pine sprig on a kitchen counter",
 } as const;
+
+export const HERO_IMAGE_WIDTHS = [640, 960, 1280, 1728] as const;
+export const HERO_IMAGE_WIDTH = 1728;
+export const HERO_IMAGE_HEIGHT = 2304;
+export const HERO_IMAGE_SIZES = "(min-width: 1024px) 48vw, 100vw";
+
+function heroFile(width: number, ext: "avif" | "webp" | "jpg") {
+  return `/images/holiday/hempston-holiday-gift-box-${width}.${ext}`;
+}
+
+export function heroImageSrcSet(ext: "avif" | "webp" | "jpg") {
+  return HERO_IMAGE_WIDTHS.map((width) => `${heroFile(width, ext)} ${width}w`).join(", ");
+}
+
+export const HERO_IMAGE_JPG = heroFile(1280, "jpg");
 
 /** Set when a 2026 price lock is approved. Null hides the line. */
 export const PRICE_LOCK_LABEL: string | null = null;
@@ -201,22 +218,26 @@ export const HOLIDAY_PRIZES = [
     place: "Grand prize",
     amount: 25000,
     label: "$25,000 towards a full custom Hempston kitchen",
+    detail: "towards a full custom Hempston kitchen",
   },
   {
     id: "second",
     place: "Second prize",
     amount: 10000,
     label: "$10,000 towards a custom Hempston kitchen island",
+    detail: "towards a custom Hempston kitchen island",
   },
   {
     id: "third",
     place: "Third prize",
     amount: 5000,
     label: "$5,000 towards a new Hempston kitchen",
+    detail: "towards a new Hempston kitchen",
   },
 ] as const;
 
-export const DRAW_EYEBROW = "Winners drawn Christmas Eve, December 24";
+export const DRAW_EYEBROW = "Prize draw · Three winners";
+export const DRAW_SUBLINE = "Winners drawn Christmas Eve, December 24";
 export const DRAW_INTRO = "Three winners will be drawn on Christmas Eve, December 24, 2026.";
 
 export const DRAW_AUTO_LINE = "Certificates of $1,500 or more are automatically entered to win.";
