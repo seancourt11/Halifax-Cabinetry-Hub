@@ -127,7 +127,7 @@ test("tier config keeps the four placeholder offers distinct", () => {
     HOLIDAY_TIERS.map((tier) => [tier.name, tier.price, tier.credit, tier.includesDraw]),
     [
       ["Gift Certificate", 500, 750, false],
-      ["Upgrade Certificate", 500, 500, false],
+      ["Upgrade Certificate", 500, 750, false],
       ["Holiday Certificate", 1500, 2250, true],
       ["Priority Certificate", 5000, 7000, true],
     ],
@@ -201,7 +201,7 @@ test("the two $500 tiers stay distinct in the staff email", async () => {
   );
   assert.equal(response.status, 200);
   assert.match(sent[0].text, /Tier id: upgrade/);
-  assert.match(sent[0].text, /\$500 towards your new Hempston kitchen/);
+  assert.match(sent[0].text, /\$750 towards your new Hempston kitchen/);
   assert.match(sent[0].text, /pull-out spice rack/);
   assert.match(sent[0].text, /does not include an entry/);
 });

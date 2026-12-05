@@ -133,17 +133,17 @@ export const HOLIDAY_TIERS: readonly HolidayTier[] = [
     price: 500,
     credit: 750,
     towards: "$750 towards your new Hempston kitchen",
-    includes: "A layout review",
+    includes: "A layout consultation for your kitchen",
     includesDraw: false,
   },
   {
     id: "upgrade",
     name: "Upgrade Certificate",
     price: 500,
-    credit: 500,
-    towards: "$500 towards your new Hempston kitchen",
+    credit: 750,
+    towards: "$750 towards your new Hempston kitchen",
     includes:
-      "A free in-house upgrade (pull-out spice rack, floating shelves or a wine rack) and a layout review",
+      "A free in-house upgrade (pull-out spice rack, floating shelves or a wine rack) and a layout consultation for your kitchen",
     includesDraw: false,
   },
   {
@@ -194,7 +194,7 @@ export const DRAW_INTRO = "Three winners will be drawn in early January 2027.";
 
 export const EXTRAS = [
   {
-    title: "Layout review",
+    title: "A layout consultation for your kitchen",
     body: "We look at your space and how you use it, and suggest a better layout.",
   },
   {
@@ -275,7 +275,7 @@ export const HOLIDAY_FAQ = [
     a: "Yes.",
   },
   {
-    q: "What is a layout review?",
+    q: "What is a layout consultation for your kitchen?",
     a: "We look at your space and how you use it, and suggest a better layout.",
   },
   {
