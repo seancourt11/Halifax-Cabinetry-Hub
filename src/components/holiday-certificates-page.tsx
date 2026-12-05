@@ -7,7 +7,6 @@ import { ResponsiveImg } from "@/components/responsive-img";
 import { VisibleFaq } from "@/components/visible-faq";
 import { hostedCheckoutForTier } from "@/lib/holiday-checkout";
 import peterLoweKitchen from "@/assets/projects/dba-pl-kitchen-1.jpg";
-import heroKitchen from "@/assets/projects/dba-pl-island-kitchen.jpg";
 import kentIsland from "@/assets/projects/dba-kent-kitchen-1.jpg";
 import dieppeBuiltIns from "@/assets/projects/moncton-built-ins-fireplace-wall.jpg";
 import henHouseVanity from "@/assets/projects/reeded-oak-vanity.jpg";
@@ -23,10 +22,14 @@ import {
   DRAW_BONUS_BEFORE,
   DRAW_BONUS_NAME,
   DRAW_EYEBROW,
+  DRAW_SUBLINE,
   DRAW_FINE_PRINT,
   DRAW_PLAN_DELIVERY,
   DRAW_PLAN_LINE,
-  DRAW_INTRO,
+  HERO_IMAGE_HEIGHT,
+  HERO_IMAGE_JPG,
+  HERO_IMAGE_SIZES,
+  HERO_IMAGE_WIDTH,
   GIFT_USES,
   HOLIDAY_FAQ,
   HOLIDAY_HERO,
@@ -43,6 +46,8 @@ import {
   PRICE_LOCK_LABEL,
   RULES_SUMMARY,
   WHY_HEMPSTON,
+  formatDollars,
+  heroImageSrcSet,
 } from "@/data/holiday-certificates";
 import { INSTAGRAM_URL } from "@/lib/site";
 
@@ -87,17 +92,27 @@ export function HolidayCertificatesPage() {
     <div className="min-h-screen text-white" style={{ backgroundColor: PAGE }}>
       <SiteHeader />
 
-      <section className="relative min-h-[88vh]" style={{ backgroundColor: PAGE }}>
-        <ResponsiveImg
-          src={heroKitchen}
-          sizes="100vw"
-          alt={HOLIDAY_HERO.imageAlt}
-          fetchPriority="high"
-          className="absolute inset-0 h-full w-full object-cover"
-        />
-        <div className="absolute inset-0 bg-gradient-to-t from-[#121212] via-[#121212]/50 to-black/25" />
-        <div className="relative mx-auto flex min-h-[88vh] max-w-6xl items-end px-5 py-24 sm:px-8 sm:py-32">
-          <div className="max-w-3xl">
+      <section className="lg:grid lg:min-h-[88vh] lg:grid-cols-2" style={{ backgroundColor: PAGE }}>
+        <div className="relative min-h-[72vh] lg:col-start-2 lg:row-start-1 lg:min-h-[88vh]">
+          <picture>
+            <source type="image/avif" srcSet={heroImageSrcSet("avif")} sizes={HERO_IMAGE_SIZES} />
+            <source type="image/webp" srcSet={heroImageSrcSet("webp")} sizes={HERO_IMAGE_SIZES} />
+            <img
+              src={HERO_IMAGE_JPG}
+              srcSet={heroImageSrcSet("jpg")}
+              sizes={HERO_IMAGE_SIZES}
+              width={HERO_IMAGE_WIDTH}
+              height={HERO_IMAGE_HEIGHT}
+              alt={HOLIDAY_HERO.imageAlt}
+              fetchPriority="high"
+              decoding="async"
+              className="absolute inset-0 h-full w-full object-cover object-[center_62%] lg:object-[center_58%]"
+            />
+          </picture>
+          <div className="absolute inset-0 bg-gradient-to-t from-[#121212] via-[#121212]/55 to-black/15 lg:bg-gradient-to-l lg:from-transparent lg:via-[#121212]/25 lg:to-[#121212]" />
+        </div>
+        <div className="relative z-10 flex items-end px-5 py-16 sm:px-8 sm:py-24 lg:col-start-1 lg:row-start-1 lg:items-center lg:py-32">
+          <div className="max-w-xl">
             <p
               className="font-sans text-[11px] font-medium uppercase tracking-[0.28em]"
               style={{ color: BRASS }}
@@ -105,12 +120,18 @@ export function HolidayCertificatesPage() {
               {HOLIDAY_HERO.eyebrow}
             </p>
             <h1 className="mt-6 font-display text-5xl font-light leading-[1.02] text-white sm:text-7xl">
-              {HOLIDAY_HERO.h1}
+              {HOLIDAY_HERO.h1Lead}
+              <span className="mt-1 block italic">{HOLIDAY_HERO.h1Italic}</span>
             </h1>
             <p className="mt-5 max-w-2xl font-display text-xl font-light leading-snug text-[#F6F1E7] sm:text-3xl">
               {HOLIDAY_HERO.chance}
             </p>
-            <p className="mt-3 text-sm leading-relaxed text-[#F6F1E7]">{HOLIDAY_HERO.drawn}</p>
+            <p
+              className="mt-3 font-display text-lg italic leading-relaxed sm:text-2xl"
+              style={{ color: BRASS }}
+            >
+              {HOLIDAY_HERO.drawn}
+            </p>
             <p className="mt-4 max-w-2xl text-base leading-relaxed text-white sm:text-lg">
               {HOLIDAY_HERO.sale}
             </p>
@@ -211,17 +232,20 @@ export function HolidayCertificatesPage() {
 
       <section id="draw" className="scroll-mt-24 px-5 py-24 sm:px-8 sm:py-32">
         <div className="mx-auto max-w-6xl">
-          <p
-            className="font-sans text-[11px] font-medium uppercase tracking-[0.22em]"
-            style={{ color: BRASS }}
-          >
+          <p className="font-sans text-[11px] font-medium uppercase tracking-[0.22em] text-white/80">
             {DRAW_EYEBROW}
           </p>
-          <div className="mt-4">
-            <SectionTitle title="Win towards your dream kitchen" />
-          </div>
-          <p className="mt-8 max-w-3xl text-base leading-relaxed text-white/85">{DRAW_INTRO}</p>
-          <div className="relative mt-16 min-h-[28rem] overflow-hidden">
+          <h2 className="mt-4 font-display text-4xl font-light leading-[1.05] text-white sm:text-6xl">
+            Win towards your
+            <span className="mt-1 block italic">dream kitchen</span>
+          </h2>
+          <p
+            className="mt-5 font-display text-2xl font-light italic sm:text-3xl"
+            style={{ color: BRASS }}
+          >
+            {DRAW_SUBLINE}
+          </p>
+          <div className="relative mt-12 h-64 overflow-hidden sm:h-80">
             <ResponsiveImg
               src={prizeVanity}
               alt="Oak multi-drawer double vanity with brass knobs and a marble countertop"
@@ -231,21 +255,29 @@ export function HolidayCertificatesPage() {
               sizes="100vw"
               className="absolute inset-0 h-full w-full object-cover"
             />
-            <div className="absolute inset-0 bg-gradient-to-r from-[#121212] via-[#121212]/80 to-transparent" />
-            <ul className="relative grid max-w-xl gap-4 p-8 sm:p-12">
-              {HOLIDAY_PRIZES.map((prize) => (
-                <li key={prize.id} className="border px-5 py-4" style={{ borderColor: BRASS }}>
+            <div className="absolute inset-0 bg-gradient-to-t from-[#121212] via-[#121212]/35 to-transparent" />
+          </div>
+          <ul className="divide-y divide-white/30 border-y border-white/30">
+            {HOLIDAY_PRIZES.map((prize) => (
+              <li
+                key={prize.id}
+                className="grid gap-3 py-7 sm:grid-cols-[12rem_1fr] sm:items-center sm:gap-10"
+              >
+                <p className="font-display text-5xl font-light leading-none text-white sm:text-6xl">
+                  {formatDollars(prize.amount)}
+                </p>
+                <div>
                   <p
                     className="font-sans text-[11px] font-medium uppercase tracking-[0.18em]"
                     style={{ color: BRASS }}
                   >
                     {prize.place}
                   </p>
-                  <p className="mt-2 text-base text-white">{prize.label}</p>
-                </li>
-              ))}
-            </ul>
-          </div>
+                  <p className="mt-1 text-base text-white/90">{prize.detail}</p>
+                </div>
+              </li>
+            ))}
+          </ul>
           <div id="how-to-enter" className="mt-16 max-w-3xl text-base leading-relaxed text-white">
             <p>{DRAW_PLAN_LINE}</p>
             <p className="mt-4">{DRAW_AUTO_LINE}</p>

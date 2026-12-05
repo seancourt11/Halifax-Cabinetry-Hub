@@ -759,8 +759,20 @@ test("rendered holiday copy has no bracket placeholders, charity mention, or em 
   assert.match(rendered, /December 8, 2026/);
   assert.match(rendered, /June 30, 2027/);
   assert.equal(page.HOLIDAY_HERO.drawn, "Winners drawn Christmas Eve.");
-  assert.equal(page.DRAW_EYEBROW, "Winners drawn Christmas Eve, December 24");
+  assert.equal(page.DRAW_EYEBROW, "Prize draw · Three winners");
+  assert.equal(page.DRAW_SUBLINE, "Winners drawn Christmas Eve, December 24");
   assert.equal(page.DRAW_INTRO, "Three winners will be drawn on Christmas Eve, December 24, 2026.");
+  assert.equal(page.HOLIDAY_HERO.h1Lead, "Give the gift of");
+  assert.equal(page.HOLIDAY_HERO.h1Italic, "a new kitchen");
+  assert.match(page.HOLIDAY_HERO.imageAlt, /ivory satin bow/);
+  assert.deepEqual(
+    page.HOLIDAY_PRIZES.map((prize) => prize.detail),
+    [
+      "towards a full custom Hempston kitchen",
+      "towards a custom Hempston kitchen island",
+      "towards a new Hempston kitchen",
+    ],
+  );
   assert.match(rendered, /Entries close December 24, 2026 at 12:00 PM \(noon\) AT/);
   assert.match(
     rendered,
