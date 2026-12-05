@@ -44,11 +44,15 @@ function protection(extra: Record<string, string> = {}) {
 
 function buyFields(extra: Record<string, string> = {}) {
   return {
-    tier: "kitchen-750",
+    tier: "gift",
+    quantity: "1",
     name: "Ada Lovelace",
     email: "ada@example.com",
     phone: "(902) 555-0134",
-    address: "6359 Example St, Halifax, NS B3K 2V6",
+    street: "6359 Example St",
+    city: "Halifax",
+    province: "Nova Scotia",
+    postal: "B3K 2V6",
     contactConsent: "yes",
     ...protection(),
     ...extra,
@@ -60,7 +64,10 @@ function entryFields(extra: Record<string, string> = {}) {
     name: "Ada Lovelace",
     email: "ada@example.com",
     phone: "(902) 555-0134",
-    address: "6359 Example St, Halifax, NS B3K 2V6",
+    street: "6359 Example St",
+    city: "Halifax",
+    province: "Nova Scotia",
+    postal: "B3K 2V6",
     description: "Galley kitchen with one window and oak upper cabinets.",
     homeowner: "yes",
     age19: "yes",
@@ -91,6 +98,7 @@ function harness(overrides: HolidayHandlerDeps = {}) {
     rateLimit: async () => true,
     verifyHuman: async () => true,
     checkout: hostedCheckoutForTier,
+    claimDraw: async () => "new",
     ...overrides,
   };
   return { sent, deps };
@@ -116,12 +124,12 @@ async function bodyOf(response: Response) {
 
 test("tier config keeps the four placeholder offers distinct", () => {
   assert.deepEqual(
-    HOLIDAY_TIERS.map((tier) => [tier.price, tier.credit, tier.includesDraw]),
+    HOLIDAY_TIERS.map((tier) => [tier.name, tier.price, tier.credit, tier.includesDraw]),
     [
-      [500, 750, false],
-      [500, 500, false],
-      [1500, 2250, true],
-      [5000, 7000, true],
+      ["Gift Certificate", 500, 750, false],
+      ["Upgrade Certificate", 500, 500, false],
+      ["Holiday Certificate", 1500, 2250, true],
+      ["Priority Certificate", 5000, 7000, true],
     ],
   );
   assert.equal(new Set(HOLIDAY_TIERS.map((tier) => tier.id)).size, 4);
@@ -142,7 +150,7 @@ test("tier config keeps the four placeholder offers distinct", () => {
 });
 
 test("hosted checkout stays unwired and rejects unsafe redirects", () => {
-  assert.deepEqual(hostedCheckoutForTier("kitchen-750"), {
+  assert.deepEqual(hostedCheckoutForTier("gift"), {
     ready: false,
     reason: "not_configured",
   });
@@ -171,12 +179,15 @@ test("buy handler emails a request and does not start a payment", async () => {
   const body = await bodyOf(response);
   assert.equal(response.status, 200);
   assert.deepEqual(body, { ok: true, checkout: { ready: false } });
-  assert.equal(sent.length, 1);
+  assert.equal(sent.length, 2);
   assert.match(sent[0].subject, /^Certificate request to buy: Ada Lovelace$/);
   assert.match(sent[0].text, /REQUEST TO BUY/);
+  assert.match(sent[1].text, /No payment has been taken yet/);
+  assert.equal(sent[1].to, "ada@example.com");
   assert.match(sent[0].text, /No card was collected/);
-  assert.match(sent[0].text, /Price: \$500/);
-  assert.match(sent[0].text, /\$750 towards a new kitchen/);
+  assert.match(sent[0].text, /Price each: \$500/);
+  assert.match(sent[0].text, /\$750 towards your new Hempston kitchen/);
+  assert.equal(sent[0].text.includes("Feed Nova Scotia"), false);
   assert.match(sent[0].text, /not configured/);
   assert.equal(sent[0].attachments.length, 0);
   assert.equal(/stripe|paypal|card number/i.test(sent[0].text), false);
@@ -185,17 +196,14 @@ test("buy handler emails a request and does not start a payment", async () => {
 test("the two $500 tiers stay distinct in the staff email", async () => {
   const { sent, deps } = harness();
   const response = await handleHolidayBuy(
-    post(
-      "http://localhost/api/holiday-certificates/buy",
-      buyFields({ tier: "kitchen-upgrade-500" }),
-    ),
+    post("http://localhost/api/holiday-certificates/buy", buyFields({ tier: "upgrade" })),
     deps,
   );
   assert.equal(response.status, 200);
-  assert.match(sent[0].text, /Tier id: kitchen-upgrade-500/);
-  assert.match(sent[0].text, /\$500 towards the kitchen/);
-  assert.match(sent[0].text, /One free in-house upgrade/);
-  assert.match(sent[0].text, /Prize draw included: no/);
+  assert.match(sent[0].text, /Tier id: upgrade/);
+  assert.match(sent[0].text, /\$500 towards your new Hempston kitchen/);
+  assert.match(sent[0].text, /pull-out spice rack/);
+  assert.match(sent[0].text, /does not include an entry/);
 });
 
 test("buy handler rejects a missing choice, a long name, and a file", async () => {
@@ -302,7 +310,7 @@ test("a future https checkout URL is passed through and unsafe URLs are not", as
     ok: true,
     checkout: { ready: true, redirectUrl: "https://checkout.example.test/c/1" },
   });
-  assert.equal(ready.sent.length, 1);
+  assert.equal(ready.sent.length, 2);
   assert.equal(ready.sent[0].text.includes("checkout.example.test"), false);
 
   const script = harness({
@@ -392,7 +400,7 @@ test("free entry requires a real description or a file, plus the confirmations",
     renter.deps,
   );
   assert.equal(renterResponse.status, 400);
-  assert.match((await bodyOf(renterResponse)).error ?? "", /homeowner/i);
+  assert.match((await bodyOf(renterResponse)).error ?? "", /Nova Scotia/);
   assert.equal(renter.sent.length, 0);
 
   const young = harness();
@@ -514,4 +522,97 @@ test("free entry shares rate limits and drops spam before email", async () => {
   );
   assert.equal(challengedResponse.status, 400);
   assert.equal((await bodyOf(challengedResponse)).error, TURNSTILE_REJECT_MESSAGE);
+});
+
+test("a gift needs a recipient, and a draw entry needs Nova Scotia", async () => {
+  const gift = harness();
+  const giftResponse = await handleHolidayBuy(
+    post(
+      "http://localhost/api/holiday-certificates/buy",
+      buyFields({ givingGift: "yes", recipientName: "" }),
+    ),
+    gift.deps,
+  );
+  assert.equal(giftResponse.status, 400);
+  assert.match((await bodyOf(giftResponse)).error ?? "", /recipient/i);
+  assert.equal(gift.sent.length, 0);
+
+  const away = harness();
+  const awayResponse = await handleHolidayEntry(
+    post(
+      "http://localhost/api/holiday-certificates/entry",
+      entryFields({ province: "Ontario", postal: "M5V 2T6" }),
+    ),
+    away.deps,
+  );
+  assert.equal(awayResponse.status, 400);
+  assert.match((await bodyOf(awayResponse)).error ?? "", /Nova Scotia/);
+  assert.equal(away.sent.length, 0);
+});
+
+test("a holiday certificate draw entry is counted once", async () => {
+  const seen = new Set<string>();
+  const first = harness({
+    claimDraw: async (email) => {
+      if (seen.has(email)) return "duplicate";
+      seen.add(email);
+      return "new";
+    },
+  });
+  const bought = await handleHolidayBuy(
+    post(
+      "http://localhost/api/holiday-certificates/buy",
+      buyFields({ tier: "holiday", drawEntry: "yes" }),
+    ),
+    first.deps,
+  );
+  assert.equal(bought.status, 200);
+  assert.match(first.sent[0].text, /Draw entry recorded/);
+
+  const second = harness({
+    claimDraw: async () => "duplicate",
+  });
+  const again = await handleHolidayEntry(
+    post("http://localhost/api/holiday-certificates/entry", entryFields()),
+    second.deps,
+  );
+  assert.equal(again.status, 200);
+  assert.match(second.sent[0].text, /Count only one entry/);
+});
+
+test("free entries close with the certificate sale", async () => {
+  const closed = harness({ now: AFTER_SALE });
+  const response = await handleHolidayEntry(
+    post(
+      "http://localhost/api/holiday-certificates/entry",
+      entryFields({ formStartedAt: String(AFTER_SALE - 10_000) }),
+    ),
+    closed.deps,
+  );
+  assert.equal(response.status, 400);
+  assert.equal((await bodyOf(response)).error, SALE_CLOSED_MESSAGE);
+  assert.equal(closed.sent.length, 0);
+});
+
+test("draft copy does not name a charity or use an em dash", async () => {
+  const { CHARITY_NAME, CHARITY_BODY, HOLIDAY_HERO, META_DISCLAIMER } =
+    await import("../data/holiday-certificates.ts");
+  const { HOLIDAY_RULE_SECTIONS, RULES_BANNER } =
+    await import("../data/holiday-certificate-rules.ts");
+  const blob = JSON.stringify({
+    CHARITY_NAME,
+    CHARITY_BODY,
+    HOLIDAY_HERO,
+    META_DISCLAIMER,
+    HOLIDAY_RULE_SECTIONS,
+    RULES_BANNER,
+    HOLIDAY_TIERS,
+    HOLIDAY_PRIZES,
+  });
+  assert.equal(blob.includes("Feed Nova Scotia"), false);
+  assert.equal(blob.includes("\u2014"), false);
+  assert.equal(blob.includes("\u2013"), false);
+  assert.equal(CHARITY_NAME, "[CHARITY TBC]");
+  assert.match(CHARITY_BODY, /\$25 from each \$500 certificate/);
+  assert.equal(RULES_BANNER, "Draft, pending legal review");
 });

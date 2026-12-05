@@ -2,15 +2,21 @@ import process from "node:process";
 import nodemailer, { type Transporter } from "nodemailer";
 import { z } from "zod";
 import {
-  CHARITY_NOTE,
+  BUY_CONFIRMATION,
+  CHARITY_BODY,
+  CHARITY_NAME,
   ENTRY_NEEDS_DETAIL,
   FILES_NOT_ACCEPTED,
   HOLIDAY_MAX_FILES,
   HOLIDAY_RATE_NAMESPACE,
   HOLIDAY_TIER_IDS,
   LIMITS,
+  NS_ADDRESS_MESSAGE,
   SALE_CLOSED_MESSAGE,
+  charityDollars,
   formatDollars,
+  isNovaScotia,
+  isNovaScotiaPostal,
   saleIsOpen,
   tierById,
 } from "../data/holiday-certificates.ts";
@@ -30,7 +36,7 @@ import {
 import { holidayByteError, holidayBytesMatch } from "./holiday-file-sniff.ts";
 
 /**
- * Server handlers for the holiday certificate preview.
+ * Server handlers for the hidden holiday certificate preview.
  * Files are attached to the staff email only. They are not written to disk,
  * object storage, or any public URL.
  *
@@ -39,6 +45,9 @@ import { holidayByteError, holidayBytesMatch } from "./holiday-file-sniff.ts";
 
 const MAIL_FAILURE = "Something went wrong sending your request. Please try again or call us.";
 const MAIL_UNCONFIGURED = "Email is not configured on the server yet. Please call us.";
+const DRAW_TTL_SECONDS = 60 * 60 * 24 * 220;
+
+export type DrawClaim = "new" | "duplicate" | "unchecked";
 
 function cleanName(value: string) {
   let out = "";
@@ -49,7 +58,16 @@ function cleanName(value: string) {
   return out.replace(/\s+/g, " ").trim();
 }
 
-function cleanAddress(value: string) {
+function cleanLine(value: string) {
+  let out = "";
+  for (const char of value) {
+    const code = char.charCodeAt(0);
+    if (code >= 32 && code !== 127) out += char;
+  }
+  return out.replace(/\s+/g, " ").trim();
+}
+
+function cleanNote(value: string) {
   let out = "";
   for (const char of value) {
     const code = char.charCodeAt(0);
@@ -78,63 +96,162 @@ const phoneSchema = z
     return digits >= LIMITS.phoneMinDigits && digits <= LIMITS.phoneMaxDigits;
   }, "Enter a phone number we can call.");
 
-const addressSchema = z
+const emailSchema = z
   .string()
   .trim()
-  .min(LIMITS.addressMin, "Enter a mailing address.")
-  .max(LIMITS.address, "Mailing address must be under 400 characters.")
-  .transform(cleanAddress);
+  .email("Please enter a valid email.")
+  .max(LIMITS.email, "Email must be under 255 characters.");
 
-const yesSchema = (message: string) =>
-  z
-    .string({ required_error: message, invalid_type_error: message })
-    .trim()
-    .refine((value) => value === "yes", message);
+const optionalYes = z
+  .string()
+  .trim()
+  .optional()
+  .default("")
+  .refine((value) => value === "" || value === "yes", "That choice was not understood.");
 
-const buySchema = z.object({
-  tier: z.enum(HOLIDAY_TIER_IDS, {
-    required_error: "Choose a certificate.",
-    invalid_type_error: "Choose a certificate.",
-    message: "Choose a certificate.",
-  }),
-  name: nameSchema,
-  email: z
+const addressShape = {
+  street: z
     .string()
     .trim()
-    .email("Please enter a valid email.")
-    .max(LIMITS.email, "Email must be under 255 characters."),
-  phone: phoneSchema,
-  address: addressSchema,
-  contactConsent: yesSchema("Consent to be contacted about this request is required."),
-});
+    .min(3, "Enter a street address.")
+    .max(LIMITS.street, "Street address must be under 120 characters.")
+    .transform(cleanLine),
+  city: z
+    .string()
+    .trim()
+    .min(2, "Enter a city.")
+    .max(LIMITS.city, "City must be under 80 characters.")
+    .transform(cleanLine),
+  province: z
+    .string()
+    .trim()
+    .min(2, "Enter a province.")
+    .max(LIMITS.province, "Province must be under 40 characters.")
+    .transform(cleanLine),
+  postal: z
+    .string()
+    .trim()
+    .min(3, "Enter a postal code.")
+    .max(LIMITS.postal, "Postal code must be under 10 characters.")
+    .transform(cleanLine),
+};
 
-const entrySchema = z.object({
-  name: nameSchema,
-  email: z
-    .string()
-    .trim()
-    .email("Please enter a valid email.")
-    .max(LIMITS.email, "Email must be under 255 characters."),
-  phone: phoneSchema,
-  address: addressSchema,
-  description: z
-    .string()
-    .trim()
-    .max(LIMITS.description, "Description must be under 1500 characters.")
-    .default(""),
-  homeowner: yesSchema("Confirm you are the homeowner, or have the homeowner's permission."),
-  age19: yesSchema("Confirm you are 19 or older."),
-  contactConsent: yesSchema("Consent to be contacted about this entry is required."),
-  marketingOptIn: z
-    .string()
-    .trim()
-    .max(8)
-    .optional()
-    .default("")
-    .refine((value) => value === "" || value === "yes", "Marketing choice was not understood."),
-});
+const buySchema = z
+  .object({
+    tier: z.enum(HOLIDAY_TIER_IDS, {
+      required_error: "Choose a certificate.",
+      invalid_type_error: "Choose a certificate.",
+      message: "Choose a certificate.",
+    }),
+    quantity: z
+      .string()
+      .trim()
+      .regex(/^[1-5]$/, "Choose a quantity from 1 to 5."),
+    name: nameSchema,
+    email: emailSchema,
+    phone: phoneSchema,
+    ...addressShape,
+    givingGift: optionalYes,
+    recipientName: z.string().trim().max(LIMITS.name).optional().default("").transform(cleanName),
+    recipientEmail: z.string().trim().max(LIMITS.email).optional().default(""),
+    giftMessage: z
+      .string()
+      .trim()
+      .max(LIMITS.giftMessage, "Gift message must be under 200 characters.")
+      .optional()
+      .default("")
+      .transform(cleanNote),
+    drawEntry: optionalYes,
+    contactConsent: z
+      .string({
+        required_error: "Consent to be contacted about this request is required.",
+        invalid_type_error: "Consent to be contacted about this request is required.",
+      })
+      .trim()
+      .refine(
+        (value) => value === "yes",
+        "Consent to be contacted about this request is required.",
+      ),
+  })
+  .superRefine((data, ctx) => {
+    if (data.givingGift === "yes" && data.recipientName.length === 0) {
+      ctx.addIssue({
+        code: "custom",
+        path: ["recipientName"],
+        message: "Enter the recipient's name.",
+      });
+    }
+    if (data.givingGift === "yes" && data.recipientEmail.length > 0) {
+      const email = emailSchema.safeParse(data.recipientEmail);
+      if (!email.success) {
+        ctx.addIssue({
+          code: "custom",
+          path: ["recipientEmail"],
+          message: "Enter a valid recipient email, or leave it blank.",
+        });
+      }
+    }
+    if (data.drawEntry === "yes") {
+      const tier = tierById(data.tier);
+      if (!tier?.includesDraw) {
+        ctx.addIssue({
+          code: "custom",
+          path: ["drawEntry"],
+          message: "That certificate does not include a prize draw entry.",
+        });
+      } else if (!isNovaScotia(data.province) || !isNovaScotiaPostal(data.postal)) {
+        ctx.addIssue({
+          code: "custom",
+          path: ["province"],
+          message: NS_ADDRESS_MESSAGE,
+        });
+      }
+    }
+  });
+
+const entrySchema = z
+  .object({
+    name: nameSchema,
+    email: emailSchema,
+    phone: phoneSchema,
+    ...addressShape,
+    description: z
+      .string()
+      .trim()
+      .max(LIMITS.description, "Description must be under 1500 characters.")
+      .default("")
+      .transform(cleanNote),
+    homeowner: z
+      .string({
+        required_error: "Confirm you own your home in Nova Scotia.",
+        invalid_type_error: "Confirm you own your home in Nova Scotia.",
+      })
+      .trim()
+      .refine((value) => value === "yes", "Confirm you own your home in Nova Scotia."),
+    age19: z
+      .string({
+        required_error: "Confirm you are 19 years of age or older.",
+        invalid_type_error: "Confirm you are 19 years of age or older.",
+      })
+      .trim()
+      .refine((value) => value === "yes", "Confirm you are 19 years of age or older."),
+    contactConsent: z
+      .string({
+        required_error: "Consent to the contest rules is required.",
+        invalid_type_error: "Consent to the contest rules is required.",
+      })
+      .trim()
+      .refine((value) => value === "yes", "Consent to the contest rules is required."),
+    marketingOptIn: optionalYes,
+  })
+  .superRefine((data, ctx) => {
+    if (!isNovaScotia(data.province) || !isNovaScotiaPostal(data.postal)) {
+      ctx.addIssue({ code: "custom", path: ["province"], message: NS_ADDRESS_MESSAGE });
+    }
+  });
 
 export type HolidayOutboundMail = {
+  to?: string;
   subject: string;
   text: string;
   replyTo: string;
@@ -147,6 +264,7 @@ export type HolidayHandlerDeps = {
   rateLimit?: (ip: string) => Promise<boolean>;
   verifyHuman?: (token: string, ip: string | null) => Promise<boolean>;
   checkout?: (tierId: string) => HostedCheckout;
+  claimDraw?: (email: string, phone: string) => Promise<DrawClaim>;
 };
 
 type ReadyDeps = {
@@ -155,9 +273,38 @@ type ReadyDeps = {
   rateLimit: (ip: string) => Promise<boolean>;
   verifyHuman: (token: string, ip: string | null) => Promise<boolean>;
   checkout: (tierId: string) => HostedCheckout;
+  claimDraw: (email: string, phone: string) => Promise<DrawClaim>;
 };
 
+const drawMemory = new Set<string>();
 let transporter: Transporter | null = null;
+
+function drawKeys(email: string, phone: string) {
+  return [`email:${email.trim().toLowerCase()}`, `phone:${phone.replace(/\D/g, "")}`];
+}
+
+async function defaultClaimDraw(email: string, phone: string): Promise<DrawClaim> {
+  const keys = drawKeys(email, phone);
+  if (keys.some((key) => drawMemory.has(key))) return "duplicate";
+  try {
+    const { getCache } = await import("@vercel/functions");
+    const cache = getCache({ namespace: "hempston-holiday-draw" });
+    const found = await Promise.all(keys.map((key) => cache.get(key)));
+    if (found.some((value) => value != null)) {
+      for (const key of keys) drawMemory.add(key);
+      return "duplicate";
+    }
+    await Promise.all(
+      keys.map((key) => cache.set(key, { at: Date.now() }, { ttl: DRAW_TTL_SECONDS, name: key })),
+    );
+    for (const key of keys) drawMemory.add(key);
+    return "new";
+  } catch (error) {
+    console.error("Holiday draw dedup failed open:", error);
+    for (const key of keys) drawMemory.add(key);
+    return "unchecked";
+  }
+}
 
 function getTransporter() {
   if (!transporter) {
@@ -179,15 +326,20 @@ function headerSafe(value: string) {
   return value.replace(/[\r\n]+/g, " ").trim();
 }
 
+function staffInbox() {
+  return process.env.MAIL_TO || "info@hempstonhome.com";
+}
+
 async function sendHolidayMail(message: HolidayOutboundMail) {
   const from = process.env.MAIL_FROM || process.env.SMTP_USER;
   if (!from) {
     console.error("Holiday certificate email not sent: SMTP_USER/MAIL_FROM is not configured.");
     throw new Error("mail-not-configured");
   }
+  const toBuyer = Boolean(message.to);
   await getTransporter().sendMail({
-    to: process.env.MAIL_TO || "info@hempstonhome.com",
-    cc: resolveMailCc(),
+    to: message.to || staffInbox(),
+    cc: toBuyer ? undefined : resolveMailCc(),
     from: headerSafe(from),
     replyTo: headerSafe(message.replyTo),
     subject: headerSafe(message.subject),
@@ -213,6 +365,7 @@ function resolveDeps(deps: HolidayHandlerDeps): ReadyDeps {
     rateLimit: deps.rateLimit ?? defaultRateLimit,
     verifyHuman: deps.verifyHuman ?? defaultVerifyHuman,
     checkout: deps.checkout ?? hostedCheckoutForTier,
+    claimDraw: deps.claimDraw ?? defaultClaimDraw,
   };
 }
 
@@ -292,6 +445,20 @@ async function deliver(message: HolidayOutboundMail, sendMail: ReadyDeps["sendMa
   return null;
 }
 
+function addressLines(data: { street: string; city: string; province: string; postal: string }) {
+  return [data.street, `${data.city}, ${data.province} ${data.postal}`];
+}
+
+function drawNote(claim: DrawClaim) {
+  if (claim === "duplicate") {
+    return "Draw entry already on file for this email or phone. Count only one entry.";
+  }
+  if (claim === "unchecked") {
+    return "Draw dedup could not be checked. Please look for another entry with this email or phone before counting a second entry.";
+  }
+  return "Draw entry recorded. One entry per person.";
+}
+
 export async function handleHolidayBuy(request: Request, deps: HolidayHandlerDeps = {}) {
   if (request.method !== "POST") return json({ ok: false, error: "Method not allowed." }, 405);
   const ready = resolveDeps(deps);
@@ -314,6 +481,11 @@ export async function handleHolidayBuy(request: Request, deps: HolidayHandlerDep
   const tier = tierById(data.tier);
   if (!tier) return invalid("Choose a certificate.");
   const checkout = safeCheckoutRedirect(ready.checkout(tier.id));
+  const quantity = Number(data.quantity);
+  const wantsDraw = tier.includesDraw && data.drawEntry === "yes";
+  const claim = wantsDraw ? await ready.claimDraw(data.email, data.phone) : null;
+  const gift = data.givingGift === "yes";
+  const charityEach = charityDollars(tier.price);
 
   const failure = await deliver(
     {
@@ -322,28 +494,67 @@ export async function handleHolidayBuy(request: Request, deps: HolidayHandlerDep
       attachments: [],
       text: [
         "Holiday kitchen certificate REQUEST TO BUY",
-        "This is not a payment. No card was collected. No checkout was charged.",
-        "Placeholder copy. Confirm the offer before taking any money.",
+        "This is not a payment. No card was collected. No payment has been taken.",
         "",
+        `Certificate: ${tier.name}`,
         `Tier id: ${tier.id}`,
-        `Price: ${formatDollars(tier.price)}`,
-        `Credit: ${tier.creditLabel}`,
-        `Perks: ${tier.perks.join("; ")}`,
-        `Prize draw included: ${tier.includesDraw ? "yes" : "no"}`,
-        `Charity note: ${CHARITY_NOTE}`,
+        `Quantity: ${quantity}`,
+        `Price each: ${formatDollars(tier.price)}`,
+        `Price total: ${formatDollars(tier.price * quantity)}`,
+        `Towards the kitchen, each: ${tier.towards}`,
+        `Also includes: ${tier.includes}`,
+        wantsDraw
+          ? `Prize draw: ${drawNote(claim ?? "unchecked")}`
+          : tier.includesDraw
+            ? "Prize draw: eligibility box was not checked, so no entry was counted."
+            : "Prize draw: this certificate does not include an entry.",
+        `Charity: ${CHARITY_BODY}`,
+        `Charity from the amount paid, each certificate: ${formatDollars(charityEach)} to ${CHARITY_NAME}`,
         `Hosted checkout: ${checkout.ready ? "redirect offered to the visitor" : "not configured"}`,
         "",
         `Name: ${data.name}`,
         `Email: ${data.email}`,
         `Phone: ${data.phone}`,
-        "Mailing address:",
-        data.address,
+        "Address:",
+        ...addressLines(data),
+        `Giving as a gift: ${gift ? "yes" : "no"}`,
+        gift ? `Recipient name: ${data.recipientName}` : null,
+        gift && data.recipientEmail ? `Recipient email: ${data.recipientEmail}` : null,
+        gift && data.giftMessage ? `Gift message: ${data.giftMessage}` : null,
         "Consent to be contacted about this request: yes",
-      ].join("\n"),
+        "Inbox: info@hempstonhome.com until a different inbox is confirmed.",
+      ]
+        .filter((line): line is string => line !== null)
+        .join("\n"),
     },
     ready.sendMail,
   );
   if (failure) return failure;
+
+  try {
+    await ready.sendMail({
+      to: data.email,
+      replyTo: staffInbox(),
+      subject: `We have your ${tier.name} request`,
+      attachments: [],
+      text: [
+        BUY_CONFIRMATION,
+        "",
+        `Certificate: ${tier.name}`,
+        `Quantity: ${quantity}`,
+        `Amount: ${formatDollars(tier.price)} each (${formatDollars(tier.price * quantity)} total).`,
+        `Towards your kitchen: ${tier.towards}.`,
+        "No payment has been taken yet.",
+        "",
+        "Hempston Home",
+        "(902) 442-0543",
+        "info@hempstonhome.com",
+      ].join("\n"),
+    });
+  } catch (error) {
+    console.error("Holiday certificate auto-reply failed:", error);
+  }
+
   return json({ ok: true, checkout });
 }
 
@@ -374,6 +585,9 @@ export async function handleHolidayEntry(request: Request, deps: HolidayHandlerD
 
   const blocked = await screen(parsed.fields, request, ready);
   if (blocked) return blocked;
+  if (!saleIsOpen(ready.now)) return invalid(SALE_CLOSED_MESSAGE);
+
+  const claim = await ready.claimDraw(data.email, data.phone);
 
   const failure = await deliver(
     {
@@ -383,16 +597,17 @@ export async function handleHolidayEntry(request: Request, deps: HolidayHandlerD
       text: [
         "Holiday kitchen certificate FREE ENTRY (no purchase)",
         "Draw entry only. This is not an order and not a payment.",
-        "Placeholder copy. Official rules are not published yet.",
+        drawNote(claim),
+        "The skill-testing question is asked of selected winners after the draw. It was not collected on this form.",
         "",
         `Name: ${data.name}`,
         `Email: ${data.email}`,
         `Phone: ${data.phone}`,
-        "Mailing address:",
-        data.address,
-        `Homeowner confirmation: yes`,
-        `Age 19 or older: yes`,
-        "Consent to be contacted about this entry: yes",
+        "Address:",
+        ...addressLines(data),
+        "Owns a home in Nova Scotia: yes",
+        "Age 19 or older: yes",
+        "Consent to the contest rules: yes",
         `Optional marketing: ${data.marketingOptIn === "yes" ? "yes" : "no"}`,
         "",
         "Description:",
@@ -400,7 +615,7 @@ export async function handleHolidayEntry(request: Request, deps: HolidayHandlerD
         "",
         `Files attached to this email: ${parsed.attachments.length}`,
         "Files are not stored on the website and are not publicly listed.",
-        "Placeholder for legal review: one file or a short description was required, not both.",
+        "Retention of non-winner uploads is pending a private store. This inbox copy is the record for now. The draft rules say non-winner uploads are deleted 90 days after the draw unless the person asks for a consultation.",
       ].join("\n"),
     },
     ready.sendMail,

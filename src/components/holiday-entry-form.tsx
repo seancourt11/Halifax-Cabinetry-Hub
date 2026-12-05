@@ -1,69 +1,72 @@
 import { useEffect, useRef, useState } from "react";
 import { z } from "zod";
 import { CheckCircle2, Paperclip, X } from "lucide-react";
-import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { useFormProtection } from "@/components/form-protection";
 import {
+  ENTRY_CONFIRMATION,
   ENTRY_NEEDS_DETAIL,
+  ENTRY_TERMS,
   HOLIDAY_ENTRY_API,
   HOLIDAY_FILE_ACCEPT,
   HOLIDAY_FILE_EXTENSIONS,
   HOLIDAY_MAX_FILE_BYTES,
   HOLIDAY_MAX_FILES,
   HOLIDAY_MAX_TOTAL_BYTES,
+  HOLIDAY_RULES_PATH,
   LIMITS,
+  META_DISCLAIMER,
+  NS_ADDRESS_MESSAGE,
+  SKILL_TESTING_NOTE,
+  isNovaScotia,
+  isNovaScotiaPostal,
 } from "@/data/holiday-certificates";
 import { EMAIL, PHONE_DISPLAY, PHONE_TEL } from "@/lib/site";
 
 const extensions: readonly string[] = HOLIDAY_FILE_EXTENSIONS;
+const fieldClass = "rounded-none";
 
-const schema = z.object({
-  name: z
-    .string()
-    .trim()
-    .min(1, "Please enter your name.")
-    .max(LIMITS.name, "Name must be under 100 characters."),
-  email: z
-    .string()
-    .trim()
-    .email("Please enter a valid email.")
-    .max(LIMITS.email, "Email must be under 255 characters."),
-  phone: z
-    .string()
-    .trim()
-    .min(1, "Please enter a phone number.")
-    .max(LIMITS.phone, "Phone must be under 30 characters.")
-    .refine((value) => {
-      if (!/^[0-9+().\-\s]+$/.test(value)) return false;
-      const digits = value.replace(/\D/g, "").length;
-      return digits >= LIMITS.phoneMinDigits && digits <= LIMITS.phoneMaxDigits;
-    }, "Enter a phone number we can call."),
-  address: z
-    .string()
-    .trim()
-    .min(LIMITS.addressMin, "Enter a mailing address.")
-    .max(LIMITS.address, "Mailing address must be under 400 characters."),
-  description: z
-    .string()
-    .trim()
-    .max(LIMITS.description, "Description must be under 1500 characters."),
-  homeowner: z.literal("yes", {
-    errorMap: () => ({
-      message: "Confirm you are the homeowner, or have the homeowner's permission.",
+const schema = z
+  .object({
+    name: z.string().trim().min(1, "Please enter your name.").max(LIMITS.name),
+    email: z.string().trim().email("Please enter a valid email.").max(LIMITS.email),
+    phone: z
+      .string()
+      .trim()
+      .min(1, "Please enter a phone number.")
+      .max(LIMITS.phone)
+      .refine((value) => {
+        if (!/^[0-9+().\-\s]+$/.test(value)) return false;
+        const digits = value.replace(/\D/g, "").length;
+        return digits >= LIMITS.phoneMinDigits && digits <= LIMITS.phoneMaxDigits;
+      }, "Enter a phone number we can call."),
+    street: z.string().trim().min(3, "Enter a street address.").max(LIMITS.street),
+    city: z.string().trim().min(2, "Enter a city.").max(LIMITS.city),
+    province: z.string().trim().min(2, "Enter a province."),
+    postal: z.string().trim().min(3, "Enter a postal code.").max(LIMITS.postal),
+    description: z
+      .string()
+      .trim()
+      .max(LIMITS.description, "Description must be under 1500 characters."),
+    homeowner: z.literal("yes", {
+      errorMap: () => ({ message: "Confirm you own your home in Nova Scotia." }),
     }),
-  }),
-  age19: z.literal("yes", {
-    errorMap: () => ({ message: "Confirm you are 19 or older." }),
-  }),
-  contactConsent: z.literal("yes", {
-    errorMap: () => ({ message: "Consent to be contacted about this entry is required." }),
-  }),
-});
+    age19: z.literal("yes", {
+      errorMap: () => ({ message: "Confirm you are 19 years of age or older." }),
+    }),
+    contactConsent: z.literal("yes", {
+      errorMap: () => ({ message: "Consent to the contest rules is required." }),
+    }),
+  })
+  .superRefine((data, ctx) => {
+    if (!isNovaScotia(data.province) || !isNovaScotiaPostal(data.postal)) {
+      ctx.addIssue({ code: "custom", path: ["province"], message: NS_ADDRESS_MESSAGE });
+    }
+  });
 
-type FormErrors = Partial<Record<keyof z.infer<typeof schema>, string>>;
+type FormErrors = Partial<Record<string, string>>;
 
 function extensionOf(name: string) {
   const dot = name.lastIndexOf(".");
@@ -107,25 +110,30 @@ export function HolidayEntryForm() {
       setFileError("Attachments are too large overall. Please remove a file and try again.");
       return;
     }
-    if (files.length + incoming.length > HOLIDAY_MAX_FILES) {
-      setFileError(`You can attach up to ${HOLIDAY_MAX_FILES} files.`);
-    } else {
-      setFileError(null);
-    }
+    setFileError(
+      files.length + incoming.length > HOLIDAY_MAX_FILES
+        ? `You can attach up to ${HOLIDAY_MAX_FILES} files.`
+        : null,
+    );
     setFiles(combined);
   }
 
   async function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const form = event.currentTarget;
+    const value = (name: string) =>
+      (form.elements.namedItem(name) as HTMLInputElement | HTMLTextAreaElement | null)?.value ?? "";
     const checked = (name: string) =>
       (form.elements.namedItem(name) as HTMLInputElement).checked ? "yes" : "";
     const data = {
-      name: (form.elements.namedItem("name") as HTMLInputElement).value,
-      email: (form.elements.namedItem("email") as HTMLInputElement).value,
-      phone: (form.elements.namedItem("phone") as HTMLInputElement).value,
-      address: (form.elements.namedItem("address") as HTMLTextAreaElement).value,
-      description: (form.elements.namedItem("description") as HTMLTextAreaElement).value,
+      name: value("name"),
+      email: value("email"),
+      phone: value("phone"),
+      street: value("street"),
+      city: value("city"),
+      province: value("province"),
+      postal: value("postal"),
+      description: value("description"),
       homeowner: checked("homeowner"),
       age19: checked("age19"),
       contactConsent: checked("contactConsent"),
@@ -134,27 +142,20 @@ export function HolidayEntryForm() {
     const next: FormErrors = {};
     if (!result.success) {
       for (const issue of result.error.issues) {
-        const key = issue.path[0] as keyof FormErrors;
+        const key = String(issue.path[0] ?? "");
         if (key && !next[key]) next[key] = issue.message;
       }
     }
-    const description = data.description.trim();
-    if (files.length === 0 && description.length < LIMITS.descriptionMin && !next.description) {
+    if (
+      files.length === 0 &&
+      data.description.trim().length < LIMITS.descriptionMin &&
+      !next.description
+    ) {
       next.description = ENTRY_NEEDS_DETAIL;
     }
     if (Object.keys(next).length > 0) {
       setErrors(next);
-      const order = [
-        "name",
-        "email",
-        "phone",
-        "address",
-        "description",
-        "homeowner",
-        "age19",
-        "contactConsent",
-      ] as const;
-      const first = order.find((key) => next[key]);
+      const first = Object.keys(next)[0];
       if (first) form.querySelector<HTMLElement>(`[name="${first}"]`)?.focus();
       return;
     }
@@ -168,7 +169,10 @@ export function HolidayEntryForm() {
       body.set("name", result.data.name);
       body.set("email", result.data.email);
       body.set("phone", result.data.phone);
-      body.set("address", result.data.address);
+      body.set("street", result.data.street);
+      body.set("city", result.data.city);
+      body.set("province", result.data.province);
+      body.set("postal", result.data.postal);
       body.set("description", result.data.description);
       body.set("homeowner", "yes");
       body.set("age19", "yes");
@@ -178,7 +182,6 @@ export function HolidayEntryForm() {
       }
       for (const file of files) body.append("attachments", file);
       protection.appendTo(body);
-
       const response = await fetch(HOLIDAY_ENTRY_API, { method: "POST", body });
       const json = (await response.json().catch(() => null)) as {
         ok?: boolean;
@@ -190,7 +193,6 @@ export function HolidayEntryForm() {
       setSubmitted(true);
       form.reset();
       setFiles([]);
-      setFileError(null);
     } catch (error) {
       protection.resetChallenge();
       setSubmitError(
@@ -205,16 +207,15 @@ export function HolidayEntryForm() {
 
   if (submitted) {
     return (
-      <div className="rounded-lg border border-border bg-card p-8 text-center shadow-[var(--shadow-card)] sm:p-10">
+      <div className="border border-border bg-card p-8 text-center sm:p-10">
         <CheckCircle2 className="mx-auto h-12 w-12" aria-hidden="true" />
-        <h3 className="mt-5 font-display text-2xl text-foreground">Free entry received</h3>
-        <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
-          No purchase was required, and no payment was taken. This preview does not confirm a prize.
-          Official rules are still a placeholder. Call{" "}
-          <a href={PHONE_TEL} className="font-medium text-foreground underline">
+        <h3 className="mt-5 font-display text-3xl text-foreground">You are entered</h3>
+        <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{ENTRY_CONFIRMATION}</p>
+        <p className="mt-3 text-sm">
+          Questions:{" "}
+          <a href={PHONE_TEL} className="underline">
             {PHONE_DISPLAY}
-          </a>{" "}
-          with questions.
+          </a>
         </p>
       </div>
     );
@@ -224,16 +225,12 @@ export function HolidayEntryForm() {
     <form
       onSubmit={handleSubmit}
       noValidate
-      className="relative rounded-lg border border-border bg-card p-6 shadow-[var(--shadow-card)] sm:p-9"
+      className="relative border border-border bg-card p-6 sm:p-9"
     >
-      <h3 className="font-display text-2xl text-foreground">Free entry, no purchase necessary</h3>
+      <h3 className="font-display text-3xl text-foreground">Enter the prize draw for free</h3>
       <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-        Enter the draw without buying a certificate. Add a file or a short description of your
-        kitchen. You do not need both.
-      </p>
-      <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
-        Placeholder for legal review: requiring one file or a short description should be confirmed
-        as a fair free entry. The homeowner checkbox may also need review.
+        Tell us about your kitchen project in whichever way is easiest. Upload your plans or photos,
+        or write a short description.
       </p>
       <noscript>
         <p className="mt-4 text-sm leading-relaxed">
@@ -243,24 +240,93 @@ export function HolidayEntryForm() {
       </noscript>
 
       <div className="mt-7 grid gap-6">
+        <div className="grid gap-4 sm:grid-cols-2">
+          <div className="grid gap-2 border border-border p-4">
+            <Label htmlFor="entry-files">Upload</Label>
+            <p className="text-xs leading-relaxed text-muted-foreground">
+              House plans, a kitchen design package, a sketch, or photos of your current kitchen.
+              PDF, JPG, PNG or HEIC. Up to {HOLIDAY_MAX_FILES} files, 10 MB each.
+            </p>
+            <input
+              ref={fileInputRef}
+              id="entry-files"
+              type="file"
+              multiple
+              accept={HOLIDAY_FILE_ACCEPT}
+              className="sr-only"
+              onChange={(event) => {
+                handleFiles(event.target.files);
+                event.target.value = "";
+              }}
+            />
+            <button
+              type="button"
+              onClick={() => fileInputRef.current?.click()}
+              className="inline-flex h-11 items-center justify-center gap-2 border border-foreground text-[11px] font-medium uppercase tracking-[0.18em]"
+            >
+              <Paperclip className="h-4 w-4" aria-hidden="true" />
+              Attach files
+            </button>
+            {files.length > 0 && (
+              <ul className="grid gap-1.5">
+                {files.map((file, index) => (
+                  <li
+                    key={`${file.name}-${index}`}
+                    className="flex items-center justify-between gap-3 text-sm"
+                  >
+                    <span className="min-w-0 truncate">{file.name}</span>
+                    <button
+                      type="button"
+                      onClick={() => setFiles((current) => current.filter((_, i) => i !== index))}
+                      className="inline-flex h-11 w-11 items-center justify-center"
+                      aria-label={`Remove ${file.name}`}
+                    >
+                      <X className="h-4 w-4" aria-hidden="true" />
+                    </button>
+                  </li>
+                ))}
+              </ul>
+            )}
+            {fileError && (
+              <p role="alert" className="text-sm text-destructive">
+                {fileError}
+              </p>
+            )}
+          </div>
+          <div className="grid content-start gap-2 border border-border p-4">
+            <Label htmlFor="entry-description">Or write</Label>
+            <Textarea
+              id="entry-description"
+              name="description"
+              rows={6}
+              maxLength={LIMITS.description}
+              className={fieldClass}
+              aria-describedby="entry-description-hint"
+            />
+            <p
+              id="entry-description-hint"
+              className="text-xs leading-relaxed text-muted-foreground"
+            >
+              A short description of your kitchen project, about 2 to 5 sentences. At least{" "}
+              {LIMITS.descriptionMin} characters. Either this or an upload is enough.
+            </p>
+            {errors.description && (
+              <p role="alert" className="text-sm text-destructive">
+                {errors.description}
+              </p>
+            )}
+          </div>
+        </div>
+
         <div className="grid gap-2">
-          <Label htmlFor="entry-name">Full name (required)</Label>
-          <Input
-            id="entry-name"
-            name="name"
-            autoComplete="name"
-            maxLength={LIMITS.name}
-            aria-required="true"
-            aria-invalid={errors.name ? true : undefined}
-            aria-describedby={errors.name ? "entry-name-error" : undefined}
-          />
+          <Label htmlFor="entry-name">Your full name (required)</Label>
+          <Input id="entry-name" name="name" autoComplete="name" className={fieldClass} />
           {errors.name && (
-            <p id="entry-name-error" role="alert" className="text-sm text-destructive">
+            <p role="alert" className="text-sm text-destructive">
               {errors.name}
             </p>
           )}
         </div>
-
         <div className="grid gap-5 sm:grid-cols-2">
           <div className="grid gap-2">
             <Label htmlFor="entry-email">Email (required)</Label>
@@ -269,13 +335,10 @@ export function HolidayEntryForm() {
               name="email"
               type="email"
               autoComplete="email"
-              maxLength={LIMITS.email}
-              aria-required="true"
-              aria-invalid={errors.email ? true : undefined}
-              aria-describedby={errors.email ? "entry-email-error" : undefined}
+              className={fieldClass}
             />
             {errors.email && (
-              <p id="entry-email-error" role="alert" className="text-sm text-destructive">
+              <p role="alert" className="text-sm text-destructive">
                 {errors.email}
               </p>
             )}
@@ -286,208 +349,136 @@ export function HolidayEntryForm() {
               id="entry-phone"
               name="phone"
               type="tel"
-              inputMode="tel"
               autoComplete="tel"
-              maxLength={LIMITS.phone}
-              aria-required="true"
-              aria-invalid={errors.phone ? true : undefined}
-              aria-describedby={errors.phone ? "entry-phone-error" : undefined}
+              className={fieldClass}
             />
             {errors.phone && (
-              <p id="entry-phone-error" role="alert" className="text-sm text-destructive">
+              <p role="alert" className="text-sm text-destructive">
                 {errors.phone}
               </p>
             )}
           </div>
         </div>
 
-        <div className="grid gap-2">
-          <Label htmlFor="entry-address">Mailing address (required)</Label>
-          <Textarea
-            id="entry-address"
-            name="address"
-            rows={3}
-            autoComplete="street-address"
-            maxLength={LIMITS.address}
-            aria-required="true"
-            aria-invalid={errors.address ? true : undefined}
-            aria-describedby={errors.address ? "entry-address-error" : undefined}
-          />
-          {errors.address && (
-            <p id="entry-address-error" role="alert" className="text-sm text-destructive">
-              {errors.address}
-            </p>
-          )}
-        </div>
-
-        <div className="grid gap-2">
-          <Label htmlFor="entry-description">Short description of the kitchen</Label>
-          <Textarea
-            id="entry-description"
-            name="description"
-            rows={4}
-            maxLength={LIMITS.description}
-            aria-invalid={errors.description ? true : undefined}
-            aria-describedby={
-              errors.description
-                ? "entry-description-hint entry-description-error"
-                : "entry-description-hint"
-            }
-          />
-          <p id="entry-description-hint" className="text-xs leading-relaxed text-muted-foreground">
-            Required only if you do not attach a file. At least {LIMITS.descriptionMin} characters.
-            Plans, a design package, sketches, or photos can take the place of this note.
-          </p>
-          {errors.description && (
-            <p id="entry-description-error" role="alert" className="text-sm text-destructive">
-              {errors.description}
-            </p>
-          )}
-        </div>
-
-        <div className="grid gap-2">
-          <Label htmlFor="entry-files">Kitchen files</Label>
-          <input
-            ref={fileInputRef}
-            id="entry-files"
-            type="file"
-            multiple
-            accept={HOLIDAY_FILE_ACCEPT}
-            className="sr-only"
-            onChange={(event) => {
-              handleFiles(event.target.files);
-              event.target.value = "";
-            }}
-          />
-          <Button
-            type="button"
-            variant="outline"
-            onClick={() => fileInputRef.current?.click()}
-            className="w-full justify-center gap-2 sm:w-auto"
-          >
-            <Paperclip className="h-4 w-4" aria-hidden="true" />
-            Attach files
-          </Button>
-          <p className="text-xs leading-relaxed text-muted-foreground">
-            Images, PDF, or Word. Up to {HOLIDAY_MAX_FILES} files, 10 MB each, 20 MB total. Files
-            are emailed to Hempston and are not posted on the website. SVG files are not accepted.
-          </p>
-          {files.length > 0 && (
-            <ul className="mt-1 grid gap-1.5">
-              {files.map((file, index) => (
-                <li
-                  key={`${file.name}-${index}`}
-                  className="flex items-center justify-between gap-3 border border-border px-3 py-2 text-sm"
-                >
-                  <span className="min-w-0 truncate">
-                    {file.name}
-                    <span className="ml-2 text-xs text-muted-foreground">
-                      {(file.size / 1024 / 1024).toFixed(2)} MB
-                    </span>
-                  </span>
-                  <button
-                    type="button"
-                    onClick={() => setFiles((current) => current.filter((_, i) => i !== index))}
-                    className="inline-flex h-11 w-11 items-center justify-center"
-                    aria-label={`Remove ${file.name}`}
-                  >
-                    <X className="h-4 w-4" aria-hidden="true" />
-                  </button>
-                </li>
-              ))}
-            </ul>
-          )}
-          {fileError && (
-            <p role="alert" className="text-sm text-destructive">
-              {fileError}
-            </p>
-          )}
-        </div>
+        <fieldset className="grid gap-4">
+          <legend className="text-sm font-medium">Nova Scotia address (required)</legend>
+          <div className="grid gap-2">
+            <Label htmlFor="entry-street">Street</Label>
+            <Input
+              id="entry-street"
+              name="street"
+              autoComplete="address-line1"
+              className={fieldClass}
+            />
+            {errors.street && (
+              <p role="alert" className="text-sm text-destructive">
+                {errors.street}
+              </p>
+            )}
+          </div>
+          <div className="grid gap-4 sm:grid-cols-3">
+            <div className="grid gap-2">
+              <Label htmlFor="entry-city">City</Label>
+              <Input
+                id="entry-city"
+                name="city"
+                autoComplete="address-level2"
+                className={fieldClass}
+              />
+            </div>
+            <div className="grid gap-2">
+              <Label htmlFor="entry-province">Province</Label>
+              <Input
+                id="entry-province"
+                name="province"
+                defaultValue="Nova Scotia"
+                autoComplete="address-level1"
+                className={fieldClass}
+              />
+              {errors.province && (
+                <p role="alert" className="text-sm text-destructive">
+                  {errors.province}
+                </p>
+              )}
+            </div>
+            <div className="grid gap-2">
+              <Label htmlFor="entry-postal">Postal code</Label>
+              <Input
+                id="entry-postal"
+                name="postal"
+                autoComplete="postal-code"
+                className={fieldClass}
+              />
+            </div>
+          </div>
+        </fieldset>
 
         <label className="flex min-h-11 items-start gap-3 text-sm leading-relaxed">
-          <input
-            type="checkbox"
-            name="homeowner"
-            value="yes"
-            className="mt-0.5 h-5 w-5 shrink-0 accent-[oklch(0.16_0_0)]"
-            aria-invalid={errors.homeowner ? true : undefined}
-            aria-describedby={errors.homeowner ? "entry-homeowner-error" : undefined}
-          />
-          <span>I am the homeowner, or I have the homeowner's permission to enter. (required)</span>
+          <input type="checkbox" name="homeowner" value="yes" className="mt-0.5 h-5 w-5 shrink-0" />
+          <span>I own my home in Nova Scotia (required)</span>
         </label>
         {errors.homeowner && (
-          <p id="entry-homeowner-error" role="alert" className="text-sm text-destructive">
+          <p role="alert" className="text-sm text-destructive">
             {errors.homeowner}
           </p>
         )}
-
         <label className="flex min-h-11 items-start gap-3 text-sm leading-relaxed">
-          <input
-            type="checkbox"
-            name="age19"
-            value="yes"
-            className="mt-0.5 h-5 w-5 shrink-0 accent-[oklch(0.16_0_0)]"
-            aria-invalid={errors.age19 ? true : undefined}
-            aria-describedby={errors.age19 ? "entry-age-error" : undefined}
-          />
-          <span>I confirm I am 19 years of age or older. (required)</span>
+          <input type="checkbox" name="age19" value="yes" className="mt-0.5 h-5 w-5 shrink-0" />
+          <span>I am 19 years of age or older (required)</span>
         </label>
         {errors.age19 && (
-          <p id="entry-age-error" role="alert" className="text-sm text-destructive">
+          <p role="alert" className="text-sm text-destructive">
             {errors.age19}
           </p>
         )}
-
+        <p className="text-sm leading-relaxed text-muted-foreground">{SKILL_TESTING_NOTE}</p>
         <label className="flex min-h-11 items-start gap-3 text-sm leading-relaxed">
           <input
             type="checkbox"
             name="contactConsent"
             value="yes"
-            className="mt-0.5 h-5 w-5 shrink-0 accent-[oklch(0.16_0_0)]"
-            aria-invalid={errors.contactConsent ? true : undefined}
-            aria-describedby={errors.contactConsent ? "entry-consent-error" : undefined}
+            className="mt-0.5 h-5 w-5 shrink-0"
           />
           <span>
-            I agree that Hempston Home may email or phone me about this free entry. I can withdraw
-            this consent by emailing {EMAIL}. (required)
+            I agree to the contest rules and to Hempston Home using my information to run the draw
+            and, if I opt in below, to contact me about my project. (required)
           </span>
         </label>
         {errors.contactConsent && (
-          <p id="entry-consent-error" role="alert" className="text-sm text-destructive">
+          <p role="alert" className="text-sm text-destructive">
             {errors.contactConsent}
           </p>
         )}
-
         <label className="flex min-h-11 items-start gap-3 text-sm leading-relaxed">
           <input
             type="checkbox"
             name="marketingOptIn"
             value="yes"
-            className="mt-0.5 h-5 w-5 shrink-0 accent-[oklch(0.16_0_0)]"
+            className="mt-0.5 h-5 w-5 shrink-0"
           />
-          <span>
-            Optional: send me occasional news about Hempston Home projects. Leave this unchecked if
-            you only want mail about this entry.
-          </span>
+          <span>Yes, send me Hempston Home news and offers. I can unsubscribe at any time.</span>
         </label>
 
         {protection.fields}
-
         {submitError && (
           <p ref={errorRef} tabIndex={-1} role="alert" className="text-sm text-destructive">
             {submitError}
           </p>
         )}
-
-        <Button
+        <button
           type="submit"
-          size="xl"
-          className="w-full"
           disabled={isSubmitting}
-          aria-busy={isSubmitting}
+          className="inline-flex h-12 w-full items-center justify-center border border-foreground text-[11px] font-medium uppercase tracking-[0.22em] hover:bg-foreground hover:text-background disabled:opacity-50"
         >
-          {isSubmitting ? "Sending entry" : "Submit free entry"}
-        </Button>
+          {isSubmitting ? "Sending entry" : "Enter the draw"}
+        </button>
+        <p className="text-xs leading-relaxed text-muted-foreground">
+          {ENTRY_TERMS} {META_DISCLAIMER}{" "}
+          <a href={HOLIDAY_RULES_PATH} className="underline">
+            Full rules
+          </a>
+          .
+        </p>
       </div>
     </form>
   );

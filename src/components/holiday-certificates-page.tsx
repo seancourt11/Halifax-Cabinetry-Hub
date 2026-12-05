@@ -1,68 +1,119 @@
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { HolidayBuyForm } from "@/components/holiday-buy-form";
-import { HolidayCountdown } from "@/components/holiday-countdown";
 import { HolidayEntryForm } from "@/components/holiday-entry-form";
-import { Button } from "@/components/ui/button";
+import { ResponsiveImg } from "@/components/responsive-img";
+import { VisibleFaq } from "@/components/visible-faq";
+import heroKitchen from "@/assets/projects/gh-oak-island-painted-beams.jpg";
 import {
-  CHARITY_NOTE,
+  BUILT_INS_NOTE,
+  CERTIFICATE_FINE_PRINT,
+  CERTIFICATE_INTRO,
+  CHARITY_BODY,
+  CHARITY_HOLD,
+  DRAW_ELIGIBILITY,
+  DRAW_INTRO,
+  EXTRAS,
+  HOLIDAY_FAQ,
+  HOLIDAY_GOLD,
+  HOLIDAY_HERO,
   HOLIDAY_PRIZES,
   HOLIDAY_RULES_PATH,
   HOLIDAY_TIERS,
+  HOW_IT_WORKS,
+  PRICE_LOCK_LABEL,
+  RULES_SUMMARY,
+  WHY_HEMPSTON,
   formatDollars,
 } from "@/data/holiday-certificates";
+
+const hairline =
+  "inline-flex min-h-12 items-center justify-center border px-6 text-center text-[11px] font-medium uppercase tracking-[0.2em]";
 
 export function HolidayCertificatesPage() {
   return (
     <div className="min-h-screen bg-background">
-      <p className="bg-foreground px-5 py-3 text-center text-xs font-medium uppercase tracking-[0.16em] text-background">
-        Preview only. Not in the menu. Copy and visuals are placeholders.
+      <p className="bg-foreground px-5 py-3 text-center text-[11px] font-medium uppercase tracking-[0.16em] text-background">
+        Preview only. This page is not published.
       </p>
       <SiteHeader />
 
-      <section className="border-b border-white/10 bg-[oklch(0.14_0_0)] px-5 py-16 text-left sm:px-8 sm:py-24">
-        <div className="mx-auto max-w-3xl">
-          <p className="tracked text-xs font-medium text-white/70">Placeholder preview</p>
-          <h1 className="mt-5 text-balance font-display text-4xl font-semibold uppercase leading-tight tracking-[0.08em] text-white sm:text-6xl sm:tracking-[0.12em]">
-            Holiday Kitchen Certificates
-          </h1>
-          <p className="mt-6 max-w-2xl text-base leading-relaxed text-white/80">
-            A holiday certificate towards a Hempston kitchen. Final wording, photography, and the
-            official offer are not ready. Nothing on this page is a confirmed promotion yet.
-          </p>
-          <HolidayCountdown />
-          <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-            <Button asChild variant="heroLight" size="lg">
-              <a href="#request">Request to buy</a>
-            </Button>
-            <Button asChild variant="heroOutline" size="lg">
-              <a href="#free-entry">Free entry, no purchase</a>
-            </Button>
+      <section className="relative min-h-[70vh] bg-[oklch(0.14_0_0)] text-white">
+        <ResponsiveImg
+          src={heroKitchen}
+          sizes="100vw"
+          alt={HOLIDAY_HERO.imageAlt}
+          fetchPriority="high"
+          className="absolute inset-0 h-full w-full object-cover"
+        />
+        <div className="absolute inset-0 bg-gradient-to-r from-black/80 via-black/55 to-black/20" />
+        <div className="relative mx-auto flex min-h-[70vh] max-w-6xl items-end px-5 py-16 sm:px-8 sm:py-24">
+          <div className="max-w-2xl">
+            <p
+              className="text-[11px] font-medium uppercase tracking-[0.28em]"
+              style={{ color: HOLIDAY_GOLD }}
+            >
+              {HOLIDAY_HERO.eyebrow}
+            </p>
+            <h1 className="mt-4 font-display text-4xl leading-tight text-white sm:text-6xl">
+              {HOLIDAY_HERO.h1}
+            </h1>
+            <p className="mt-5 max-w-xl text-base leading-relaxed text-white/90">
+              {HOLIDAY_HERO.sub}
+            </p>
+            {PRICE_LOCK_LABEL ? (
+              <p className="mt-3 text-sm text-white/80">{PRICE_LOCK_LABEL}</p>
+            ) : null}
+            <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+              <a href="#request" className={`${hairline} border-white bg-white text-black`}>
+                {HOLIDAY_HERO.primaryCta}
+              </a>
+              <a href="#free-entry" className={`${hairline} border-white text-white`}>
+                {HOLIDAY_HERO.secondaryCta}
+              </a>
+            </div>
           </div>
         </div>
       </section>
 
       <section id="certificates" className="scroll-mt-24 px-5 py-16 sm:px-8 sm:py-24">
         <div className="mx-auto max-w-5xl">
-          <p className="tracked text-xs font-medium text-muted-foreground">Placeholder amounts</p>
-          <h2 className="mt-4 font-display text-4xl text-foreground sm:text-5xl">
-            Four certificates
+          <h2 className="font-display text-4xl text-foreground sm:text-5xl">
+            Four certificates, one gift
           </h2>
-          <p className="mt-4 max-w-2xl text-base leading-relaxed text-muted-foreground">
-            Prices below are the draft offer. Two certificates cost $500 and are not the same.
+          <p className="mt-4 max-w-3xl text-base leading-relaxed text-muted-foreground">
+            {CERTIFICATE_INTRO}
           </p>
+          {BUILT_INS_NOTE ? <p className="mt-3 text-sm">{BUILT_INS_NOTE}</p> : null}
           <ul className="mt-10 grid gap-4 sm:grid-cols-2">
             {HOLIDAY_TIERS.map((tier) => (
               <li key={tier.id} className="flex flex-col border border-border p-6">
-                <p className="text-xs font-medium uppercase tracking-[0.18em] text-muted-foreground">
-                  Pay {formatDollars(tier.price)}
+                <p
+                  className="text-[11px] font-medium uppercase tracking-[0.18em]"
+                  style={{ color: HOLIDAY_GOLD }}
+                >
+                  {tier.name}
                 </p>
-                <h3 className="mt-3 font-display text-3xl text-foreground">{tier.creditLabel}</h3>
-                <ul className="mt-4 grid gap-2 text-sm leading-relaxed">
-                  {tier.perks.map((perk) => (
-                    <li key={perk}>{perk}</li>
-                  ))}
-                </ul>
+                <p className="mt-3 text-sm">You pay {formatDollars(tier.price)}</p>
+                <h3 className="mt-2 font-display text-3xl text-foreground">{tier.towards}</h3>
+                <p className="mt-4 text-sm leading-relaxed">{tier.includes}</p>
+              </li>
+            ))}
+          </ul>
+          <p className="mt-8 max-w-3xl text-sm leading-relaxed text-muted-foreground">
+            {CERTIFICATE_FINE_PRINT}
+          </p>
+        </div>
+      </section>
+
+      <section className="border-t border-border px-5 py-16 sm:px-8 sm:py-24">
+        <div className="mx-auto max-w-3xl">
+          <h2 className="font-display text-4xl text-foreground">What the extras mean</h2>
+          <ul className="mt-8 grid gap-6">
+            {EXTRAS.map((item) => (
+              <li key={item.title}>
+                <h3 className="font-display text-2xl">{item.title}</h3>
+                <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{item.body}</p>
               </li>
             ))}
           </ul>
@@ -74,31 +125,41 @@ export function HolidayCertificatesPage() {
         className="scroll-mt-24 border-t border-border px-5 py-16 sm:px-8 sm:py-24"
       >
         <div className="mx-auto max-w-3xl">
-          <p className="tracked text-xs font-medium text-muted-foreground">Placeholder prizes</p>
-          <h2 className="mt-4 font-display text-4xl text-foreground sm:text-5xl">Prize draw</h2>
-          <p className="mt-4 text-base leading-relaxed text-muted-foreground">
-            The $1,500 and $5,000 certificates include an automatic draw entry. You can also enter
-            free. No purchase is necessary.
-          </p>
+          <h2 className="font-display text-4xl text-foreground sm:text-5xl">
+            Win towards your dream kitchen: the prize draw
+          </h2>
+          <p className="mt-4 text-base leading-relaxed">{DRAW_INTRO}</p>
           <ul className="mt-8 grid gap-3">
             {HOLIDAY_PRIZES.map((prize) => (
-              <li key={prize.id} className="border border-border px-5 py-4 text-base">
-                {prize.label}
+              <li key={prize.id} className="border border-border px-5 py-4">
+                <p
+                  className="text-[11px] font-medium uppercase tracking-[0.18em]"
+                  style={{ color: HOLIDAY_GOLD }}
+                >
+                  {prize.place}
+                </p>
+                <p className="mt-2 text-base">{prize.label}</p>
               </li>
             ))}
           </ul>
-          <div className="mt-8 border border-border p-5 text-sm leading-relaxed">
-            <p>
-              Placeholder for the skill-testing question. Canadian prize draws usually ask one
-              before a winner is confirmed. The question is not written yet, and this preview does
-              not ask it.
-            </p>
-            <p className="mt-3">
-              No purchase necessary.{" "}
-              <a href={HOLIDAY_RULES_PATH} className="font-medium text-foreground underline">
-                Read the full rules (placeholder)
+          <div className="mt-8 text-sm leading-relaxed">
+            <p className="font-medium">How to enter:</p>
+            <ul className="mt-3 grid gap-2">
+              <li>
+                Buy a Holiday Certificate ($1,500) or a Priority Certificate ($5,000) and you are
+                entered automatically.
+              </li>
+              <li>
+                No purchase necessary: enter for free by sending us your house plans, your kitchen
+                design package, a sketch or photos of your current kitchen, or a short written
+                description of your kitchen project. It takes about two minutes.
+              </li>
+            </ul>
+            <p className="mt-4">{DRAW_ELIGIBILITY}</p>
+            <p className="mt-4">
+              <a href={HOLIDAY_RULES_PATH} className="underline">
+                Read the full contest rules.
               </a>
-              .
             </p>
           </div>
         </div>
@@ -106,12 +167,54 @@ export function HolidayCertificatesPage() {
 
       <section className="border-t border-border px-5 py-16 sm:px-8 sm:py-20">
         <div className="mx-auto max-w-3xl">
-          <h2 className="font-display text-4xl text-foreground">Charity</h2>
-          <p className="mt-4 text-base leading-relaxed">{CHARITY_NOTE}</p>
-          <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
-            For review before this is public: confirm whether 5% is taken from the amount paid or
-            from the certificate credit, and replace the charity name.
+          <h2 className="font-display text-4xl text-foreground">Giving back</h2>
+          <p className="mt-4 text-sm leading-relaxed" style={{ color: HOLIDAY_GOLD }}>
+            {CHARITY_HOLD}
           </p>
+          <p className="mt-4 text-base leading-relaxed">{CHARITY_BODY}</p>
+        </div>
+      </section>
+
+      <section className="border-t border-border px-5 py-16 sm:px-8 sm:py-24">
+        <div className="mx-auto max-w-3xl">
+          <h2 className="font-display text-4xl text-foreground">How it works</h2>
+          <ol className="mt-8 grid gap-6">
+            {HOW_IT_WORKS.map((step, index) => (
+              <li key={step.title} className="grid grid-cols-[auto_1fr] gap-4">
+                <span className="font-display text-3xl" style={{ color: HOLIDAY_GOLD }}>
+                  {index + 1}
+                </span>
+                <span>
+                  <span className="block font-medium">{step.title}</span>
+                  <span className="mt-1 block text-sm leading-relaxed text-muted-foreground">
+                    {step.body}
+                  </span>
+                </span>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+
+      <section className="border-t border-border bg-[oklch(0.14_0_0)] px-5 py-16 text-white sm:px-8 sm:py-24">
+        <div className="mx-auto max-w-3xl">
+          <h2 className="font-display text-4xl">Why Hempston</h2>
+          <p className="mt-4 text-base leading-relaxed text-white/85">{WHY_HEMPSTON}</p>
+          <a href="/contact" className={`${hairline} mt-8 border-white text-white`}>
+            Book a Consultation
+          </a>
+        </div>
+      </section>
+
+      <section className="px-5 py-16 sm:px-8 sm:py-24">
+        <div className="mx-auto max-w-3xl">
+          <h2 className="font-display text-4xl text-foreground">FAQ</h2>
+          <VisibleFaq
+            items={[...HOLIDAY_FAQ]}
+            className="mt-6"
+            questionClassName="font-display text-2xl"
+            answerClassName="mt-2 text-sm leading-relaxed text-muted-foreground"
+          />
         </div>
       </section>
 
@@ -130,6 +233,19 @@ export function HolidayCertificatesPage() {
       >
         <div className="mx-auto max-w-2xl">
           <HolidayEntryForm />
+        </div>
+      </section>
+
+      <section className="border-t border-border px-5 py-12 sm:px-8">
+        <div className="mx-auto grid max-w-3xl gap-4 text-xs leading-relaxed text-muted-foreground">
+          {RULES_SUMMARY.map((line) => (
+            <p key={line}>{line}</p>
+          ))}
+          <p>
+            <a href={HOLIDAY_RULES_PATH} className="underline">
+              hempstonhome.com/holiday-certificates/rules
+            </a>
+          </p>
         </div>
       </section>
 
