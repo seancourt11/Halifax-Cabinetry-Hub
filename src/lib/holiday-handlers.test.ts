@@ -205,7 +205,8 @@ test("buy handler emails a request and does not start a payment", async () => {
   assert.match(sent[0].text, /No card was collected/);
   assert.match(sent[0].text, /Price each: \$500/);
   assert.match(sent[0].text, /\$650 towards your new Hempston kitchen/);
-  assert.match(sent[0].text, /Feed Nova Scotia/);
+  assert.equal(/feed|charity|donat/i.test(sent[0].text), false);
+  assert.equal(/feed|charity|donat/i.test(sent[1].text), false);
   assert.match(sent[0].text, /not configured/);
   assert.equal(sent[0].attachments.length, 0);
   assert.equal(/stripe|paypal|card number/i.test(sent[0].text), false);
@@ -641,9 +642,13 @@ test("draft copy uses a 30 percent bonus, names Gift Certificates, and has no em
   assert.equal(blob.includes("Upgrade Certificate"), false);
   assert.equal(blob.includes("Holiday Certificate"), false);
   assert.equal(blob.includes("[CHARITY TBC]"), false);
-  assert.equal(FEED_NS_CREDIT_ENABLED, true);
-  assert.equal(CHARITY_BODY, FEED_NS_LINE);
+  assert.equal(FEED_NS_CREDIT_ENABLED, false);
+  assert.equal(CHARITY_BODY, "");
   assert.equal(charityCopy(false), "");
+  assert.equal(charityCopy(true), FEED_NS_LINE);
+  assert.equal(/feed|charity|donat/i.test(CHARITY_BODY), false);
+  assert.equal(/feed|charity|donat/i.test(SEO_DESCRIPTION), false);
+  assert.equal(/feed|charity|donat/i.test(JSON.stringify(HOLIDAY_HERO)), false);
   assert.match(blob, /Get 30% more/);
   assert.equal(blob.match(/or built-in/g)?.length, 3);
   assert.match(HOLIDAY_HERO.sub, /kitchen or built-in/);

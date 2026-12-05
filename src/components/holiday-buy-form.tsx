@@ -39,7 +39,7 @@ const PROVINCES = [
   "Nunavut",
 ] as const;
 
-const fieldClass = "rounded-none";
+const fieldClass = "rounded-none border-[#A8864A]/70 bg-transparent text-white";
 
 const schema = z
   .object({
@@ -212,10 +212,10 @@ export function HolidayBuyForm() {
 
   if (submitted) {
     return (
-      <div className="border border-border bg-card p-8 text-center sm:p-10">
+      <div className="border border-[#A8864A] bg-[#121212] p-8 text-center sm:p-10">
         <CheckCircle2 className="mx-auto h-12 w-12" aria-hidden="true" />
-        <h3 className="mt-5 font-display text-3xl text-foreground">Request received</h3>
-        <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{BUY_CONFIRMATION}</p>
+        <h3 className="mt-5 font-display text-3xl text-white">Request received</h3>
+        <p className="mt-3 text-sm leading-relaxed text-white/80">{BUY_CONFIRMATION}</p>
         <p className="mt-3 text-sm leading-relaxed">
           No payment has been taken. Call{" "}
           <a href={PHONE_TEL} className="underline">
@@ -231,10 +231,10 @@ export function HolidayBuyForm() {
     <form
       onSubmit={handleSubmit}
       noValidate
-      className="relative border border-border bg-card p-6 sm:p-9"
+      className="relative border border-[#A8864A] bg-[#121212] p-6 sm:p-9"
     >
-      <h3 className="font-display text-3xl text-foreground">Request your certificate</h3>
-      <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+      <h3 className="font-display text-3xl text-white">Request your certificate</h3>
+      <p className="mt-2 text-sm leading-relaxed text-white/80">
         Send your request and we will confirm your order and payment details by email.
       </p>
       <noscript>
@@ -266,7 +266,7 @@ export function HolidayBuyForm() {
                 />
                 <span>
                   <span className="block font-medium">{item.name}</span>
-                  <span className="mt-1 block text-sm text-muted-foreground">
+                  <span className="mt-1 block text-sm text-white/80">
                     {item.towards}.{item.includesDraw ? ` ${DRAW_ENTRY_LINE}.` : ""}
                   </span>
                 </span>
@@ -292,7 +292,7 @@ export function HolidayBuyForm() {
             inputMode="numeric"
             className={fieldClass}
           />
-          <p className="text-xs text-muted-foreground">1 to 5. One certificate per project.</p>
+          <p className="text-xs text-white/80">1 to 5. One certificate per project.</p>
           {errors.quantity && (
             <p role="alert" className="text-sm text-destructive">
               {errors.quantity}
@@ -430,7 +430,7 @@ export function HolidayBuyForm() {
           <span>Giving this as a gift?</span>
         </label>
         {givingGift && (
-          <div className="grid gap-4 border border-border p-4">
+          <div className="grid gap-4 border border-[#A8864A]/50 p-4">
             <div className="grid gap-2">
               <Label htmlFor="buy-recipient">Recipient name (required)</Label>
               <Input id="buy-recipient" name="recipientName" className={fieldClass} />
@@ -525,7 +525,7 @@ export function HolidayBuyForm() {
         >
           {isSubmitting ? "Sending request" : "Send my request"}
         </button>
-        <p className="text-xs leading-relaxed text-muted-foreground">
+        <p className="text-xs leading-relaxed text-white/80">
           {BUY_TERMS} {META_DISCLAIMER}{" "}
           <a href={HOLIDAY_RULES_PATH} className="underline">
             Read the full contest rules

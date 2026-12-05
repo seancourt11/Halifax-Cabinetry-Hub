@@ -12,8 +12,8 @@ export const HOLIDAY_BUY_API = "/api/holiday-certificates/buy";
 export const HOLIDAY_ENTRY_API = "/api/holiday-certificates/entry";
 export const HOLIDAY_RATE_NAMESPACE = "hempston-holiday";
 
-/** Gold is for this promo only. Do not add it to the global theme. */
-export const HOLIDAY_GOLD = "#CDAA6D";
+/** Brass hairline for this promo only. Do not add it to the global theme. */
+export const HOLIDAY_GOLD = "#A8864A";
 
 /** December 24, 2026 at 11:59:59 p.m. Atlantic Standard Time. */
 export const SALE_ENDS_AT = "2026-12-24T23:59:59-04:00";
@@ -28,7 +28,7 @@ export const SEO_DESCRIPTION = `${BONUS_LINE} towards your custom Hempston kitch
 
 export const HOLIDAY_HERO = {
   eyebrow: "GIFT CERTIFICATES",
-  h1: "Give the gift of a new kitchen this Christmas",
+  h1: "Give the gift of a new kitchen",
   sub: `${BONUS_LINE} towards your custom Hempston kitchen or built-in. On sale until December 24, 2026.`,
   primaryCta: "Request a certificate",
   secondaryCta: "Enter the prize draw for free",
@@ -292,11 +292,9 @@ export const HOLIDAY_FAQ = [
 ] as const;
 
 /**
- * Public Feed Nova Scotia credit. Off until they agree to be named.
- * This draft branch sets it on so the preview can be reviewed with them.
- * No logo.
+ * Feed Nova Scotia credit. No logo. One-line switch: set this to true to show the line.
  */
-export const FEED_NS_CREDIT_ENABLED = true;
+export const FEED_NS_CREDIT_ENABLED = false;
 export const FEED_NS_LINE =
   "5% of every gift certificate goes to Feed Nova Scotia. We'll write the cheque, and you're welcome to drop it off yourself or we'll deliver it for you.";
 
@@ -331,7 +329,7 @@ export const CHEQUE_PAYEE = "[CHEQUE PAYEE TBC]";
 /** Payment hosts allowed to open a Pay by card link. Empty until a provider is chosen. */
 export const CARD_CHECKOUT_HOSTS: readonly string[] = [];
 
-/** Hosted payment link per tier. Null keeps Pay by card disabled. */
+/** GoDaddy hosted payment links, one per tier. Null keeps Pay by card disabled. */
 export const CARD_CHECKOUT_URLS: Record<HolidayTierId, string | null> = {
   "500": null,
   "1500": null,

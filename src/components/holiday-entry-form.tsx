@@ -25,7 +25,7 @@ import {
 import { EMAIL, PHONE_DISPLAY, PHONE_TEL } from "@/lib/site";
 
 const extensions: readonly string[] = PLAN_EXTENSIONS;
-const fieldClass = "rounded-none";
+const fieldClass = "rounded-none border-[#A8864A]/70 bg-transparent text-white";
 
 const schema = z
   .object({
@@ -199,10 +199,10 @@ export function HolidayEntryForm() {
 
   if (submitted) {
     return (
-      <div className="border border-border bg-card p-8 text-center sm:p-10">
+      <div className="border border-[#A8864A] bg-[#121212] p-8 text-center sm:p-10">
         <CheckCircle2 className="mx-auto h-12 w-12" aria-hidden="true" />
-        <h3 className="mt-5 font-display text-3xl text-foreground">You are entered</h3>
-        <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{ENTRY_CONFIRMATION}</p>
+        <h3 className="mt-5 font-display text-3xl text-white">You are entered</h3>
+        <p className="mt-3 text-sm leading-relaxed text-white/80">{ENTRY_CONFIRMATION}</p>
         <p className="mt-3 text-sm">
           Questions:{" "}
           <a href={PHONE_TEL} className="underline">
@@ -217,10 +217,10 @@ export function HolidayEntryForm() {
     <form
       onSubmit={handleSubmit}
       noValidate
-      className="relative border border-border bg-card p-6 sm:p-9"
+      className="relative border border-[#A8864A] bg-[#121212] p-6 sm:p-9"
     >
-      <h3 className="font-display text-3xl text-foreground">Enter the prize draw for free</h3>
-      <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+      <h3 className="font-display text-3xl text-white">Enter the prize draw for free</h3>
+      <p className="mt-2 text-sm leading-relaxed text-white/80">
         Send a design proposal or floor plan, or write a short description. Uploading plans is free
         and does not oblige you to buy. You can also email plans to {EMAIL}.
       </p>
@@ -233,9 +233,9 @@ export function HolidayEntryForm() {
 
       <div className="mt-7 grid gap-6">
         <div className="grid gap-4 sm:grid-cols-2">
-          <div className="grid gap-2 border border-border p-4">
+          <div className="grid gap-2 border border-[#A8864A]/50 p-4">
             <Label htmlFor="entry-files">Upload plans</Label>
-            <p className="text-xs leading-relaxed text-muted-foreground">
+            <p className="text-xs leading-relaxed text-white/80">
               PDF, JPG, PNG, HEIC, or DWG. Up to {PLAN_MAX_FILES} files, 15 MB each. Or email the
               same plans to {EMAIL}.
             </p>
@@ -285,7 +285,7 @@ export function HolidayEntryForm() {
               </p>
             )}
           </div>
-          <div className="grid content-start gap-2 border border-border p-4">
+          <div className="grid content-start gap-2 border border-[#A8864A]/50 p-4">
             <Label htmlFor="entry-description">Or write</Label>
             <Textarea
               id="entry-description"
@@ -295,10 +295,7 @@ export function HolidayEntryForm() {
               className={fieldClass}
               aria-describedby="entry-description-hint"
             />
-            <p
-              id="entry-description-hint"
-              className="text-xs leading-relaxed text-muted-foreground"
-            >
+            <p id="entry-description-hint" className="text-xs leading-relaxed text-white/80">
               A short description of your kitchen project, about 2 to 5 sentences. At least{" "}
               {LIMITS.descriptionMin} characters. Either this or an upload is enough.
             </p>
@@ -423,7 +420,7 @@ export function HolidayEntryForm() {
             {errors.age19}
           </p>
         )}
-        <p className="text-sm leading-relaxed text-muted-foreground">{SKILL_TESTING_NOTE}</p>
+        <p className="text-sm leading-relaxed text-white/80">{SKILL_TESTING_NOTE}</p>
         <label className="flex min-h-11 items-start gap-3 text-sm leading-relaxed">
           <input
             type="checkbox"
@@ -464,7 +461,7 @@ export function HolidayEntryForm() {
         >
           {isSubmitting ? "Sending entry" : "Enter the draw"}
         </button>
-        <p className="text-xs leading-relaxed text-muted-foreground">
+        <p className="text-xs leading-relaxed text-white/80">
           {ENTRY_TERMS} {META_DISCLAIMER}{" "}
           <a href={HOLIDAY_RULES_PATH} className="underline">
             Full rules

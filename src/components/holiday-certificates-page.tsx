@@ -26,9 +26,9 @@ import {
   DRAW_ELIGIBILITY,
   DRAW_ENTRY_LINE,
   DRAW_INTRO,
+  SKILL_TESTING_NOTE,
   GIFT_USES,
   HOLIDAY_FAQ,
-  HOLIDAY_GOLD,
   HOLIDAY_HERO,
   type HolidayTierId,
   HOLIDAY_PRIZES,
@@ -46,10 +46,19 @@ const prizeVanity = "/images/vanities/recent/oak-multi-drawer-vanity-marble-top.
 const hairline =
   "inline-flex min-h-12 items-center justify-center border px-6 text-center text-[11px] font-medium uppercase tracking-[0.2em]";
 
-const BURGUNDY = "#5C2430";
-const CREAM = "#F7F1E8";
-const INK = "#1A1614";
-const PINE = "#1E3A32";
+const PAGE = "#121212";
+const BRASS = "#A8864A";
+
+function SectionTitle({ title, italic }: { title: string; italic?: string }) {
+  return (
+    <h2 className="font-display text-4xl font-light leading-[1.05] text-white sm:text-6xl">
+      {title}
+      {italic ? (
+        <span className="mt-3 block text-3xl font-light italic sm:text-4xl">{italic}</span>
+      ) : null}
+    </h2>
+  );
+}
 
 const tierPhotos: Record<HolidayTierId, { src: string; alt: string }> = {
   "500": {
@@ -70,13 +79,10 @@ const giftUseIcons = [Ruler, Bath, LayoutPanelTop, ChefHat, Columns3] as const;
 
 export function HolidayCertificatesPage() {
   return (
-    <div className="min-h-screen bg-background">
-      <p className="bg-foreground px-5 py-3 text-center text-[11px] font-medium uppercase tracking-[0.16em] text-background">
-        Preview only. This page is not published.
-      </p>
+    <div className="min-h-screen text-white" style={{ backgroundColor: PAGE }}>
       <SiteHeader />
 
-      <section className="relative min-h-[70vh] bg-[oklch(0.14_0_0)] text-white">
+      <section className="relative min-h-[88vh]" style={{ backgroundColor: PAGE }}>
         <ResponsiveImg
           src={heroKitchen}
           sizes="100vw"
@@ -84,29 +90,37 @@ export function HolidayCertificatesPage() {
           fetchPriority="high"
           className="absolute inset-0 h-full w-full object-cover"
         />
-        <div className="absolute inset-0 bg-gradient-to-r from-black/80 via-black/55 to-black/20" />
-        <div className="relative mx-auto flex min-h-[70vh] max-w-6xl items-end px-5 py-16 sm:px-8 sm:py-24">
-          <div className="max-w-2xl">
+        <div className="absolute inset-0 bg-gradient-to-t from-[#121212] via-[#121212]/50 to-black/25" />
+        <div className="relative mx-auto flex min-h-[88vh] max-w-6xl items-end px-5 py-24 sm:px-8 sm:py-32">
+          <div className="max-w-3xl">
             <p
-              className="text-[11px] font-medium uppercase tracking-[0.28em]"
-              style={{ color: HOLIDAY_GOLD }}
+              className="font-sans text-[11px] font-medium uppercase tracking-[0.28em]"
+              style={{ color: BRASS }}
             >
               {HOLIDAY_HERO.eyebrow}
             </p>
-            <h1 className="mt-4 font-display text-4xl leading-tight text-white sm:text-6xl">
+            <h1 className="mt-6 font-display text-5xl font-light leading-[1.02] text-white sm:text-7xl">
               {HOLIDAY_HERO.h1}
+              <span className="mt-4 block max-w-3xl text-3xl font-light italic leading-snug text-white sm:text-5xl">
+                {HOLIDAY_HERO.sub}
+              </span>
             </h1>
-            <p className="mt-5 max-w-xl text-base leading-relaxed text-white/90">
-              {HOLIDAY_HERO.sub}
-            </p>
             {PRICE_LOCK_LABEL ? (
-              <p className="mt-3 text-sm text-white/80">{PRICE_LOCK_LABEL}</p>
+              <p className="mt-6 text-sm text-white/85">{PRICE_LOCK_LABEL}</p>
             ) : null}
-            <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-              <a href="#request" className={`${hairline} border-white bg-white text-black`}>
+            <div className="mt-10 flex flex-col gap-3 sm:flex-row">
+              <a
+                href="#request"
+                className={`${hairline} text-white`}
+                style={{ borderColor: BRASS }}
+              >
                 {HOLIDAY_HERO.primaryCta}
               </a>
-              <a href="#free-entry" className={`${hairline} border-white text-white`}>
+              <a
+                href="#free-entry"
+                className={`${hairline} text-white`}
+                style={{ borderColor: BRASS }}
+              >
                 {HOLIDAY_HERO.secondaryCta}
               </a>
             </div>
@@ -114,110 +128,70 @@ export function HolidayCertificatesPage() {
         </div>
       </section>
 
-      <section
-        id="certificates"
-        className="relative scroll-mt-24 overflow-hidden px-5 py-16 sm:px-8 sm:py-24"
-        style={{ backgroundColor: PINE, color: CREAM }}
-      >
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 opacity-40"
-          style={{
-            backgroundImage:
-              "radial-gradient(circle, rgba(255,255,255,0.85) 1px, transparent 1.4px)",
-            backgroundSize: "72px 72px",
-          }}
-        />
-        <div className="relative mx-auto max-w-6xl">
-          <h2 className="font-display text-4xl sm:text-5xl">Three gift certificates</h2>
-          <p className="mt-4 max-w-3xl text-base leading-relaxed text-white/85">
+      <section id="certificates" className="scroll-mt-24 px-5 py-24 sm:px-8 sm:py-32">
+        <div className="mx-auto max-w-6xl">
+          <SectionTitle title="Three gift certificates" italic="Get 30% more" />
+          <p className="mt-8 max-w-3xl text-base leading-relaxed text-white/85">
             {CERTIFICATE_INTRO}
           </p>
-          {BUILT_INS_NOTE ? <p className="mt-3 text-sm">{BUILT_INS_NOTE}</p> : null}
-          <ul className="mt-10 grid gap-6 lg:grid-cols-3">
+          {BUILT_INS_NOTE ? <p className="mt-4 text-sm text-white/85">{BUILT_INS_NOTE}</p> : null}
+          <ul className="mt-16 grid gap-8 lg:grid-cols-3">
             {HOLIDAY_TIERS.map((tier) => {
               const photo = tierPhotos[tier.id];
               return (
                 <li
                   key={tier.id}
-                  className="relative flex flex-col pt-4 shadow-lg"
-                  style={{ backgroundColor: CREAM, color: INK }}
+                  className="relative min-h-[34rem] overflow-hidden border"
+                  style={{ borderColor: BRASS }}
                 >
-                  <div
-                    aria-hidden="true"
-                    className="absolute left-1/2 top-0 z-10 h-4 w-16 -translate-x-1/2"
-                  >
-                    <span
-                      className="absolute left-0 top-1 h-5 w-7 -rotate-12"
-                      style={{ backgroundColor: BURGUNDY }}
-                    />
-                    <span
-                      className="absolute right-0 top-1 h-5 w-7 rotate-12"
-                      style={{ backgroundColor: BURGUNDY }}
-                    />
-                    <span
-                      className="absolute left-1/2 top-2 h-3 w-3 -translate-x-1/2 rounded-full"
-                      style={{ backgroundColor: HOLIDAY_GOLD }}
-                    />
-                  </div>
-                  <p
-                    className="px-5 py-2 text-center text-[11px] font-medium uppercase tracking-[0.22em]"
-                    style={{ backgroundColor: BURGUNDY, color: CREAM }}
-                  >
-                    Hempston Home
-                  </p>
                   <ResponsiveImg
                     src={photo.src}
                     alt={photo.alt}
                     sizes="(min-width: 1024px) 30vw, 100vw"
                     loading="eager"
-                    className="aspect-[16/9] w-full object-cover"
+                    className="absolute inset-0 h-full w-full object-cover"
                   />
-                  <div className="flex flex-1 flex-col px-5 py-6">
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#121212] via-[#121212]/75 to-transparent" />
+                  <div className="relative flex min-h-[34rem] flex-col justify-end p-8">
                     <p
-                      className="text-[11px] font-medium uppercase tracking-[0.18em]"
-                      style={{ color: BURGUNDY }}
+                      className="font-sans text-[11px] font-medium uppercase tracking-[0.22em]"
+                      style={{ color: BRASS }}
                     >
                       {tier.name}
                     </p>
-                    <p className="mt-3 text-sm">You pay {formatDollars(tier.price)}</p>
-                    <h3 className="mt-2 font-display text-3xl">{tier.towards}</h3>
+                    <h3 className="mt-4 font-display text-4xl font-light leading-tight text-white">
+                      You pay {formatDollars(tier.price)}
+                      <span className="mt-2 block text-2xl font-light italic">{tier.towards}</span>
+                    </h3>
                     {tier.includesDraw ? (
-                      <p className="mt-4 text-sm" style={{ color: BURGUNDY }}>
-                        {DRAW_ENTRY_LINE}
-                      </p>
+                      <p className="mt-5 text-sm text-white">{DRAW_ENTRY_LINE}</p>
                     ) : null}
-                    <p className="mt-8 flex gap-4 text-sm">
-                      <span className="flex-1 border-b pb-1" style={{ borderColor: `${INK}33` }}>
-                        To
-                      </span>
-                      <span className="flex-1 border-b pb-1" style={{ borderColor: `${INK}33` }}>
-                        From
-                      </span>
-                    </p>
                   </div>
                 </li>
               );
             })}
           </ul>
-          <p className="mt-8 max-w-3xl text-sm leading-relaxed text-white/80">
+          <p className="mt-12 max-w-3xl text-sm leading-relaxed text-white/85">
             {CERTIFICATE_FINE_PRINT}
           </p>
         </div>
       </section>
 
-      <section id="gift-uses" className="border-t border-border px-5 py-16 sm:px-8 sm:py-24">
+      <section id="gift-uses" className="px-5 py-24 sm:px-8 sm:py-32">
         <div className="mx-auto max-w-5xl">
-          <h2 className="font-display text-4xl text-foreground sm:text-5xl">
-            What your gift can go towards
-          </h2>
-          <ul className="mt-10 grid gap-4 sm:grid-cols-2">
+          <SectionTitle title="What your gift can go towards" />
+          <ul className="mt-16 grid gap-6 sm:grid-cols-2">
             {GIFT_USES.map((item, index) => {
               const Icon = giftUseIcons[index];
               return (
-                <li key={item} className="flex gap-4 border border-border p-5">
-                  <Icon aria-hidden="true" className="mt-0.5 h-6 w-6 shrink-0" strokeWidth={1.25} />
-                  <p className="font-display text-2xl leading-snug text-foreground">{item}</p>
+                <li key={item} className="flex gap-5 border p-8" style={{ borderColor: BRASS }}>
+                  <Icon
+                    aria-hidden="true"
+                    className="mt-1 h-6 w-6 shrink-0"
+                    strokeWidth={1.25}
+                    style={{ color: BRASS }}
+                  />
+                  <p className="font-display text-2xl font-light leading-snug text-white">{item}</p>
                 </li>
               );
             })}
@@ -225,88 +199,85 @@ export function HolidayCertificatesPage() {
         </div>
       </section>
 
-      <section
-        id="draw"
-        className="scroll-mt-24 border-t border-border px-5 py-16 sm:px-8 sm:py-24"
-      >
-        <div className="mx-auto max-w-5xl">
-          <h2 className="font-display text-4xl text-foreground sm:text-5xl">
-            Win towards your dream kitchen: the prize draw
-          </h2>
-          <p className="mt-4 max-w-3xl text-base leading-relaxed">{DRAW_INTRO}</p>
-          <div className="mt-8 grid items-stretch gap-6 lg:grid-cols-2">
+      <section id="draw" className="scroll-mt-24 px-5 py-24 sm:px-8 sm:py-32">
+        <div className="mx-auto max-w-6xl">
+          <SectionTitle title="Win towards your dream kitchen" italic="The prize draw" />
+          <p className="mt-8 max-w-3xl text-base leading-relaxed text-white/85">{DRAW_INTRO}</p>
+          <div className="relative mt-16 min-h-[28rem] overflow-hidden">
             <ResponsiveImg
               src={prizeVanity}
               alt="Oak multi-drawer double vanity with brass knobs and a marble countertop"
               width={848}
               height={480}
               loading="lazy"
-              sizes="(min-width: 1024px) 42vw, 100vw"
-              className="h-56 w-full object-cover sm:h-72 lg:h-full"
+              sizes="100vw"
+              className="absolute inset-0 h-full w-full object-cover"
             />
-            <ul className="grid gap-3">
+            <div className="absolute inset-0 bg-gradient-to-r from-[#121212] via-[#121212]/80 to-transparent" />
+            <ul className="relative grid max-w-xl gap-4 p-8 sm:p-12">
               {HOLIDAY_PRIZES.map((prize) => (
-                <li key={prize.id} className="border border-border px-5 py-4">
+                <li key={prize.id} className="border px-5 py-4" style={{ borderColor: BRASS }}>
                   <p
-                    className="text-[11px] font-medium uppercase tracking-[0.18em]"
-                    style={{ color: HOLIDAY_GOLD }}
+                    className="font-sans text-[11px] font-medium uppercase tracking-[0.18em]"
+                    style={{ color: BRASS }}
                   >
                     {prize.place}
                   </p>
-                  <p className="mt-2 text-base">{prize.label}</p>
+                  <p className="mt-2 text-base text-white">{prize.label}</p>
                 </li>
               ))}
             </ul>
           </div>
-          <div className="mt-8 max-w-3xl text-sm leading-relaxed">
-            <p className="font-medium">How to enter:</p>
-            <ul className="mt-3 grid gap-2">
-              <li>{DRAW_AUTO_LINE}</li>
-              <li>{DRAW_PLAN_LINE}</li>
-              <li>{DRAW_PLAN_EMAIL}</li>
-              <li>{DRAW_FREE_LINE}</li>
-            </ul>
-            <p className="mt-4">{DRAW_ELIGIBILITY}</p>
-            <p className="mt-4">
-              <a href={HOLIDAY_RULES_PATH} className="underline">
-                Read the full contest rules.
-              </a>
-            </p>
+          <div className="mt-16 max-w-3xl text-base leading-relaxed text-white">
+            <p>{DRAW_PLAN_LINE}</p>
+            <p className="mt-4">{DRAW_PLAN_EMAIL}</p>
+            <p className="mt-4">{DRAW_AUTO_LINE}</p>
+            <div className="mt-10 space-y-4 text-sm leading-relaxed text-white/80">
+              <p>{DRAW_FREE_LINE}</p>
+              <p>{SKILL_TESTING_NOTE}</p>
+              <p>{DRAW_ELIGIBILITY}</p>
+              <p>
+                <a href={HOLIDAY_RULES_PATH} className="underline">
+                  Read the full contest rules.
+                </a>
+              </p>
+            </div>
           </div>
         </div>
       </section>
 
       {CHARITY_BODY ? (
-        <section className="border-t border-border px-5 py-16 sm:px-8 sm:py-20">
+        <section className="px-5 py-24 sm:px-8 sm:py-32">
           <div className="mx-auto max-w-3xl">
-            <h2 className="font-display text-4xl text-foreground">Giving back</h2>
-            <p className="mt-4 text-base leading-relaxed">{CHARITY_BODY}</p>
+            <SectionTitle title="Giving back" />
+            <p className="mt-8 text-base leading-relaxed text-white">{CHARITY_BODY}</p>
           </div>
         </section>
       ) : null}
 
-      <section id="how-it-works" className="border-t border-border px-5 py-16 sm:px-8 sm:py-24">
-        <div className="mx-auto max-w-5xl">
-          <h2 className="font-display text-4xl text-foreground">How it works</h2>
-          <div className="mt-8 grid items-stretch gap-6 lg:grid-cols-2">
-            <div className="relative min-h-72">
-              <ResponsiveImg
-                src={kentIsland}
-                alt="House on Kent: inset kitchen with a white oak island and a corner window"
-                loading="lazy"
-                sizes="(min-width: 1024px) 42vw, 100vw"
-                className="absolute inset-0 h-full w-full object-cover"
-              />
-            </div>
-            <ol className="grid content-center gap-6">
+      <section id="how-it-works" className="px-5 py-24 sm:px-8 sm:py-32">
+        <div className="mx-auto max-w-6xl">
+          <SectionTitle title="How it works" />
+          <div className="relative mt-16 min-h-[28rem] overflow-hidden">
+            <ResponsiveImg
+              src={kentIsland}
+              alt="House on Kent: inset kitchen with a white oak island and a corner window"
+              loading="lazy"
+              sizes="100vw"
+              className="absolute inset-0 h-full w-full object-cover"
+            />
+            <div className="absolute inset-0 bg-gradient-to-r from-[#121212] via-[#121212]/85 to-[#121212]/25" />
+            <ol className="relative grid max-w-xl gap-8 p-8 sm:p-12">
               {HOW_IT_WORKS.map((step, index) => (
                 <li key={step.title} className="grid grid-cols-[auto_1fr] gap-4">
-                  <span className="font-display text-3xl" style={{ color: HOLIDAY_GOLD }}>
+                  <span className="font-display text-3xl font-light" style={{ color: BRASS }}>
                     {index + 1}
                   </span>
                   <span>
-                    <span className="block font-medium">{step.title}</span>
-                    <span className="mt-1 block text-sm leading-relaxed text-muted-foreground">
+                    <span className="block font-sans text-[11px] font-medium uppercase tracking-[0.18em] text-white">
+                      {step.title}
+                    </span>
+                    <span className="mt-2 block text-sm leading-relaxed text-white/85">
                       {step.body}
                     </span>
                   </span>
@@ -317,36 +288,38 @@ export function HolidayCertificatesPage() {
         </div>
       </section>
 
-      <section className="border-t border-border bg-[oklch(0.14_0_0)] px-5 py-16 text-white sm:px-8 sm:py-24">
+      <section className="px-5 py-24 sm:px-8 sm:py-32">
         <div className="mx-auto max-w-3xl">
-          <h2 className="font-display text-4xl">Why Hempston</h2>
-          <p className="mt-4 text-base leading-relaxed text-white/85">{WHY_HEMPSTON}</p>
-          <a href="/contact" className={`${hairline} mt-8 border-white text-white`}>
+          <SectionTitle title="Why Hempston" />
+          <p className="mt-8 text-base leading-relaxed text-white/85">{WHY_HEMPSTON}</p>
+          <a
+            href="/contact"
+            className={`${hairline} mt-10 text-white`}
+            style={{ borderColor: BRASS }}
+          >
             Book a Consultation
           </a>
         </div>
       </section>
 
-      <section className="px-5 py-16 sm:px-8 sm:py-24">
+      <section className="px-5 py-24 sm:px-8 sm:py-32">
         <div className="mx-auto max-w-3xl">
-          <h2 className="font-display text-4xl text-foreground">FAQ</h2>
+          <SectionTitle title="FAQ" />
           <VisibleFaq
             items={[...HOLIDAY_FAQ]}
-            className="mt-6"
-            questionClassName="font-display text-2xl"
-            answerClassName="mt-2 text-sm leading-relaxed text-muted-foreground"
+            className="mt-12"
+            questionClassName="font-display text-2xl font-light text-white"
+            answerClassName="mt-3 text-sm leading-relaxed text-white/80"
           />
         </div>
       </section>
 
-      <section
-        id="payment"
-        className="scroll-mt-24 border-t border-border px-5 py-16 sm:px-8 sm:py-24"
-      >
+      <section id="payment" className="scroll-mt-24 px-5 py-24 sm:px-8 sm:py-32">
         <div className="mx-auto max-w-3xl">
-          <h2 className="font-display text-4xl text-foreground">Pay by card</h2>
-          <p className="mt-4 text-sm leading-relaxed text-muted-foreground">
-            Card payment opens on the payment host. We do not collect card numbers on this site.
+          <SectionTitle title="Pay by card" italic="On the payment host" />
+          <p className="mt-8 text-sm leading-relaxed text-white/85">
+            Card payment opens on the payment host. We do not collect card numbers on this site. The
+            buttons stay closed until the GoDaddy links are supplied.
           </p>
           <ul className="mt-6 grid gap-3">
             {HOLIDAY_TIERS.map((tier) => {
@@ -355,14 +328,19 @@ export function HolidayCertificatesPage() {
               return (
                 <li key={tier.id}>
                   {checkout.ready ? (
-                    <a href={checkout.redirectUrl} className={`${hairline} border-foreground`}>
+                    <a
+                      href={checkout.redirectUrl}
+                      className={`${hairline} text-white`}
+                      style={{ borderColor: BRASS }}
+                    >
                       {label}
                     </a>
                   ) : (
                     <button
                       type="button"
                       disabled
-                      className={`${hairline} cursor-not-allowed border-border text-muted-foreground`}
+                      className={`${hairline} cursor-not-allowed text-white/70`}
+                      style={{ borderColor: BRASS }}
                     >
                       {label}
                     </button>
@@ -372,43 +350,37 @@ export function HolidayCertificatesPage() {
             })}
           </ul>
           {Object.values(CARD_CHECKOUT_URLS).every((url) => !url) ? (
-            <p className="mt-3 text-sm text-muted-foreground">
-              Pay by card stays closed until a hosted payment link is set.
+            <p className="mt-4 text-sm text-white/80">
+              Pay by card stays closed until the GoDaddy links are set.
             </p>
           ) : null}
-          <h3 className="mt-10 font-display text-2xl">e-Transfer</h3>
-          <p className="mt-3 text-sm leading-relaxed">
+          <h3 className="mt-16 font-display text-3xl font-light text-white">e-Transfer</h3>
+          <p className="mt-4 text-sm leading-relaxed text-white/85">
             Send an e-Transfer to {ETRANSFER_EMAIL}. Include your name and the certificate you are
             buying.
           </p>
-          <h3 className="mt-8 font-display text-2xl">Cheque</h3>
-          <p className="mt-3 text-sm leading-relaxed">
+          <h3 className="mt-12 font-display text-3xl font-light text-white">Cheque</h3>
+          <p className="mt-4 text-sm leading-relaxed text-white/85">
             Mail a cheque payable to {CHEQUE_PAYEE}. Include your name and the certificate you are
             buying.
           </p>
         </div>
       </section>
 
-      <section
-        id="request"
-        className="scroll-mt-24 border-t border-border bg-secondary px-5 py-16 sm:px-8 sm:py-24"
-      >
+      <section id="request" className="scroll-mt-24 px-5 py-24 sm:px-8 sm:py-32">
         <div className="mx-auto max-w-2xl">
           <HolidayBuyForm />
         </div>
       </section>
 
-      <section
-        id="free-entry"
-        className="scroll-mt-24 border-t border-border px-5 py-16 sm:px-8 sm:py-24"
-      >
+      <section id="free-entry" className="scroll-mt-24 px-5 py-24 sm:px-8 sm:py-32">
         <div className="mx-auto max-w-2xl">
           <HolidayEntryForm />
         </div>
       </section>
 
-      <section className="border-t border-border px-5 py-12 sm:px-8">
-        <div className="mx-auto grid max-w-3xl gap-4 text-xs leading-relaxed text-muted-foreground">
+      <section className="px-5 py-16 sm:px-8">
+        <div className="mx-auto grid max-w-3xl gap-4 text-xs leading-relaxed text-white/75">
           {RULES_SUMMARY.map((line) => (
             <p key={line}>{line}</p>
           ))}
