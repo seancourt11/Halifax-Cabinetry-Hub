@@ -15,9 +15,10 @@ import { SiteFooter } from "@/components/site-footer";
 import { StickyConsultationCTA } from "@/components/sticky-consultation-cta";
 import { breadcrumbSchema, faqPageSchema, serviceSchema, SITE_URL } from "@/lib/schema";
 import { ResponsiveImg } from "@/components/responsive-img";
+import { HeroPhoto } from "@/components/hero-photo";
 import { heroImagePreload } from "@/lib/image-srcset";
+import { glenHavenOakIslandHero } from "@/lib/hero-photos";
 import ogImg from "@/assets/og/og-services.jpg";
-import heroImg from "@/assets/projects/gh-oak-island-painted-beams.jpg";
 import kitchenImg from "@/assets/projects/modern-marble-kitchen.jpg";
 import measureImg from "@/assets/projects/white-oak-cabinet-detail.jpg";
 import siteVisitImg from "@/assets/projects/md-laundry-cabinetry.jpg";
@@ -67,7 +68,7 @@ export const Route = createFileRoute("/services")({
       { name: "twitter:description", content: PAGE_DESC },
       { name: "twitter:image", content: ABSOLUTE_IMAGE },
     ],
-    links: [{ rel: "canonical", href: ABSOLUTE_URL }, heroImagePreload(heroImg)],
+    links: [{ rel: "canonical", href: ABSOLUTE_URL }, heroImagePreload(glenHavenOakIslandHero.src)],
     scripts: [
       {
         type: "application/ld+json",
@@ -274,11 +275,11 @@ function ServicesPage() {
 
       {/* Hero */}
       <section className="relative">
-        <ResponsiveImg
-          src={heroImg}
-          sizes="100vw"
+        <HeroPhoto
+          src={glenHavenOakIslandHero.src}
+          width={glenHavenOakIslandHero.width}
+          height={glenHavenOakIslandHero.height}
           alt="Custom white painted Hempston kitchen with stained white oak island"
-          fetchPriority="high"
           className="h-[70vh] min-h-[500px] w-full object-cover"
         />
         <div className="absolute inset-0 bg-black/45" />

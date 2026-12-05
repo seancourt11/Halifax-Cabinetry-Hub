@@ -12,9 +12,10 @@ import {
 } from "@/lib/site";
 import { VisibleFaq } from "@/components/visible-faq";
 import { ResponsiveImg } from "@/components/responsive-img";
+import { HeroPhoto } from "@/components/hero-photo";
 import { heroImagePreload } from "@/lib/image-srcset";
+import { glenHavenOakIslandHero } from "@/lib/hero-photos";
 import { BuiltInCanadaLine } from "@/components/built-in-canada";
-import heroKitchen from "@/assets/projects/gh-oak-island-painted-beams.jpg";
 import elevateRoom from "@/assets/projects/md-laundry-cabinetry.jpg";
 import featureLever from "@/assets/projects/nwc-marble-brass-faucet.jpg";
 import productPot from "@/assets/projects/grey-oak-bar-pantry.jpg";
@@ -50,7 +51,7 @@ const homeFaqs = [
   },
 ];
 const ABSOLUTE_URL = SITE_URL;
-const ABSOLUTE_IMAGE = `${SITE_URL}${heroKitchen}`;
+const ABSOLUTE_IMAGE = `${SITE_URL}${glenHavenOakIslandHero.src}`;
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -67,7 +68,7 @@ export const Route = createFileRoute("/")({
       { name: "twitter:description", content: PAGE_DESC },
       { name: "twitter:image", content: ABSOLUTE_IMAGE },
     ],
-    links: [{ rel: "canonical", href: ABSOLUTE_URL }, heroImagePreload(heroKitchen)],
+    links: [{ rel: "canonical", href: ABSOLUTE_URL }, heroImagePreload(glenHavenOakIslandHero.src)],
     scripts: [
       {
         type: "application/ld+json",
@@ -162,12 +163,11 @@ function Index() {
 
       {/* HERO */}
       <section className="relative">
-        <ResponsiveImg
-          src={heroKitchen}
-          sizes="100vw"
+        <HeroPhoto
+          src={glenHavenOakIslandHero.src}
+          width={glenHavenOakIslandHero.width}
+          height={glenHavenOakIslandHero.height}
           alt="Glen Haven custom white painted kitchen cabinetry with stained white oak island by Hempston Home"
-          fetchPriority="high"
-          decoding="sync"
           className="h-[86vh] min-h-[560px] w-full object-cover"
         />
         <div className="absolute inset-0 bg-gradient-to-r from-black/70 via-black/30 to-transparent" />

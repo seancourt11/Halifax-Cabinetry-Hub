@@ -4,6 +4,7 @@ import { SiteFooter } from "@/components/site-footer";
 import { StickyConsultationCTA } from "@/components/sticky-consultation-cta";
 import { VisibleFaq } from "@/components/visible-faq";
 import { ResponsiveImg } from "@/components/responsive-img";
+import { HeroPhoto } from "@/components/hero-photo";
 import { heroImagePreload } from "@/lib/image-srcset";
 import {
   breadcrumbSchema,
@@ -133,11 +134,9 @@ function InsetFaceFramePage() {
 
       <section className="relative isolate overflow-hidden">
         <div className="absolute inset-0 -z-10">
-          <ResponsiveImg
+          <HeroPhoto
             src={heroImg}
-            sizes="100vw"
             alt="Inset raised-panel cabinet door set flush in a face frame"
-            fetchPriority="high"
             className="h-full w-full object-cover opacity-70"
           />
           <div className="absolute inset-0 bg-gradient-to-r from-[oklch(0.14_0_0)] via-[oklch(0.14_0_0)]/72 to-[oklch(0.14_0_0)]/20" />

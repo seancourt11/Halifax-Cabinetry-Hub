@@ -14,9 +14,10 @@ import {
 } from "@/lib/schema";
 import { ENTITY_SENTENCE } from "@/lib/site";
 import { ResponsiveImg } from "@/components/responsive-img";
+import { HeroPhoto } from "@/components/hero-photo";
 import { heroImagePreload } from "@/lib/image-srcset";
+import { whiteCabinetsBrassHoodHero } from "@/lib/hero-photos";
 import ogImg from "@/assets/og/og-about.jpg";
-import heroImg from "@/assets/projects/gh-white-cabinets-brass-hood.jpg";
 import workshopImg from "@/assets/projects/white-oak-cabinet-detail.jpg";
 
 const PAGE_TITLE = "About Our Halifax Cabinet Makers | Hempston Home";
@@ -40,7 +41,7 @@ export const Route = createFileRoute("/about")({
       { name: "twitter:description", content: PAGE_DESC },
       { name: "twitter:image", content: ABSOLUTE_IMAGE },
     ],
-    links: [{ rel: "canonical", href: ABSOLUTE_URL }, heroImagePreload(heroImg)],
+    links: [{ rel: "canonical", href: ABSOLUTE_URL }, heroImagePreload(whiteCabinetsBrassHoodHero.src)],
     scripts: [
       {
         type: "application/ld+json",
@@ -120,11 +121,11 @@ function AboutPage() {
 
       {/* Hero */}
       <section className="relative">
-        <ResponsiveImg
-          src={heroImg}
-          sizes="100vw"
+        <HeroPhoto
+          src={whiteCabinetsBrassHoodHero.src}
+          width={whiteCabinetsBrassHoodHero.width}
+          height={whiteCabinetsBrassHoodHero.height}
           alt="Hempston Home custom white painted shaker kitchen cabinetry with brass hood in Glen Haven, Nova Scotia"
-          fetchPriority="high"
           className="h-[70vh] min-h-[500px] w-full object-cover"
         />
         <div className="absolute inset-0 bg-black/50" />

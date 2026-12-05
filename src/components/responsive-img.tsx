@@ -13,15 +13,30 @@ export function ResponsiveImg({
   sizes = "(min-width: 1024px) 50vw, 100vw",
   width,
   height,
+  loading,
+  fetchPriority,
+  decoding = "async",
   ...rest
 }: Props) {
   const intrinsic = intrinsicSize(src);
   const w = intrinsic?.width ?? width;
   const h = intrinsic?.height ?? height;
+  const priority = fetchPriority ?? (loading === "lazy" ? "low" : undefined);
+  const load = loading ?? (priority === "high" ? "eager" : undefined);
   const srcSet = responsiveSrcSet(src);
   const avif = responsiveAvifSrcSet(src);
   if (!srcSet || !avif) {
-    return <img src={src} width={w} height={h} decoding="async" {...rest} />;
+    return (
+      <img
+        src={src}
+        width={w}
+        height={h}
+        loading={load}
+        fetchPriority={priority}
+        decoding={decoding}
+        {...rest}
+      />
+    );
   }
   return (
     <picture className="contents">
@@ -32,7 +47,9 @@ export function ResponsiveImg({
         sizes={sizes}
         width={w}
         height={h}
-        decoding="async"
+        loading={load}
+        fetchPriority={priority}
+        decoding={decoding}
         {...rest}
       />
     </picture>
