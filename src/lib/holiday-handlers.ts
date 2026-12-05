@@ -502,7 +502,6 @@ export async function handleHolidayBuy(request: Request, deps: HolidayHandlerDep
         `Price each: ${formatDollars(tier.price)}`,
         `Price total: ${formatDollars(tier.price * quantity)}`,
         `Towards the kitchen, each: ${tier.towards}`,
-        `Also includes: ${tier.includes}`,
         wantsDraw
           ? `Prize draw: ${drawNote(claim ?? "unchecked")}`
           : tier.includesDraw

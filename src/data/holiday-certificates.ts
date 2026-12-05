@@ -28,7 +28,7 @@ export const SEO_DESCRIPTION = `${BONUS_LINE} towards your custom Hempston kitch
 
 export const HOLIDAY_HERO = {
   eyebrow: "GIFT CERTIFICATES",
-  h1: "Give the gift of a new kitchen",
+  h1: "Give the gift of a new kitchen this Christmas",
   sub: `${BONUS_LINE} towards your custom Hempston kitchen or built-in. On sale until December 24, 2026.`,
   primaryCta: "Request a certificate",
   secondaryCta: "Enter the prize draw for free",
@@ -43,8 +43,9 @@ export const BUILT_INS_NOTE: string | null = null;
 
 export const CERTIFICATE_INTRO = `Choose the Gift Certificate that suits you. ${BONUS_LINE} towards your new Hempston kitchen than you pay today. Give it to someone you love, or keep it for your own kitchen.`;
 
-export const CERTIFICATE_FINE_PRINT =
-  "The amount you paid never expires. The bonus value applies to a kitchen booked by March 31, 2027. One certificate per project, applied towards the final contract price. Certificates are transferable.";
+export const HST_NOTE = "HST applies to the project when your credit is used.";
+
+export const CERTIFICATE_FINE_PRINT = `The amount you paid never expires. The bonus value applies to a kitchen booked by March 31, 2027. One certificate per project, applied towards the final contract price. Certificates are transferable. ${HST_NOTE}`;
 
 export const LIMITS = {
   name: 100,
@@ -114,7 +115,7 @@ export const HOLIDAY_FILE_ACCEPT = [
   "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
 ].join(",");
 
-export const HOLIDAY_TIER_IDS = ["gift", "upgrade", "holiday", "priority"] as const;
+export const HOLIDAY_TIER_IDS = ["500", "1500", "5000"] as const;
 export type HolidayTierId = (typeof HOLIDAY_TIER_IDS)[number];
 
 export type HolidayTier = {
@@ -124,18 +125,18 @@ export type HolidayTier = {
   credit: number;
   /** What you get towards the kitchen. */
   towards: string;
-  includes: string;
   includesDraw: boolean;
 };
+
+export const DRAW_ENTRY_LINE = "Automatic entry into the prize draw";
 
 /** Credit is the price plus BONUS_PERCENT. Integer math, so 30% of $500 is $150. */
 export function certificateCredit(price: number) {
   return Math.round((price * (100 + BONUS_PERCENT)) / 100);
 }
 
-function giftCertificateName(price: number, extra = "") {
-  const name = `${formatDollars(price)} Gift Certificate`;
-  return extra ? `${name} ${extra}` : name;
+function giftCertificateName(price: number) {
+  return `${formatDollars(price)} Gift Certificate`;
 }
 
 function towardsLine(price: number) {
@@ -144,42 +145,27 @@ function towardsLine(price: number) {
 
 export const HOLIDAY_TIERS: readonly HolidayTier[] = [
   {
-    id: "gift",
+    id: "500",
     name: giftCertificateName(500),
     price: 500,
     credit: certificateCredit(500),
     towards: towardsLine(500),
-    includes: "A layout consultation for your kitchen",
     includesDraw: false,
   },
   {
-    id: "upgrade",
-    name: giftCertificateName(500, "+ Upgrade"),
-    price: 500,
-    credit: certificateCredit(500),
-    towards: towardsLine(500),
-    includes:
-      "A free in-house upgrade (pull-out spice rack, floating shelves or a wine rack) and a layout consultation for your kitchen",
-    includesDraw: false,
-  },
-  {
-    id: "holiday",
+    id: "1500",
     name: giftCertificateName(1500),
     price: 1500,
     credit: certificateCredit(1500),
     towards: towardsLine(1500),
-    includes:
-      "One in-house upgrade, a full kitchen design service, and automatic entry into the prize draw",
     includesDraw: true,
   },
   {
-    id: "priority",
+    id: "5000",
     name: giftCertificateName(5000),
     price: 5000,
     credit: certificateCredit(5000),
     towards: towardsLine(5000),
-    includes:
-      "Two in-house upgrades, a full kitchen design service with extra revision rounds, first pick of spring install dates, and automatic entry into the prize draw. Counts toward your deposit.",
     includesDraw: true,
   },
 ];
@@ -210,29 +196,18 @@ export const DRAW_INTRO = "Three winners will be drawn in early January 2027.";
 
 export const DRAW_BUY_LINE = `Buy a ${giftCertificateName(1500)} or a ${giftCertificateName(5000)} and you are entered automatically.`;
 
-export const EXTRAS = [
-  {
-    title: "A layout consultation for your kitchen",
-    body: "We look at your space and how you use it, and suggest a better layout.",
-  },
-  {
-    title: "In-house upgrade",
-    body: "A pull-out spice rack, floating shelves or a wine rack, built in our own Halifax shop.",
-  },
-  {
-    title: "Full kitchen design service",
-    body: "A measured layout and design drawings of your new kitchen. The $5,000 Gift Certificate adds extra revision rounds.",
-  },
-  {
-    title: "First pick of spring install dates",
-    body: "Priority holders choose their install window before the general schedule opens.",
-  },
+export const GIFT_USES = [
+  "A layout consultation for your kitchen",
+  "A custom vanity",
+  "A kitchen island",
+  "A full custom kitchen",
+  "Built-ins such as closets, pantries, mudroom benches, wine racks and floating shelves",
 ] as const;
 
 export const HOW_IT_WORKS = [
   {
     title: "Choose your certificate.",
-    body: "$500 Gift Certificate, $500 Gift Certificate + Upgrade, $1,500 Gift Certificate, or $5,000 Gift Certificate.",
+    body: "$500 Gift Certificate, $1,500 Gift Certificate, or $5,000 Gift Certificate.",
   },
   {
     title: "Send your request.",
@@ -240,7 +215,7 @@ export const HOW_IT_WORKS = [
   },
   {
     title: "Give it or keep it.",
-    body: "We will send your certificate by email. It is transferable, so it makes a great gift.",
+    body: "You'll receive a certificate with its own number. It is transferable, so it makes a great gift.",
   },
   {
     title: "Book your kitchen.",
@@ -294,7 +269,7 @@ export const HOLIDAY_FAQ = [
   },
   {
     q: "What is a layout consultation for your kitchen?",
-    a: "We look at your space and how you use it, and suggest a better layout.",
+    a: "We look at your space and how you use it, and suggest a better layout. It is one of the things a Gift Certificate can go towards.",
   },
   {
     q: "Where do you install?",
@@ -338,8 +313,22 @@ export const RULES_SUMMARY = [
   META_DISCLAIMER,
 ] as const;
 
-export const BUY_TERMS =
-  "The amount you paid never expires. The bonus value applies to a kitchen booked by March 31, 2027. One per project, applied towards the final contract price, transferable.";
+export const CERTIFICATE_NUMBER_NOTE = "Each certificate gets a unique certificate number.";
+
+export const ETRANSFER_EMAIL = "[E-TRANSFER EMAIL TBC]";
+export const CHEQUE_PAYEE = "[CHEQUE PAYEE TBC]";
+
+/** Payment hosts allowed to open a Pay by card link. Empty until a provider is chosen. */
+export const CARD_CHECKOUT_HOSTS: readonly string[] = [];
+
+/** Hosted payment link per tier. Null keeps Pay by card disabled. */
+export const CARD_CHECKOUT_URLS: Record<HolidayTierId, string | null> = {
+  "500": null,
+  "1500": null,
+  "5000": null,
+};
+
+export const BUY_TERMS = `The amount you paid never expires. The bonus value applies to a kitchen booked by March 31, 2027. One per project, applied towards the final contract price, transferable. ${CERTIFICATE_NUMBER_NOTE}`;
 
 export const ENTRY_TERMS =
   "No purchase necessary. One entry per person. Entries close December 24, 2026 at 11:59 PM AT.";

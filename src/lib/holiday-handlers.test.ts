@@ -49,7 +49,7 @@ function protection(extra: Record<string, string> = {}) {
 
 function buyFields(extra: Record<string, string> = {}) {
   return {
-    tier: "gift",
+    tier: "500",
     quantity: "1",
     name: "Ada Lovelace",
     email: "ada@example.com",
@@ -127,12 +127,11 @@ async function bodyOf(response: Response) {
   };
 }
 
-test("tier config keeps the four placeholder offers distinct", () => {
+test("tier config keeps the three gift certificates at a 30 percent bonus", () => {
   assert.deepEqual(
     HOLIDAY_TIERS.map((tier) => [tier.name, tier.price, tier.credit, tier.includesDraw]),
     [
       ["$500 Gift Certificate", 500, 650, false],
-      ["$500 Gift Certificate + Upgrade", 500, 650, false],
       ["$1,500 Gift Certificate", 1500, 1950, true],
       ["$5,000 Gift Certificate", 5000, 6500, true],
     ],
@@ -143,7 +142,7 @@ test("tier config keeps the four placeholder offers distinct", () => {
     assert.equal(tier.credit * 100, tier.price * (100 + BONUS_PERCENT));
   }
   assert.match(SEO_DESCRIPTION, /Get 30% more/);
-  assert.equal(new Set(HOLIDAY_TIERS.map((tier) => tier.id)).size, 4);
+  assert.equal(new Set(HOLIDAY_TIERS.map((tier) => tier.id)).size, 3);
   assert.deepEqual(
     HOLIDAY_PRIZES.map((prize) => prize.amount),
     [25000, 10000, 5000],
@@ -161,12 +160,18 @@ test("tier config keeps the four placeholder offers distinct", () => {
 });
 
 test("hosted checkout stays unwired and rejects unsafe redirects", () => {
-  assert.deepEqual(hostedCheckoutForTier("gift"), {
+  assert.deepEqual(hostedCheckoutForTier("500"), {
     ready: false,
     reason: "not_configured",
   });
   assert.deepEqual(
     safeCheckoutRedirect({ ready: true, redirectUrl: "https://checkout.example.test/pay" }),
+    { ready: false },
+  );
+  assert.deepEqual(
+    safeCheckoutRedirect({ ready: true, redirectUrl: "https://checkout.example.test/pay" }, [
+      "checkout.example.test",
+    ]),
     { ready: true, redirectUrl: "https://checkout.example.test/pay" },
   );
   assert.deepEqual(safeCheckoutRedirect({ ready: true, redirectUrl: "http://checkout.example" }), {
@@ -176,7 +181,9 @@ test("hosted checkout stays unwired and rejects unsafe redirects", () => {
     ready: false,
   });
   assert.deepEqual(
-    safeCheckoutRedirect({ ready: true, redirectUrl: "https://user:pass@checkout.example/pay" }),
+    safeCheckoutRedirect({ ready: true, redirectUrl: "https://user:pass@checkout.example/pay" }, [
+      "checkout.example",
+    ]),
     { ready: false },
   );
 });
@@ -204,17 +211,14 @@ test("buy handler emails a request and does not start a payment", async () => {
   assert.equal(/stripe|paypal|card number/i.test(sent[0].text), false);
 });
 
-test("the two $500 tiers stay distinct in the staff email", async () => {
+test("a removed upgrade tier is not a certificate", async () => {
   const { sent, deps } = harness();
   const response = await handleHolidayBuy(
     post("http://localhost/api/holiday-certificates/buy", buyFields({ tier: "upgrade" })),
     deps,
   );
-  assert.equal(response.status, 200);
-  assert.match(sent[0].text, /Tier id: upgrade/);
-  assert.match(sent[0].text, /\$650 towards your new Hempston kitchen/);
-  assert.match(sent[0].text, /pull-out spice rack/);
-  assert.match(sent[0].text, /does not include an entry/);
+  assert.equal(response.status, 400);
+  assert.equal(sent.length, 0);
 });
 
 test("buy handler rejects a missing choice, a long name, and a file", async () => {
@@ -319,7 +323,7 @@ test("a future https checkout URL is passed through and unsafe URLs are not", as
   );
   assert.deepEqual(await bodyOf(readyResponse), {
     ok: true,
-    checkout: { ready: true, redirectUrl: "https://checkout.example.test/c/1" },
+    checkout: { ready: false },
   });
   assert.equal(ready.sent.length, 2);
   assert.equal(ready.sent[0].text.includes("checkout.example.test"), false);
@@ -573,7 +577,7 @@ test("a holiday certificate draw entry is counted once", async () => {
   const bought = await handleHolidayBuy(
     post(
       "http://localhost/api/holiday-certificates/buy",
-      buyFields({ tier: "holiday", drawEntry: "yes" }),
+      buyFields({ tier: "1500", drawEntry: "yes" }),
     ),
     first.deps,
   );
