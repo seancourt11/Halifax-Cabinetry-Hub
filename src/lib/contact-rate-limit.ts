@@ -23,13 +23,23 @@ function freshStamps(stamps: number[], now: number) {
   return stamps.filter((stamp) => now - stamp < WEEK_MS && stamp <= now);
 }
 
-export async function consumeContactRateLimit(ip: string, now = Date.now()): Promise<boolean> {
-  const local = freshStamps(memory.get(ip) ?? [], now);
+/**
+ * `namespace` keeps separate funnels from sharing a bucket. The contact form
+ * uses the default. Holiday certificate requests pass their own namespace and
+ * still use the same 3-per-day and 5-per-week caps.
+ */
+export async function consumeContactRateLimit(
+  ip: string,
+  now = Date.now(),
+  namespace = "hempston-contact",
+): Promise<boolean> {
+  const memoryKey = `${namespace}:${ip}`;
+  const local = freshStamps(memory.get(memoryKey) ?? [], now);
   let cache: ReturnType<typeof getCache> | null = null;
   const slotStamps: Array<number | null> = [];
 
   try {
-    cache = getCache({ namespace: "hempston-contact" });
+    cache = getCache({ namespace });
     const stored = await Promise.all(
       Array.from({ length: SLOT_COUNT }, (_, slot) => cache!.get(slotKey(ip, slot))),
     );
@@ -46,7 +56,7 @@ export async function consumeContactRateLimit(ip: string, now = Date.now()): Pro
   const known = freshStamps(Array.from(new Set([...local, ...remote])), now);
   const dayCount = known.filter((stamp) => now - stamp < DAY_MS).length;
   const allowed = dayCount < MAX_SUBMITS_PER_DAY && known.length < MAX_SUBMITS_PER_WEEK;
-  memory.set(ip, freshStamps([...known, now], now).slice(-20));
+  memory.set(memoryKey, freshStamps([...known, now], now).slice(-20));
 
   if (cache) {
     const emptySlot = slotStamps.findIndex((stamp) => stamp === null);
