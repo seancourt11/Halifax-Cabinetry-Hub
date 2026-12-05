@@ -7,7 +7,6 @@ import {
   FEED_NS_CREDIT_ENABLED,
   ENTRY_NEEDS_DETAIL,
   FILES_NOT_ACCEPTED,
-  HOLIDAY_MAX_FILES,
   HOLIDAY_RATE_NAMESPACE,
   HOLIDAY_TIER_IDS,
   LIMITS,
@@ -33,12 +32,14 @@ import {
   safeCheckoutRedirect,
   type HostedCheckout,
 } from "./holiday-checkout.ts";
-import { holidayByteError, holidayBytesMatch } from "./holiday-file-sniff.ts";
+import { readPlanEntry } from "./holiday-plan-files.ts";
 
 /**
  * Server handlers for the hidden holiday certificate preview.
- * Files are attached to the staff email only. They are not written to disk,
- * object storage, or any public URL.
+ * Plan files are attached to the staff email under random names. They are not
+ * written to a public URL. Vercel Blob is not used because that SDK publishes
+ * public files. HOLIDAY_PLAN_BLOB_TOKEN is reserved for a future private store
+ * and must not be committed.
  *
  * Do not import this module from a page or component.
  */
@@ -565,22 +566,13 @@ export async function handleHolidayEntry(request: Request, deps: HolidayHandlerD
   const body = await readBody(request);
   if (!body.ok) return body.response;
 
-  body.formData.set("formType", "consultation");
-  const parsed = await readContactForm(body.formData);
+  const parsed = await readPlanEntry(body.formData);
   if (!parsed.ok) return invalid(parsed.error);
-  if (parsed.attachments.length > HOLIDAY_MAX_FILES) {
-    return invalid(`You can attach up to ${HOLIDAY_MAX_FILES} files.`);
-  }
-  for (const file of parsed.attachments) {
-    if (!holidayBytesMatch(file.filename, file.content)) {
-      return invalid(holidayByteError(file.filename));
-    }
-  }
 
   const result = entrySchema.safeParse(parsed.fields);
   if (!result.success) return invalid(firstIssue(result.error));
   const data = result.data;
-  if (parsed.attachments.length === 0 && data.description.length < LIMITS.descriptionMin) {
+  if (parsed.plans.length === 0 && data.description.length < LIMITS.descriptionMin) {
     return invalid(ENTRY_NEEDS_DETAIL);
   }
 
@@ -592,11 +584,18 @@ export async function handleHolidayEntry(request: Request, deps: HolidayHandlerD
 
   const failure = await deliver(
     {
-      subject: `Certificate free entry: ${data.name}`,
+      subject: `New consultation request from ${headerSafe(data.name)} (holiday free entry)`,
       replyTo: data.email,
-      attachments: mailAttachments(parsed.attachments),
+      attachments: mailAttachments(
+        parsed.plans.map((plan) => ({
+          filename: plan.storageName,
+          content: plan.bytes,
+          contentType: plan.contentType,
+        })),
+      ),
       text: [
         "Holiday kitchen certificate FREE ENTRY (no purchase)",
+        "Sales lead: same inbox as consultation requests (info@hempstonhome.com).",
         "Draw entry only. This is not an order and not a payment.",
         drawNote(claim),
         "The skill-testing question is asked of selected winners after the draw. It was not collected on this form.",
@@ -614,9 +613,10 @@ export async function handleHolidayEntry(request: Request, deps: HolidayHandlerD
         "Description:",
         data.description || "(none)",
         "",
-        `Files attached to this email: ${parsed.attachments.length}`,
-        "Files are not stored on the website and are not publicly listed.",
-        "Retention of non-winner uploads is pending a private store. This inbox copy is the record for now. The draft rules say non-winner uploads are deleted 90 days after the draw unless the person asks for a consultation.",
+        `Plans attached for staff only: ${parsed.plans.length}`,
+        "No public URL. The attachment name is random. The browser file name is not trusted.",
+        "Private object storage is not configured. HOLIDAY_PLAN_BLOB_TOKEN is unset and must not be committed. Vercel Blob is not used because it would publish a public URL.",
+        ...parsed.plans.map((plan) => `Plan label: ${plan.label}; stored as: ${plan.storageName}`),
       ].join("\n"),
     },
     ready.sendMail,

@@ -10,11 +10,10 @@ import {
   ENTRY_NEEDS_DETAIL,
   ENTRY_TERMS,
   HOLIDAY_ENTRY_API,
-  HOLIDAY_FILE_ACCEPT,
-  HOLIDAY_FILE_EXTENSIONS,
-  HOLIDAY_MAX_FILE_BYTES,
-  HOLIDAY_MAX_FILES,
-  HOLIDAY_MAX_TOTAL_BYTES,
+  PLAN_ACCEPT,
+  PLAN_EXTENSIONS,
+  PLAN_MAX_BYTES,
+  PLAN_MAX_FILES,
   HOLIDAY_RULES_PATH,
   LIMITS,
   META_DISCLAIMER,
@@ -25,7 +24,7 @@ import {
 } from "@/data/holiday-certificates";
 import { EMAIL, PHONE_DISPLAY, PHONE_TEL } from "@/lib/site";
 
-const extensions: readonly string[] = HOLIDAY_FILE_EXTENSIONS;
+const extensions: readonly string[] = PLAN_EXTENSIONS;
 const fieldClass = "rounded-none";
 
 const schema = z
@@ -92,29 +91,22 @@ export function HolidayEntryForm() {
   function handleFiles(selected: FileList | null) {
     if (!selected) return;
     const incoming = Array.from(selected);
-    const combined = [...files, ...incoming].slice(0, HOLIDAY_MAX_FILES);
+    if (files.length + incoming.length > PLAN_MAX_FILES) {
+      setFileError(`You can attach up to ${PLAN_MAX_FILES} plans.`);
+      return;
+    }
+    const combined = [...files, ...incoming];
     const rejected = combined.find((file) => !extensions.includes(extensionOf(file.name)));
     if (rejected) {
-      setFileError(
-        `"${rejected.name}" is not an accepted file type. Attach an image, PDF, or Word document.`,
-      );
+      setFileError(`"${rejected.name}" is not an accepted plan. Use PDF, JPG, PNG, HEIC, or DWG.`);
       return;
     }
-    const oversize = combined.find((file) => file.size > HOLIDAY_MAX_FILE_BYTES);
+    const oversize = combined.find((file) => file.size > PLAN_MAX_BYTES);
     if (oversize) {
-      setFileError(`"${oversize.name}" is larger than 10 MB.`);
+      setFileError(`"${oversize.name}" is larger than 15 MB.`);
       return;
     }
-    const total = combined.reduce((sum, file) => sum + file.size, 0);
-    if (total > HOLIDAY_MAX_TOTAL_BYTES) {
-      setFileError("Attachments are too large overall. Please remove a file and try again.");
-      return;
-    }
-    setFileError(
-      files.length + incoming.length > HOLIDAY_MAX_FILES
-        ? `You can attach up to ${HOLIDAY_MAX_FILES} files.`
-        : null,
-    );
+    setFileError(null);
     setFiles(combined);
   }
 
@@ -229,8 +221,8 @@ export function HolidayEntryForm() {
     >
       <h3 className="font-display text-3xl text-foreground">Enter the prize draw for free</h3>
       <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-        Tell us about your kitchen project in whichever way is easiest. Upload your plans or photos,
-        or write a short description.
+        Send a design proposal or floor plan, or write a short description. Uploading plans is free
+        and does not oblige you to buy. You can also email plans to {EMAIL}.
       </p>
       <noscript>
         <p className="mt-4 text-sm leading-relaxed">
@@ -242,17 +234,17 @@ export function HolidayEntryForm() {
       <div className="mt-7 grid gap-6">
         <div className="grid gap-4 sm:grid-cols-2">
           <div className="grid gap-2 border border-border p-4">
-            <Label htmlFor="entry-files">Upload</Label>
+            <Label htmlFor="entry-files">Upload plans</Label>
             <p className="text-xs leading-relaxed text-muted-foreground">
-              House plans, a kitchen design package, a sketch, or photos of your current kitchen.
-              PDF, JPG, PNG or HEIC. Up to {HOLIDAY_MAX_FILES} files, 10 MB each.
+              PDF, JPG, PNG, HEIC, or DWG. Up to {PLAN_MAX_FILES} files, 15 MB each. Or email the
+              same plans to {EMAIL}.
             </p>
             <input
               ref={fileInputRef}
               id="entry-files"
               type="file"
               multiple
-              accept={HOLIDAY_FILE_ACCEPT}
+              accept={PLAN_ACCEPT}
               className="sr-only"
               onChange={(event) => {
                 handleFiles(event.target.files);

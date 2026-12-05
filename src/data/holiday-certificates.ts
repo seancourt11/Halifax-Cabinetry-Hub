@@ -194,7 +194,17 @@ export const HOLIDAY_PRIZES = [
 
 export const DRAW_INTRO = "Three winners will be drawn in early January 2027.";
 
-export const DRAW_BUY_LINE = `Buy a ${giftCertificateName(1500)} or a ${giftCertificateName(5000)} and you are entered automatically.`;
+export const DRAW_AUTO_LINE = "Certificates of $1,500 or more are automatically entered to win.";
+export const DRAW_PLAN_LINE = "Send us your design proposal or floor plan for a chance to win.";
+export const DRAW_PLAN_EMAIL = `Upload your plans on this page, or email them to ${EMAIL}. This entry is free, with no obligation to buy.`;
+export const DRAW_FREE_LINE =
+  "No purchase necessary: enter for free by sending us your house plans, your kitchen design package, a sketch or photos of your current kitchen, or a short written description of your kitchen project. It takes about two minutes.";
+
+/** Plan uploads. Server checks these again. The browser list is only a hint. */
+export const PLAN_MAX_FILES = 3;
+export const PLAN_MAX_BYTES = 15 * 1024 * 1024;
+export const PLAN_EXTENSIONS = ["pdf", "jpg", "jpeg", "png", "heic", "heif", "dwg"] as const;
+export const PLAN_ACCEPT = ".pdf,.jpg,.jpeg,.png,.heic,.heif,.dwg";
 
 export const GIFT_USES = [
   "A layout consultation for your kitchen",

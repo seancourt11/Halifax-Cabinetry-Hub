@@ -19,7 +19,10 @@ import {
   CHARITY_BODY,
   CHEQUE_PAYEE,
   ETRANSFER_EMAIL,
-  DRAW_BUY_LINE,
+  DRAW_AUTO_LINE,
+  DRAW_FREE_LINE,
+  DRAW_PLAN_EMAIL,
+  DRAW_PLAN_LINE,
   DRAW_ELIGIBILITY,
   DRAW_ENTRY_LINE,
   DRAW_INTRO,
@@ -258,12 +261,10 @@ export function HolidayCertificatesPage() {
           <div className="mt-8 max-w-3xl text-sm leading-relaxed">
             <p className="font-medium">How to enter:</p>
             <ul className="mt-3 grid gap-2">
-              <li>{DRAW_BUY_LINE}</li>
-              <li>
-                No purchase necessary: enter for free by sending us your house plans, your kitchen
-                design package, a sketch or photos of your current kitchen, or a short written
-                description of your kitchen project. It takes about two minutes.
-              </li>
+              <li>{DRAW_AUTO_LINE}</li>
+              <li>{DRAW_PLAN_LINE}</li>
+              <li>{DRAW_PLAN_EMAIL}</li>
+              <li>{DRAW_FREE_LINE}</li>
             </ul>
             <p className="mt-4">{DRAW_ELIGIBILITY}</p>
             <p className="mt-4">

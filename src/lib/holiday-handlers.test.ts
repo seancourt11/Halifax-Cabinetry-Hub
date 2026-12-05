@@ -391,9 +391,11 @@ test("free entry accepts a description alone or a sniffed file alone", async () 
   assert.equal(uploadedResponse.status, 200);
   assert.equal(JSON.stringify(uploadedBody).includes("SECRETBYTES"), false);
   assert.equal(uploaded.sent[0].attachments.length, 1);
-  assert.equal(uploaded.sent[0].attachments[0].filename, "current.jpg");
+  assert.match(uploaded.sent[0].attachments[0].filename, /^[0-9a-f-]{36}\.jpg$/);
+  assert.equal(uploaded.sent[0].attachments[0].filename.includes("current"), false);
   assert.equal(uploaded.sent[0].attachments[0].contentDisposition, "attachment");
-  assert.match(uploaded.sent[0].text, /not publicly listed/);
+  assert.match(uploaded.sent[0].text, /No public URL/);
+  assert.match(uploaded.sent[0].text, /Sales lead/);
 });
 
 test("free entry requires a real description or a file, plus the confirmations", async () => {
@@ -434,7 +436,7 @@ test("free entry requires a real description or a file, plus the confirmations",
   assert.match(opted.sent[0].text, /Optional marketing: yes/);
 });
 
-test("free entry rejects disguised files and keeps Word and HEIC that match", async () => {
+test("free entry rejects disguised files, Word, and a fake DWG", async () => {
   const exe = harness();
   const exeResponse = await handleHolidayEntry(
     post("http://localhost/api/holiday-certificates/entry", entryFields({ description: "" }), [
@@ -443,7 +445,7 @@ test("free entry rejects disguised files and keeps Word and HEIC that match", as
     exe.deps,
   );
   assert.equal(exeResponse.status, 400);
-  assert.match((await bodyOf(exeResponse)).error ?? "", /photo\.jpg/);
+  assert.match((await bodyOf(exeResponse)).error ?? "", /accepted plan type/);
   assert.equal(exe.sent.length, 0);
 
   const html = harness();
@@ -479,20 +481,30 @@ test("free entry rejects disguised files and keeps Word and HEIC that match", as
   const goodResponse = await handleHolidayEntry(
     post("http://localhost/api/holiday-certificates/entry", entryFields({ description: "" }), [
       new File([heic], "room.heic", { type: "image/heic" }),
-      new File(
-        [Buffer.concat([Buffer.from([0x50, 0x4b, 0x03, 0x04]), Buffer.from("word/document.xml")])],
-        "notes.docx",
-        { type: "application/vnd.openxmlformats-officedocument.wordprocessingml.document" },
-      ),
+      new File([Buffer.from("AC1027plan")], "house.dwg", { type: "application/acad" }),
       pdf(),
     ]),
     good.deps,
   );
   assert.equal(goodResponse.status, 200);
   assert.deepEqual(
-    good.sent[0].attachments.map((file) => file.filename),
-    ["room.heic", "notes.docx", "plan.pdf"],
+    good.sent[0].attachments.map((file) => file.filename.replace(/^[0-9a-f-]+/, "id")),
+    ["id.heic", "id.dwg", "id.pdf"],
   );
+
+  const word = harness();
+  const wordResponse = await handleHolidayEntry(
+    post("http://localhost/api/holiday-certificates/entry", entryFields({ description: "" }), [
+      new File(
+        [Buffer.concat([Buffer.from([0x50, 0x4b, 0x03, 0x04]), Buffer.from("word/document.xml")])],
+        "notes.docx",
+        { type: "application/vnd.openxmlformats-officedocument.wordprocessingml.document" },
+      ),
+    ]),
+    word.deps,
+  );
+  assert.equal(wordResponse.status, 400);
+  assert.equal(word.sent.length, 0);
 
   const zip = harness();
   const zipResponse = await handleHolidayEntry(

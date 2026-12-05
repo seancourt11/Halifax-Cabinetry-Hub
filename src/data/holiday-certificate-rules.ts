@@ -67,7 +67,7 @@ export const HOLIDAY_RULE_SECTIONS: readonly RuleSection[] = [
       },
       {
         type: "p",
-        text: "(b) Free entry, no purchase necessary. Go to hempstonhome.com/holiday-certificates [URL TBC] and complete the free entry form with your full name, email, phone number and Nova Scotia address, confirm that you are a Nova Scotia homeowner aged 19 or over, accept these rules, and EITHER upload your house plans, kitchen design package, a sketch, or photos of your current kitchen, OR submit a short written description of your kitchen project (about 25 to 100 words). Either option is an equally valid entry. The Sponsor does not judge entries, and the quality of an upload or description has no effect on the draw.",
+        text: "(b) Free entry, no purchase necessary. Go to hempstonhome.com/holiday-certificates [URL TBC] and complete the free entry form with your full name, email, phone number and Nova Scotia address, confirm that you are a Nova Scotia homeowner aged 19 or over, accept these rules, and EITHER upload your design proposal or floor plan on that page, OR email the plans to info@hempstonhome.com, OR submit a short written description of your kitchen project (about 25 to 100 words). Uploading or emailing plans is free and does not oblige you to buy. Either option is an equally valid entry. The Sponsor does not judge entries, and the quality of an upload or description has no effect on the draw.",
       },
       {
         type: "p",
