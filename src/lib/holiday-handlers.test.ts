@@ -2,8 +2,13 @@ import assert from "node:assert/strict";
 import { Buffer } from "node:buffer";
 import { test } from "node:test";
 import {
+  BONUS_LINE,
+  BONUS_PERCENT,
+  CHARITY_BODY,
   CHARITY_PERCENT,
   ENTRY_NEEDS_DETAIL,
+  FEED_NS_LINE,
+  SEO_DESCRIPTION,
   FILES_NOT_ACCEPTED,
   HOLIDAY_FILE_EXTENSIONS,
   HOLIDAY_MAX_FILE_BYTES,
@@ -126,12 +131,18 @@ test("tier config keeps the four placeholder offers distinct", () => {
   assert.deepEqual(
     HOLIDAY_TIERS.map((tier) => [tier.name, tier.price, tier.credit, tier.includesDraw]),
     [
-      ["Gift Certificate", 500, 750, false],
-      ["Upgrade Certificate", 500, 750, false],
-      ["Holiday Certificate", 1500, 2250, true],
-      ["Priority Certificate", 5000, 7000, true],
+      ["$500 Gift Certificate", 500, 650, false],
+      ["$500 Gift Certificate + Upgrade", 500, 650, false],
+      ["$1,500 Gift Certificate", 1500, 1950, true],
+      ["$5,000 Gift Certificate", 5000, 6500, true],
     ],
   );
+  assert.equal(BONUS_PERCENT, 30);
+  assert.equal(BONUS_LINE, "Get 30% more");
+  for (const tier of HOLIDAY_TIERS) {
+    assert.equal(tier.credit * 100, tier.price * (100 + BONUS_PERCENT));
+  }
+  assert.match(SEO_DESCRIPTION, /Get 30% more/);
   assert.equal(new Set(HOLIDAY_TIERS.map((tier) => tier.id)).size, 4);
   assert.deepEqual(
     HOLIDAY_PRIZES.map((prize) => prize.amount),
@@ -186,8 +197,8 @@ test("buy handler emails a request and does not start a payment", async () => {
   assert.equal(sent[1].to, "ada@example.com");
   assert.match(sent[0].text, /No card was collected/);
   assert.match(sent[0].text, /Price each: \$500/);
-  assert.match(sent[0].text, /\$750 towards your new Hempston kitchen/);
-  assert.equal(sent[0].text.includes("Feed Nova Scotia"), false);
+  assert.match(sent[0].text, /\$650 towards your new Hempston kitchen/);
+  assert.match(sent[0].text, /Feed Nova Scotia/);
   assert.match(sent[0].text, /not configured/);
   assert.equal(sent[0].attachments.length, 0);
   assert.equal(/stripe|paypal|card number/i.test(sent[0].text), false);
@@ -201,7 +212,7 @@ test("the two $500 tiers stay distinct in the staff email", async () => {
   );
   assert.equal(response.status, 200);
   assert.match(sent[0].text, /Tier id: upgrade/);
-  assert.match(sent[0].text, /\$750 towards your new Hempston kitchen/);
+  assert.match(sent[0].text, /\$650 towards your new Hempston kitchen/);
   assert.match(sent[0].text, /pull-out spice rack/);
   assert.match(sent[0].text, /does not include an entry/);
 });
@@ -594,13 +605,12 @@ test("free entries close with the certificate sale", async () => {
   assert.equal(closed.sent.length, 0);
 });
 
-test("draft copy does not name a charity or use an em dash", async () => {
-  const { CHARITY_NAME, CHARITY_BODY, HOLIDAY_HERO, META_DISCLAIMER } =
+test("draft copy uses a 30 percent bonus, names Gift Certificates, and has no em dash", async () => {
+  const { charityCopy, FEED_NS_CREDIT_ENABLED, HOLIDAY_HERO, META_DISCLAIMER } =
     await import("../data/holiday-certificates.ts");
   const { HOLIDAY_RULE_SECTIONS, RULES_BANNER } =
     await import("../data/holiday-certificate-rules.ts");
   const blob = JSON.stringify({
-    CHARITY_NAME,
     CHARITY_BODY,
     HOLIDAY_HERO,
     META_DISCLAIMER,
@@ -608,11 +618,16 @@ test("draft copy does not name a charity or use an em dash", async () => {
     RULES_BANNER,
     HOLIDAY_TIERS,
     HOLIDAY_PRIZES,
+    SEO_DESCRIPTION,
   });
-  assert.equal(blob.includes("Feed Nova Scotia"), false);
   assert.equal(blob.includes("\u2014"), false);
   assert.equal(blob.includes("\u2013"), false);
-  assert.equal(CHARITY_NAME, "[CHARITY TBC]");
-  assert.match(CHARITY_BODY, /\$25 from each \$500 certificate/);
+  assert.equal(blob.includes("Upgrade Certificate"), false);
+  assert.equal(blob.includes("Holiday Certificate"), false);
+  assert.equal(blob.includes("[CHARITY TBC]"), false);
+  assert.equal(FEED_NS_CREDIT_ENABLED, true);
+  assert.equal(CHARITY_BODY, FEED_NS_LINE);
+  assert.equal(charityCopy(false), "");
+  assert.match(blob, /Get 30% more/);
   assert.equal(RULES_BANNER, "Draft, pending legal review");
 });

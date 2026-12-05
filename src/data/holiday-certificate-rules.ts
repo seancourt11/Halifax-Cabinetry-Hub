@@ -63,7 +63,7 @@ export const HOLIDAY_RULE_SECTIONS: readonly RuleSection[] = [
       { type: "p", text: "Each person may enter once only. There are two ways to enter." },
       {
         type: "p",
-        text: "(a) With a purchase. Buy a Holiday Certificate ($1,500) or a Priority Certificate ($5,000) from the Sponsor during the Contest Period. Eligible buyers receive one automatic entry. The $500 certificates do not come with an entry. A purchase is not required to enter and does not improve your chances.",
+        text: "(a) With a purchase. Buy a $1,500 Gift Certificate or a $5,000 Gift Certificate from the Sponsor during the Contest Period. Eligible buyers receive one automatic entry. The $500 Gift Certificates do not come with an entry. A purchase is not required to enter and does not improve your chances.",
       },
       {
         type: "p",
@@ -92,7 +92,7 @@ export const HOLIDAY_RULE_SECTIONS: readonly RuleSection[] = [
         items: [
           "Grand prize (1): $25,000 towards a full custom Hempston kitchen. Approximate retail value: $25,000.",
           "Second prize (1): $10,000 towards a custom Hempston kitchen island. Approximate retail value: $10,000.",
-          "Third prize (1): $5,000 towards a new Hempston kitchen. Approximate retail value: $5,000. The third prize may be combined with a Holiday Kitchen Certificate.",
+          "Third prize (1): $5,000 towards a new Hempston kitchen. Approximate retail value: $5,000. The third prize may be combined with a Gift Certificate.",
         ],
       },
       {
@@ -161,7 +161,7 @@ export const HOLIDAY_RULE_SECTIONS: readonly RuleSection[] = [
   },
   {
     id: "certificates",
-    heading: "11. Holiday Kitchen Certificates (for reference, separate from the Contest)",
+    heading: "11. Gift Certificates (for reference, separate from the Contest)",
     blocks: [
       {
         type: "p",

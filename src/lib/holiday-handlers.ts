@@ -4,7 +4,7 @@ import { z } from "zod";
 import {
   BUY_CONFIRMATION,
   CHARITY_BODY,
-  CHARITY_NAME,
+  FEED_NS_CREDIT_ENABLED,
   ENTRY_NEEDS_DETAIL,
   FILES_NOT_ACCEPTED,
   HOLIDAY_MAX_FILES,
@@ -508,8 +508,10 @@ export async function handleHolidayBuy(request: Request, deps: HolidayHandlerDep
           : tier.includesDraw
             ? "Prize draw: eligibility box was not checked, so no entry was counted."
             : "Prize draw: this certificate does not include an entry.",
-        `Charity: ${CHARITY_BODY}`,
-        `Charity from the amount paid, each certificate: ${formatDollars(charityEach)} to ${CHARITY_NAME}`,
+        FEED_NS_CREDIT_ENABLED ? `Charity: ${CHARITY_BODY}` : null,
+        FEED_NS_CREDIT_ENABLED
+          ? `Charity from the amount paid, each certificate: ${formatDollars(charityEach)}`
+          : null,
         `Hosted checkout: ${checkout.ready ? "redirect offered to the visitor" : "not configured"}`,
         "",
         `Name: ${data.name}`,

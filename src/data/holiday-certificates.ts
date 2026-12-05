@@ -19,14 +19,17 @@ export const HOLIDAY_GOLD = "#CDAA6D";
 export const SALE_ENDS_AT = "2026-12-24T23:59:59-04:00";
 export const SALE_ENDS_LABEL = "December 24, 2026 at 11:59 PM AT";
 
-export const SEO_TITLE = "Holiday Kitchen Certificates | Hempston Home, Halifax";
-export const SEO_DESCRIPTION =
-  "Give the gift of a new kitchen. Hempston Home Holiday Kitchen Certificates give you more towards a custom kitchen. On sale until December 24, 2026.";
+/** Same bonus on every Gift Certificate. Credits are derived from this. */
+export const BONUS_PERCENT = 30;
+export const BONUS_LINE = `Get ${BONUS_PERCENT}% more`;
+
+export const SEO_TITLE = `${BONUS_LINE} towards a Hempston kitchen | Hempston Home`;
+export const SEO_DESCRIPTION = `${BONUS_LINE} towards your custom Hempston kitchen. Gift Certificates are on sale until December 24, 2026.`;
 
 export const HOLIDAY_HERO = {
-  eyebrow: "HOLIDAY KITCHEN CERTIFICATES",
+  eyebrow: "GIFT CERTIFICATES",
   h1: "Give the gift of a new kitchen",
-  sub: "Pay today and get more towards your custom Hempston kitchen. On sale until December 24, 2026.",
+  sub: `${BONUS_LINE} towards your custom Hempston kitchen. On sale until December 24, 2026.`,
   primaryCta: "Request a certificate",
   secondaryCta: "Enter the prize draw for free",
   imageAlt:
@@ -38,8 +41,7 @@ export const PRICE_LOCK_LABEL: string | null = null;
 /** Set when a built-ins option is approved. Null hides the line. */
 export const BUILT_INS_NOTE: string | null = null;
 
-export const CERTIFICATE_INTRO =
-  "Choose the certificate that suits you. Each one gives you more towards your new Hempston kitchen than you pay today. Give it to someone you love, or keep it for your own kitchen.";
+export const CERTIFICATE_INTRO = `Choose the Gift Certificate that suits you. ${BONUS_LINE} towards your new Hempston kitchen than you pay today. Give it to someone you love, or keep it for your own kitchen.`;
 
 export const CERTIFICATE_FINE_PRINT =
   "The amount you paid never expires. The bonus value applies to a kitchen booked by March 31, 2027. One certificate per project, applied towards the final contract price. Certificates are transferable.";
@@ -126,42 +128,56 @@ export type HolidayTier = {
   includesDraw: boolean;
 };
 
+/** Credit is the price plus BONUS_PERCENT. Integer math, so 30% of $500 is $150. */
+export function certificateCredit(price: number) {
+  return Math.round((price * (100 + BONUS_PERCENT)) / 100);
+}
+
+function giftCertificateName(price: number, extra = "") {
+  const name = `${formatDollars(price)} Gift Certificate`;
+  return extra ? `${name} ${extra}` : name;
+}
+
+function towardsLine(price: number) {
+  return `${formatDollars(certificateCredit(price))} towards your new Hempston kitchen`;
+}
+
 export const HOLIDAY_TIERS: readonly HolidayTier[] = [
   {
     id: "gift",
-    name: "Gift Certificate",
+    name: giftCertificateName(500),
     price: 500,
-    credit: 750,
-    towards: "$750 towards your new Hempston kitchen",
+    credit: certificateCredit(500),
+    towards: towardsLine(500),
     includes: "A layout consultation for your kitchen",
     includesDraw: false,
   },
   {
     id: "upgrade",
-    name: "Upgrade Certificate",
+    name: giftCertificateName(500, "+ Upgrade"),
     price: 500,
-    credit: 750,
-    towards: "$750 towards your new Hempston kitchen",
+    credit: certificateCredit(500),
+    towards: towardsLine(500),
     includes:
       "A free in-house upgrade (pull-out spice rack, floating shelves or a wine rack) and a layout consultation for your kitchen",
     includesDraw: false,
   },
   {
     id: "holiday",
-    name: "Holiday Certificate",
+    name: giftCertificateName(1500),
     price: 1500,
-    credit: 2250,
-    towards: "$2,250 towards your new Hempston kitchen",
+    credit: certificateCredit(1500),
+    towards: towardsLine(1500),
     includes:
       "One in-house upgrade, a full kitchen design service, and automatic entry into the prize draw",
     includesDraw: true,
   },
   {
     id: "priority",
-    name: "Priority Certificate",
+    name: giftCertificateName(5000),
     price: 5000,
-    credit: 7000,
-    towards: "$7,000 towards your new Hempston kitchen",
+    credit: certificateCredit(5000),
+    towards: towardsLine(5000),
     includes:
       "Two in-house upgrades, a full kitchen design service with extra revision rounds, first pick of spring install dates, and automatic entry into the prize draw. Counts toward your deposit.",
     includesDraw: true,
@@ -192,6 +208,8 @@ export const HOLIDAY_PRIZES = [
 
 export const DRAW_INTRO = "Three winners will be drawn in early January 2027.";
 
+export const DRAW_BUY_LINE = `Buy a ${giftCertificateName(1500)} or a ${giftCertificateName(5000)} and you are entered automatically.`;
+
 export const EXTRAS = [
   {
     title: "A layout consultation for your kitchen",
@@ -203,7 +221,7 @@ export const EXTRAS = [
   },
   {
     title: "Full kitchen design service",
-    body: "A measured layout and design drawings of your new kitchen. The Priority Certificate adds extra revision rounds.",
+    body: "A measured layout and design drawings of your new kitchen. The $5,000 Gift Certificate adds extra revision rounds.",
   },
   {
     title: "First pick of spring install dates",
@@ -214,7 +232,7 @@ export const EXTRAS = [
 export const HOW_IT_WORKS = [
   {
     title: "Choose your certificate.",
-    body: "Gift, Upgrade, Holiday or Priority.",
+    body: "$500 Gift Certificate, $500 Gift Certificate + Upgrade, $1,500 Gift Certificate, or $5,000 Gift Certificate.",
   },
   {
     title: "Send your request.",
@@ -256,7 +274,7 @@ export const HOLIDAY_FAQ = [
   },
   {
     q: "Do I have to buy a certificate to enter the prize draw?",
-    a: "No. No purchase is necessary. You can enter for free with an upload of your plans, design package, sketch or photos, or with a short written description of your kitchen project. Buying a $1,500 or $5,000 certificate enters you automatically. There is one entry per person either way.",
+    a: `No. No purchase is necessary. You can enter for free with an upload of your plans, design package, sketch or photos, or with a short written description of your kitchen project. Buying a $1,500 Gift Certificate or a $5,000 Gift Certificate enters you automatically. There is one entry per person either way. ${BONUS_LINE} towards your kitchen on every certificate.`,
   },
   {
     q: "Who can enter the prize draw?",
@@ -271,7 +289,7 @@ export const HOLIDAY_FAQ = [
     a: "Send your request and we will confirm your order and payment details by email or phone. [Payment method TBD]",
   },
   {
-    q: "Does the Priority Certificate count toward my deposit?",
+    q: "Does the $5,000 Gift Certificate count toward my deposit?",
     a: "Yes.",
   },
   {
@@ -288,18 +306,25 @@ export const HOLIDAY_FAQ = [
   },
 ] as const;
 
-/** Shown in place of any charity name, including a named food bank. No logo. */
-export const CHARITY_NAME = "[CHARITY TBC]";
-export const CHARITY_HOLD = "[CHARITY TBC: hold this section until the charity approves]";
-export const CHARITY_PERCENT = 5;
-/** Dollars from the amount paid. Keyed by certificate price. */
-export const CHARITY_BY_PRICE: Record<number, number> = {
-  500: 25,
-  1500: 75,
-  5000: 250,
-};
+/**
+ * Public Feed Nova Scotia credit. Off until they agree to be named.
+ * This draft branch sets it on so the preview can be reviewed with them.
+ * No logo.
+ */
+export const FEED_NS_CREDIT_ENABLED = true;
+export const FEED_NS_LINE =
+  "5% of every gift certificate goes to Feed Nova Scotia. We'll write the cheque, and you're welcome to drop it off yourself or we'll deliver it for you.";
 
-export const CHARITY_BODY = `5% of every certificate goes to ${CHARITY_NAME}. That is $25 from each $500 certificate, $75 from each $1,500 certificate and $250 from each $5,000 certificate.`;
+export function charityCopy(enabled = FEED_NS_CREDIT_ENABLED) {
+  return enabled ? FEED_NS_LINE : "";
+}
+
+export const CHARITY_BODY = charityCopy();
+export const CHARITY_PERCENT = 5;
+
+export function charityDollars(price: number) {
+  return Math.round((price * CHARITY_PERCENT) / 100);
+}
 
 export const META_DISCLAIMER =
   "This contest is in no way sponsored, endorsed or administered by, or associated with, Instagram or Facebook (Meta).";
@@ -308,7 +333,7 @@ export const DRAW_ELIGIBILITY =
   "One entry per person, whether you buy or enter free. Open to Nova Scotia homeowners aged 19 and over. Entries close December 24, 2026 at 11:59 PM AT.";
 
 export const RULES_SUMMARY = [
-  "Holiday Kitchen Certificates: on sale until December 24, 2026. The amount you paid never expires. The bonus value applies to a kitchen booked by March 31, 2027. One per project, applied towards the final contract price, transferable.",
+  `${BONUS_LINE} on every Gift Certificate. On sale until December 24, 2026. The amount you paid never expires. The bonus value applies to a kitchen booked by March 31, 2027. One per project, applied towards the final contract price, transferable.`,
   "Prize draw: no purchase necessary. Open to Nova Scotia homeowners aged 19 and over. One entry per person. Skill-testing question required. Entries close December 24, 2026 at 11:59 PM AT. Draws in early January 2027. Prizes have no cash value, and winners agree to project photos. Full rules at hempstonhome.com/holiday-certificates/rules [URL TBC].",
   META_DISCLAIMER,
 ] as const;
@@ -333,20 +358,16 @@ export const ENTRY_NEEDS_DETAIL =
 
 export const SALE_CLOSED_MESSAGE = `Entries and certificate requests closed on ${SALE_ENDS_LABEL}. Email ${EMAIL} or call ${PHONE_DISPLAY} if you need help.`;
 
-export const FILES_NOT_ACCEPTED = "This request does not accept file uploads.";
-
-export const NS_ADDRESS_MESSAGE = "The prize draw is open to Nova Scotia addresses only.";
-
 export function formatDollars(amount: number) {
   return `$${amount.toLocaleString("en-CA")}`;
 }
 
+export const FILES_NOT_ACCEPTED = "This request does not accept file uploads.";
+
+export const NS_ADDRESS_MESSAGE = "The prize draw is open to Nova Scotia addresses only.";
+
 export function tierById(id: string): HolidayTier | undefined {
   return HOLIDAY_TIERS.find((tier) => tier.id === id);
-}
-
-export function charityDollars(price: number) {
-  return CHARITY_BY_PRICE[price] ?? 0;
 }
 
 export function saleIsOpen(now: number) {

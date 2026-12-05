@@ -16,7 +16,6 @@ import {
   HOLIDAY_TIER_IDS,
   LIMITS,
   META_DISCLAIMER,
-  formatDollars,
   isNovaScotia,
   isNovaScotiaPostal,
   tierById,
@@ -265,9 +264,7 @@ export function HolidayBuyForm() {
                   aria-invalid={errors.tier ? true : undefined}
                 />
                 <span>
-                  <span className="block font-medium">
-                    {item.name} ({formatDollars(item.price)})
-                  </span>
+                  <span className="block font-medium">{item.name}</span>
                   <span className="mt-1 block text-sm text-muted-foreground">
                     {item.towards}. {item.includes}.
                   </span>

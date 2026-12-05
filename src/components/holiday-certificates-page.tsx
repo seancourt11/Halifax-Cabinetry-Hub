@@ -15,7 +15,7 @@ import {
   CERTIFICATE_FINE_PRINT,
   CERTIFICATE_INTRO,
   CHARITY_BODY,
-  CHARITY_HOLD,
+  DRAW_BUY_LINE,
   DRAW_ELIGIBILITY,
   DRAW_INTRO,
   EXTRAS,
@@ -195,10 +195,7 @@ export function HolidayCertificatesPage() {
           <div className="mt-8 max-w-3xl text-sm leading-relaxed">
             <p className="font-medium">How to enter:</p>
             <ul className="mt-3 grid gap-2">
-              <li>
-                Buy a Holiday Certificate ($1,500) or a Priority Certificate ($5,000) and you are
-                entered automatically.
-              </li>
+              <li>{DRAW_BUY_LINE}</li>
               <li>
                 No purchase necessary: enter for free by sending us your house plans, your kitchen
                 design package, a sketch or photos of your current kitchen, or a short written
@@ -215,15 +212,14 @@ export function HolidayCertificatesPage() {
         </div>
       </section>
 
-      <section className="border-t border-border px-5 py-16 sm:px-8 sm:py-20">
-        <div className="mx-auto max-w-3xl">
-          <h2 className="font-display text-4xl text-foreground">Giving back</h2>
-          <p className="mt-4 text-sm leading-relaxed" style={{ color: HOLIDAY_GOLD }}>
-            {CHARITY_HOLD}
-          </p>
-          <p className="mt-4 text-base leading-relaxed">{CHARITY_BODY}</p>
-        </div>
-      </section>
+      {CHARITY_BODY ? (
+        <section className="border-t border-border px-5 py-16 sm:px-8 sm:py-20">
+          <div className="mx-auto max-w-3xl">
+            <h2 className="font-display text-4xl text-foreground">Giving back</h2>
+            <p className="mt-4 text-base leading-relaxed">{CHARITY_BODY}</p>
+          </div>
+        </section>
+      ) : null}
 
       <section id="how-it-works" className="border-t border-border px-5 py-16 sm:px-8 sm:py-24">
         <div className="mx-auto max-w-5xl">
