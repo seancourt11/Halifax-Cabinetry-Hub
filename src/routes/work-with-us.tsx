@@ -218,7 +218,7 @@ function WorkWithUsPage() {
 
       {/* Form */}
       <section id="start" className="border-b border-white/10 px-5 py-24 sm:px-8 sm:py-32">
-        <div className="mx-auto grid min-w-0 grid-cols-1 items-start gap-14 lg:grid-cols-2">
+        <div className="mx-auto grid max-w-6xl min-w-0 grid-cols-1 items-start gap-14 lg:grid-cols-2">
           <div className="min-w-0">
             <p className="text-[10px] font-medium uppercase tracking-[0.28em] text-white/60">
               Step one
