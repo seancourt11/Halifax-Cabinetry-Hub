@@ -51,13 +51,13 @@ export function CustomRequestCTA({
             {body}
           </p>
         </div>
-        <div className="flex flex-col gap-3 sm:flex-row lg:flex-col lg:items-end">
+        <div className="flex w-full min-w-0 flex-col gap-3 sm:w-auto sm:flex-row lg:flex-col lg:items-end">
           <Link
             to="/work-with-us"
             className={
               isDark
-                ? "inline-flex items-center justify-center whitespace-nowrap border border-white bg-white px-8 py-4 text-[11px] font-medium uppercase tracking-[0.22em] text-black transition-colors hover:bg-transparent hover:text-white"
-                : "inline-flex items-center justify-center whitespace-nowrap border border-black bg-black px-8 py-4 text-[11px] font-medium uppercase tracking-[0.22em] text-white transition-colors hover:bg-white hover:text-black"
+                ? "inline-flex w-full min-w-0 items-center justify-center whitespace-normal border border-white bg-white px-8 py-4 text-center text-[11px] font-medium uppercase tracking-[0.22em] text-black transition-colors hover:bg-transparent hover:text-white sm:w-auto sm:whitespace-nowrap"
+                : "inline-flex w-full min-w-0 items-center justify-center whitespace-normal border border-black bg-black px-8 py-4 text-center text-[11px] font-medium uppercase tracking-[0.22em] text-white transition-colors hover:bg-white hover:text-black sm:w-auto sm:whitespace-nowrap"
             }
           >
             {buttonLabel}
@@ -66,8 +66,8 @@ export function CustomRequestCTA({
             to="/contact"
             className={
               isDark
-                ? "inline-flex items-center justify-center whitespace-nowrap border border-white/40 px-8 py-4 text-[11px] font-medium uppercase tracking-[0.22em] text-white transition-colors hover:border-white"
-                : "inline-flex items-center justify-center whitespace-nowrap border border-black/30 px-8 py-4 text-[11px] font-medium uppercase tracking-[0.22em] text-black transition-colors hover:border-black"
+                ? "inline-flex w-full min-w-0 items-center justify-center whitespace-normal border border-white/40 px-8 py-4 text-center text-[11px] font-medium uppercase tracking-[0.22em] text-white transition-colors hover:border-white sm:w-auto sm:whitespace-nowrap"
+                : "inline-flex w-full min-w-0 items-center justify-center whitespace-normal border border-black/30 px-8 py-4 text-center text-[11px] font-medium uppercase tracking-[0.22em] text-black transition-colors hover:border-black sm:w-auto sm:whitespace-nowrap"
             }
           >
             Talk to a designer

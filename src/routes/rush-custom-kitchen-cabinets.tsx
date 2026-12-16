@@ -511,8 +511,8 @@ function RushPage() {
       {/* LEAD FORM */}
       <section id="rush-quote" className="border-t border-white/10">
         <div className="mx-auto max-w-6xl px-5 py-24 sm:px-8">
-          <div className="grid gap-14 lg:grid-cols-[1fr_1.1fr]">
-            <div>
+          <div className="grid min-w-0 grid-cols-1 gap-14 lg:grid-cols-[1fr_1.1fr]">
+            <div className="min-w-0">
               <p className="text-[10px] font-medium uppercase tracking-[0.3em] text-white/40">
                 Tell us your deadline
               </p>

@@ -13,8 +13,8 @@ export function ProductCTA({
 }) {
   return (
     <section id="consultation" className="bg-secondary/40">
-      <div className="mx-auto grid max-w-6xl items-center gap-12 px-5 py-24 sm:px-8 lg:grid-cols-2">
-        <div>
+      <div className="mx-auto grid max-w-6xl min-w-0 grid-cols-1 items-center gap-12 px-5 py-24 sm:px-8 lg:grid-cols-2">
+        <div className="min-w-0">
           <p className="eyebrow text-accent">{eyebrow}</p>
           <h2 className="mt-4 font-display text-3xl font-semibold leading-tight text-foreground sm:text-4xl">
             {heading}

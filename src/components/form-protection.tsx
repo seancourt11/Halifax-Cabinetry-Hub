@@ -140,7 +140,7 @@ export function useFormProtection(theme: "light" | "dark") {
           defaultValue=""
         />
       </div>
-      {siteKey ? <div ref={containerRef} /> : null}
+      {siteKey ? <div ref={containerRef} className="min-w-0 max-w-full overflow-x-auto" /> : null}
     </>
   );
 

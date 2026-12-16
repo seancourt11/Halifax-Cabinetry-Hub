@@ -440,7 +440,7 @@ export function CityCabinetryPage({ city }: { city: CityPageData }) {
                 <span className="text-white">Custom Cabinetry {city.city}</span>
               </nav>
               <p className={eyebrowDark}>{city.eyebrow}</p>
-              <h1 className="mt-5 font-display text-4xl font-light uppercase leading-[1.05] tracking-[0.04em] text-white sm:text-6xl">
+              <h1 className="mt-5 font-display text-[2rem] font-light uppercase leading-[1.05] tracking-[0.04em] text-white min-[400px]:text-4xl sm:text-6xl">
                 {seo?.h1 ?? `Custom Kitchen Cabinets in ${city.city}`}
               </h1>
               <p className="mt-8 max-w-md text-sm leading-relaxed text-white">{city.heroLead}</p>
@@ -953,8 +953,8 @@ export function CityCabinetryPage({ city }: { city: CityPageData }) {
 
       {/* CTA + LEAD FORM */}
       <section id="consultation" className={`${lightBg} ${darkText} scroll-mt-24 py-24`}>
-        <div className="mx-auto grid max-w-6xl items-start gap-14 px-5 sm:px-8 lg:grid-cols-2">
-          <div>
+        <div className="mx-auto grid max-w-6xl min-w-0 grid-cols-1 items-start gap-14 px-5 sm:px-8 lg:grid-cols-2">
+          <div className="min-w-0">
             <p className={eyebrowLight}>Start Your Project</p>
             <h2 className="mt-5 font-display text-3xl font-light uppercase tracking-[0.04em] text-balance sm:text-5xl">
               Let's design custom cabinetry for your {city.city} home

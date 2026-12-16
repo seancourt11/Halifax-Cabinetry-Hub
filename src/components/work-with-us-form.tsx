@@ -147,23 +147,23 @@ export function WorkWithUsForm() {
     <form
       onSubmit={handleSubmit}
       noValidate
-      className="rounded-lg border border-white/15 bg-white/[0.03] p-7 sm:p-9"
+      className="relative min-w-0 rounded-lg border border-white/15 bg-white/[0.03] p-7 sm:p-9"
     >
       <h3 className="font-display text-2xl font-semibold text-white">Start your project</h3>
       <p className="mt-2 text-sm text-white/60">
         Share the details below and we'll follow up with a Google Meet invite.
       </p>
 
-      <div className="mt-7 grid gap-5">
-        <div className="grid gap-5 sm:grid-cols-2">
-          <div className="grid gap-2">
+      <div className="mt-7 grid min-w-0 grid-cols-1 gap-5">
+        <div className="grid min-w-0 grid-cols-1 gap-5 sm:grid-cols-2">
+          <div className="grid min-w-0 gap-2">
             <Label htmlFor="name" className="text-white/80">
               Full name
             </Label>
             <Input id="name" name="name" autoComplete="name" placeholder="Jane Doe" />
             {errors.name && <p className="text-sm text-destructive">{errors.name}</p>}
           </div>
-          <div className="grid gap-2">
+          <div className="grid min-w-0 gap-2">
             <Label htmlFor="email" className="text-white/80">
               Email
             </Label>
@@ -178,8 +178,8 @@ export function WorkWithUsForm() {
           </div>
         </div>
 
-        <div className="grid gap-5 sm:grid-cols-2">
-          <div className="grid gap-2">
+        <div className="grid min-w-0 grid-cols-1 gap-5 sm:grid-cols-2">
+          <div className="grid min-w-0 gap-2">
             <Label htmlFor="phone" className="text-white/80">
               Phone (optional)
             </Label>
@@ -191,7 +191,7 @@ export function WorkWithUsForm() {
               placeholder={PHONE_DISPLAY}
             />
           </div>
-          <div className="grid gap-2">
+          <div className="grid min-w-0 gap-2">
             <Label htmlFor="location" className="flex items-center gap-1.5 text-white/80">
               <MapPin className="h-3.5 w-3.5" /> Project location
             </Label>
@@ -200,14 +200,14 @@ export function WorkWithUsForm() {
           </div>
         </div>
 
-        <div className="grid gap-5 sm:grid-cols-2">
-          <div className="grid gap-2">
+        <div className="grid min-w-0 grid-cols-1 gap-5 sm:grid-cols-2">
+          <div className="grid min-w-0 gap-2">
             <Label htmlFor="projectType" className="text-white/80">
               Project type
             </Label>
             <Input id="projectType" name="projectType" placeholder="Kitchen, vanity, built-ins…" />
           </div>
-          <div className="grid gap-2">
+          <div className="grid min-w-0 gap-2">
             <Label htmlFor="installDate" className="flex items-center gap-1.5 text-white/80">
               <CalendarDays className="h-3.5 w-3.5" /> Preferred install date
             </Label>
@@ -215,7 +215,7 @@ export function WorkWithUsForm() {
           </div>
         </div>
 
-        <div className="grid gap-2">
+        <div className="grid min-w-0 gap-2">
           <Label htmlFor="meetingPref" className="flex items-center gap-1.5 text-white/80">
             <Video className="h-3.5 w-3.5" /> Preferred meeting time (Google Meet)
           </Label>
@@ -225,7 +225,7 @@ export function WorkWithUsForm() {
           </p>
         </div>
 
-        <div className="grid gap-2">
+        <div className="grid min-w-0 gap-2">
           <Label htmlFor="message" className="text-white/80">
             Tell us about your project
           </Label>
@@ -238,7 +238,7 @@ export function WorkWithUsForm() {
           {errors.message && <p className="text-sm text-destructive">{errors.message}</p>}
         </div>
 
-        <div className="grid gap-2">
+        <div className="grid min-w-0 gap-2">
           <Label className="text-white/80">Attach project files (optional)</Label>
           <input
             ref={fileInputRef}
