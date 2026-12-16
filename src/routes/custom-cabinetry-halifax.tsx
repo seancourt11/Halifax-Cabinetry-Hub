@@ -1370,8 +1370,8 @@ function HalifaxPage() {
 
       {/* CTA + LEAD FORM */}
       <section id="consultation" className={`${lightBg} ${darkText} scroll-mt-24 py-24`}>
-        <div className="mx-auto grid max-w-6xl items-start gap-14 px-5 sm:px-8 lg:grid-cols-2">
-          <div>
+        <div className="mx-auto grid min-w-0 grid-cols-1 items-start gap-14 px-5 sm:px-8 lg:grid-cols-2">
+          <div className="min-w-0">
             <p className={eyebrowLight}>Start Your Project</p>
             <h2 className="mt-5 font-display text-3xl font-light uppercase tracking-[0.04em] text-balance sm:text-5xl">
               Let's design custom cabinetry for your Halifax home

@@ -156,7 +156,7 @@ function ContactPage() {
             one business day.
           </p>
         </div>
-        <div className="mx-auto mt-14 max-w-3xl" id="consultation">
+        <div className="mx-auto mt-14 min-w-0 max-w-3xl" id="consultation">
           <HalifaxLeadForm />
         </div>
       </section>

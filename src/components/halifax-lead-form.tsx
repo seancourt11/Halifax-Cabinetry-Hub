@@ -191,7 +191,7 @@ export function HalifaxLeadForm({
       key={formKey}
       onSubmit={handleSubmit}
       noValidate
-      className="rounded-lg border border-border bg-card p-7 shadow-[var(--shadow-card)] sm:p-9"
+      className="relative min-w-0 rounded-lg border border-border bg-card p-7 shadow-[var(--shadow-card)] sm:p-9"
     >
       <h3 className="font-display text-2xl font-semibold text-foreground">
         Request your free consultation
@@ -201,8 +201,8 @@ export function HalifaxLeadForm({
         No pressure, no obligation, just expert guidance and an honest budget.
       </p>
 
-      <div className="mt-7 grid gap-5">
-        <div className="grid gap-2">
+      <div className="mt-7 grid min-w-0 grid-cols-1 gap-5">
+        <div className="grid min-w-0 gap-2">
           <Label htmlFor="name">Full name</Label>
           <Input
             id="name"
@@ -219,8 +219,8 @@ export function HalifaxLeadForm({
           )}
         </div>
 
-        <div className="grid gap-5 sm:grid-cols-2">
-          <div className="grid gap-2">
+        <div className="grid min-w-0 grid-cols-1 gap-5 sm:grid-cols-2">
+          <div className="grid min-w-0 gap-2">
             <Label htmlFor="email">Email</Label>
             <Input
               id="email"
@@ -237,7 +237,7 @@ export function HalifaxLeadForm({
               </p>
             )}
           </div>
-          <div className="grid gap-2">
+          <div className="grid min-w-0 gap-2">
             <Label htmlFor="phone">Phone (optional)</Label>
             <Input
               id="phone"
@@ -256,7 +256,7 @@ export function HalifaxLeadForm({
           </div>
         </div>
 
-        <div className="grid gap-2">
+        <div className="grid min-w-0 gap-2">
           <Label htmlFor="projectType">Project type (optional)</Label>
           <Input
             id="projectType"
@@ -273,7 +273,7 @@ export function HalifaxLeadForm({
           )}
         </div>
 
-        <div className="grid gap-2">
+        <div className="grid min-w-0 gap-2">
           <Label htmlFor="message">Tell us about your project</Label>
           <Textarea
             id="message"
@@ -291,7 +291,7 @@ export function HalifaxLeadForm({
           )}
         </div>
 
-        <div className="grid gap-2">
+        <div className="grid min-w-0 gap-2">
           <Label htmlFor="attachments">Attachments (optional)</Label>
           <div>
             <input

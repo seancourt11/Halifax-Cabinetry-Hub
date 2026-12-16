@@ -25,7 +25,10 @@ const buttonVariants = cva(
         default: "h-9 px-4 py-2",
         sm: "h-8 rounded-md px-3 text-xs",
         lg: "h-12 rounded-md px-8 text-base tracking-wide",
-        xl: "h-14 rounded-md px-10 text-base tracking-wide",
+        // Full-width form submits use this size. nowrap plus px-10 made the
+        // button's min-content wider than a phone, and the parent grid track
+        // grew to match, so the page scrolled sideways.
+        xl: "h-auto min-h-14 min-w-0 whitespace-normal rounded-md px-4 text-center text-base tracking-wide sm:px-10",
         icon: "h-9 w-9",
       },
     },

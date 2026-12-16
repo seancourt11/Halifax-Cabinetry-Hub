@@ -312,8 +312,8 @@ function MonctonPage() {
         id="consultation"
         className="scroll-mt-24 border-t border-black/10 bg-[oklch(0.98_0_0)] py-20 text-[oklch(0.15_0_0)]"
       >
-        <div className="mx-auto grid max-w-6xl items-start gap-12 px-5 sm:px-8 lg:grid-cols-2">
-          <div>
+        <div className="mx-auto grid min-w-0 grid-cols-1 items-start gap-12 px-5 sm:px-8 lg:grid-cols-2">
+          <div className="min-w-0">
             <h2 className="font-display text-3xl font-light uppercase tracking-[0.04em] sm:text-5xl">
               Book a Greater Moncton consult
             </h2>
