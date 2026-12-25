@@ -39,6 +39,7 @@ import { Route as ServicesRouteImport } from './routes/services'
 import { Route as SitemapImagesDotxmlRouteImport } from './routes/sitemap-images[.]xml'
 import { Route as SitemapIndexDotxmlRouteImport } from './routes/sitemap-index[.]xml'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
+import { Route as VeterinaryClinicMillworkRouteImport } from './routes/veterinary-clinic-millwork'
 import { Route as WorkWithUsRouteImport } from './routes/work-with-us'
 import { Route as ApiContactRouteImport } from './routes/api.contact'
 import { Route as HolidayCertificatesIndexRouteImport } from './routes/holiday-certificates.index'
@@ -209,6 +210,12 @@ const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
   path: '/sitemap.xml',
   getParentRoute: () => rootRouteImport,
 } as any)
+const VeterinaryClinicMillworkRoute =
+  VeterinaryClinicMillworkRouteImport.update({
+    id: '/veterinary-clinic-millwork',
+    path: '/veterinary-clinic-millwork',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const WorkWithUsRoute = WorkWithUsRouteImport.update({
   id: '/work-with-us',
   path: '/work-with-us',
@@ -300,6 +307,7 @@ export interface FileRoutesByFullPath {
   '/sitemap-images.xml': typeof SitemapImagesDotxmlRoute
   '/sitemap-index.xml': typeof SitemapIndexDotxmlRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/veterinary-clinic-millwork': typeof VeterinaryClinicMillworkRoute
   '/work-with-us': typeof WorkWithUsRoute
   '/api/contact': typeof ApiContactRoute
   '/holiday-certificates/rules': typeof HolidayCertificatesRulesRoute
@@ -342,6 +350,7 @@ export interface FileRoutesByTo {
   '/sitemap-images.xml': typeof SitemapImagesDotxmlRoute
   '/sitemap-index.xml': typeof SitemapIndexDotxmlRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/veterinary-clinic-millwork': typeof VeterinaryClinicMillworkRoute
   '/work-with-us': typeof WorkWithUsRoute
   '/api/contact': typeof ApiContactRoute
   '/holiday-certificates/rules': typeof HolidayCertificatesRulesRoute
@@ -386,6 +395,7 @@ export interface FileRoutesById {
   '/sitemap-images.xml': typeof SitemapImagesDotxmlRoute
   '/sitemap-index.xml': typeof SitemapIndexDotxmlRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/veterinary-clinic-millwork': typeof VeterinaryClinicMillworkRoute
   '/work-with-us': typeof WorkWithUsRoute
   '/api/contact': typeof ApiContactRoute
   '/holiday-certificates/rules': typeof HolidayCertificatesRulesRoute
@@ -431,6 +441,7 @@ export interface FileRouteTypes {
     | '/sitemap-images.xml'
     | '/sitemap-index.xml'
     | '/sitemap.xml'
+    | '/veterinary-clinic-millwork'
     | '/work-with-us'
     | '/api/contact'
     | '/holiday-certificates/rules'
@@ -473,6 +484,7 @@ export interface FileRouteTypes {
     | '/sitemap-images.xml'
     | '/sitemap-index.xml'
     | '/sitemap.xml'
+    | '/veterinary-clinic-millwork'
     | '/work-with-us'
     | '/api/contact'
     | '/holiday-certificates/rules'
@@ -516,6 +528,7 @@ export interface FileRouteTypes {
     | '/sitemap-images.xml'
     | '/sitemap-index.xml'
     | '/sitemap.xml'
+    | '/veterinary-clinic-millwork'
     | '/work-with-us'
     | '/api/contact'
     | '/holiday-certificates/rules'
@@ -560,6 +573,7 @@ export interface RootRouteChildren {
   SitemapImagesDotxmlRoute: typeof SitemapImagesDotxmlRoute
   SitemapIndexDotxmlRoute: typeof SitemapIndexDotxmlRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
+  VeterinaryClinicMillworkRoute: typeof VeterinaryClinicMillworkRoute
   WorkWithUsRoute: typeof WorkWithUsRoute
   ApiContactRoute: typeof ApiContactRoute
   ProductsBrandsRoute: typeof ProductsBrandsRoute
@@ -783,6 +797,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SitemapDotxmlRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/veterinary-clinic-millwork': {
+      id: '/veterinary-clinic-millwork'
+      path: '/veterinary-clinic-millwork'
+      fullPath: '/veterinary-clinic-millwork'
+      preLoaderRoute: typeof VeterinaryClinicMillworkRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/work-with-us': {
       id: '/work-with-us'
       path: '/work-with-us'
@@ -907,6 +928,7 @@ const rootRouteChildren: RootRouteChildren = {
   SitemapImagesDotxmlRoute: SitemapImagesDotxmlRoute,
   SitemapIndexDotxmlRoute: SitemapIndexDotxmlRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
+  VeterinaryClinicMillworkRoute: VeterinaryClinicMillworkRoute,
   WorkWithUsRoute: WorkWithUsRoute,
   ApiContactRoute: ApiContactRoute,
   ProductsBrandsRoute: ProductsBrandsRoute,
