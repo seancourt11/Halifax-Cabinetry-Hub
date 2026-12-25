@@ -17,6 +17,7 @@ const customCabinets = [
   { label: "Colours & Finishes", to: "/products/colours-finishes" as const },
   { label: "Brands We Work With", to: "/products/brands" as const },
   { label: "Services", to: "/services" as const },
+  { label: "Veterinary Clinic Millwork", to: "/veterinary-clinic-millwork" as const },
   { label: "Rush / Fast Timeline", to: "/rush-custom-kitchen-cabinets" as const },
 ];
 

@@ -63,6 +63,17 @@ const entries: ImageEntry[] = [
     ],
   },
   {
+    pageUrl: `${SITE_URL}/veterinary-clinic-millwork`,
+    images: [
+      {
+        loc: `${SITE_URL}${monctonHero}`,
+        title: "Veterinary clinic millwork reference",
+        caption:
+          "Custom painted built-in cabinets used as an architectural millwork reference for veterinary clinic millwork",
+      },
+    ],
+  },
+  {
     pageUrl: `${SITE_URL}/products/door-styles`,
     images: [
       {

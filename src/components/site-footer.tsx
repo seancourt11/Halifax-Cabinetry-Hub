@@ -20,6 +20,7 @@ const productLinks = [
 const studioLinks = [
   { label: "About", to: "/about" as const },
   { label: "Services", to: "/services" as const },
+  { label: "Veterinary Clinic Millwork", to: "/veterinary-clinic-millwork" as const },
   { label: "Case Studies", to: "/case-studies" as const },
   { label: "Projects", to: "/projects" as const },
   { label: "How We Work", to: "/work-with-us" as const },

@@ -46,6 +46,12 @@ export const Route = createFileRoute("/sitemap.xml")({
           { path: "/", changefreq: "weekly", priority: "1.0", lastmod: LASTMOD },
           { path: "/about", changefreq: "monthly", priority: "0.7" },
           { path: "/services", changefreq: "monthly", priority: "0.8" },
+          {
+            path: "/veterinary-clinic-millwork",
+            changefreq: "monthly",
+            priority: "0.8",
+            lastmod: "2026-12-25",
+          },
           { path: "/contact", changefreq: "monthly", priority: "0.7" },
           { path: "/locations", changefreq: "monthly", priority: "0.8" },
           { path: "/custom-cabinetry-halifax", changefreq: "monthly", priority: "0.9" },
